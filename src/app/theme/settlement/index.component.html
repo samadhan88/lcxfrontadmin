@@ -1,0 +1,348 @@
+<!-- Start Content-->
+<div class="container-fluid border-danger">
+
+    <div class="row ">
+     <div class="col-12 d-inline-flex new">
+        <div class="col-3">
+            <p class="header">Balance</p>
+            <p class="value">{{newTotalList?.balance}}</p>
+        </div>
+        <div class="col-3">
+            <p class="header">Total Avail. bal.</p>
+            <p class="value">{{newTotalList?.available_bal}}</p>
+        </div>
+        <div class="col-3">
+            <p class="header">Upline P/L</p>
+            <p class="value">{{newTotalList?.pl_balance}}</p>
+        </div>
+        <div class="col-3 border-0">
+            <p class="header">Our Commission</p>
+            <p class="value">{{newTotalList?.commission}}</p>
+        </div>
+        
+
+
+     </div>
+
+    </div>
+
+    <div class="row align-items-center pb-0">
+        <div class="col-md-12 py-1">
+            <h4 class="page-title d-inline">
+                <a *ngIf="isBack" (click)="goToUserSummaryBack(pUserId)" class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
+                    <i class="mdi mdi-arrow-left"></i> Back
+                </a>
+                {{title}}
+                <button *ngIf="user.role == 'ADMIN'" (click)="clearSettlementAdmin()" class="pull-right btn btn-danger text-uppercase font-weight-bold btn-xs">Admin Settlement</button>
+            </h4>
+        </div>
+    </div>
+
+    <div class="row ctm-datables">
+
+
+        <div class="w-100">
+            <h2 class="m-0 align-middle" >
+                <small> <b>{{cUserName}} Account 
+                    <a *ngIf="isBack" (click)="goToUserSummaryBack(pUserId)" class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
+                        <i class="mdi mdi-arrow-left"></i> Back
+                      </a>
+                </b></small>
+            </h2>
+            
+            <div class="text-white table1">
+                <table  class="table table-striped w-100">
+                    <thead class="settel-thead">
+                      <tr>
+                        <th scope="col" style="text-align: center;">Username (Role)</th>
+                        <th scope="col ">Dena</th>
+                        <th scope="col ">Lena</th>
+                        <th scope="col" style="text-align: center;">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody *ngIf="aList1">
+                        <tr *ngFor="let items of aList1">
+                            <th class="username1" (click)="goToUserSummary(items)">
+                                <b *ngIf="items.role != 'C'"  class="text-dark">{{items.name}}</b>
+                                    <b *ngIf="items.role == 'C'" class="text-dark">{{items.name}}</b>
+                               ( <span *ngIf="items.role == 'SM1' || items.role == 'SM2'" >Hyper</span>
+                                    <span *ngIf="items.role == 'M1' || items.role == 'M2'" >Agent</span>
+                                    <span *ngIf="items.role == 'C'">Client</span>)
+                            </th>
+                            <td class="dena">{{items.pl}}</td>
+                            <td class="lena">{{items.pl2}}</td>
+                            <td class="action1">
+                                <button *ngIf="isCanSettle && items.pl != 0 || items.pl2 != 0" (click)="clearSettlement(items,'plus')" class="btn-settelment">Settle</button>
+                                <a routerLink="/reports/account-statement/{{items.id}}" class="btn-history" target="_blank">History</a>
+                            </td>
+                          </tr>
+                          <!--<tr *ngFor="let items of allList">
+                            <th class="username1" (click)="goToUserSummary(items)">
+                                <b *ngIf="items.role != 'C'"  class="text-dark">{{items.name}}</b>
+                                    <b *ngIf="items.role == 'C'" class="text-dark">{{items.name}}</b>
+                               ( <span *ngIf="items.role == 'SM1' || items.role == 'SM2'" >Hyper</span>
+                                    <span *ngIf="items.role == 'M1' || items.role == 'M2'" >Agent</span>
+                                    <span *ngIf="items.role == 'C'">Client</span>)
+                            </th>
+                            <td class="dena">{{items.pl}}</td>
+                            <td class="lena">{{items.pl2}}</td>
+                            <td class="action1">
+                                <button *ngIf="isCanSettle && items.pl != 0" (click)="clearSettlement(items,'plus')" class="btn-settelment">Settle</button>
+                                <a routerLink="/reports/account-statement/{{items.id}}" class="btn-history" target="_blank">History</a>
+                            </td>
+                          </tr>-->
+                      <!--<tr>
+                        <th class="username1">Dubai
+                            <span>
+                                (Agent)
+                            </span>
+                        </th>
+                        <td class="dena">0</td>
+                        <td class="lena">1000</td>
+                        <td class="action1">
+                            <button class="btn-settelment">Settle</button>
+                                    
+                            <a class="btn-history ">History</a>
+                        </td>
+                      </tr>-->
+                    
+                    </tbody>
+                  </table>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- <div class="col-xl-6 px-0">
+
+            <div id="accordion" class="mb-1 accordion game-detail-acc settlement-plus">
+
+                <h2 class="m-0 align-middle" style="background: green;">
+                    <small> <b>{{cUserName}} ( <i class="fa fa-plus"></i> ) Account </b></small>
+                </h2>
+                
+                <div class="p-0 text-white">
+                    <table id="ScrollVerticalPlus" class="table nowrap m-0" style="background: rgba(209, 206, 206,1);">
+
+
+
+                        <thead class="d-none">
+                            <tr style="background: #020B16;">
+                                <th>Role</th>
+                                <th>Username</th>
+                                <th>Winning</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tr style="background: green">
+                            <th>Role</th>
+                            <th>Username</th>
+                            <th>Winning</th>
+                            <th>Action</th>
+                        </tr>
+                        <tbody *ngIf="aList">
+                            <tr *ngFor="let items of aList">
+                                <td class="text-center">
+                                    <span *ngIf="items.role == 'SM1' || items.role == 'SM2'" class="super-master">HY</span>
+                                    <span *ngIf="items.role == 'M1' || items.role == 'M2'" class="master">AG</span>
+                                    <span *ngIf="items.role == 'C'" class="client">CL</span>
+                                </td>
+                                <td class="text-center">
+                                    <b *ngIf="items.role != 'C'" (click)="goToUserSummary(items)" class="text-dark">{{items.name}}</b>
+                                    <b *ngIf="items.role == 'C'" class="text-dark">{{items.name}}</b>
+                                </td>
+                                <td class="text-center"><b  [ngClass]=" items?.pl > 0 ? 'plus' : 'minus'" >{{items.pl}}</b></td>
+                                <td>
+                                 
+                                    <button *ngIf="isCanSettle && items.pl != 0" (click)="clearSettlement(items,'plus')" class="text-uppercase btn-settelment font-weight-bold btn-xs text-light mr-1">Settlement</button>
+                                    
+                                    <a routerLink="/reports/account-statement/{{items.id}}" class="btn-history text-uppercase font-weight-bold btn-xs" target="_blank">History</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                           
+                            <tr *ngIf="aListTotal?.parentPl !== undefined && aListTotal?.parentPl !== ''">
+                                <td></td>
+                                <td class="text-right text-white">Parent PL :</td>
+                                <td class="text-white"> <i class="mdi mdi-currency-inr"></i> {{aListTotal?.parentPl}}</td>
+                                <td></td>
+                            </tr>
+                            <tr *ngIf="aListTotal?.cash !== undefined && aListTotal?.cash !== ''">
+                                <td></td>
+                                <td class="text-right text-white">Cash :</td>
+                                <td class="text-white"> <i class="mdi mdi-currency-inr"></i> {{aListTotal?.cash}}</td>
+                                <td></td>
+                            </tr>
+                            <tr style="background: #041528;" *ngIf="aListTotal?.total !== ''">
+                                <td></td>
+                                <td class="text-white font-weight-bold text-right">Total :</td>
+                                <td class="text-white font-weight-bold"> <i class="mdi mdi-currency-inr"></i> {{aListTotal?.total}}</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+
+            </div>
+         
+        </div>
+
+        <div class="col-xl-6 px-1">
+            <div class=" mb-1 game-detail-acc settlement-minus">
+                <h2 class="m-0 justify-content-between">
+                    <small> <b>{{cUserName}} ( <i class="fa fa-minus"></i> ) Account </b></small>
+                </h2>
+               
+                <div class="p-0">
+                    <table id="ScrollVerticalMinus" class="table nowrap m-0" style="background: rgba(209, 206, 206,1)">
+                        <thead style="background: #020B16;" class="d-none">
+                            <tr>
+                                <th>Role</th>
+                                <th>Username</th>
+                                <th>Winning</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tr style="background: red;">
+                            <th>Role</th>
+                            <th>Username</th>
+                            <th>Winning</th>
+                            <th>Action</th>
+                        </tr>
+                        <tbody *ngIf="aList1">
+                            <tr *ngFor="let items of aList1">
+                                <td class="text-center">
+                                    <span *ngIf="items.role == 'SM1' || items.role == 'SM2'" class="super-master">HY</span>
+                                    <span *ngIf="items.role == 'M1' || items.role == 'M2'" class="master">AG</span>
+                                    <span *ngIf="items.role == 'C'" class="client">CL</span>
+                                </td>
+                                <td class="text-center">
+                                    <b *ngIf="items.role != 'C'" (click)="goToUserSummary(items)">{{items.name}}</b>
+                                    <b *ngIf="items.role == 'C'">{{items.name}}</b>
+                                </td>
+                                <td class="text-center"><b [ngClass]=" items?.pl > 0 ? 'plus' : 'minus'" >{{items.pl}}</b></td>
+                                <td>
+                                  
+                                    <button *ngIf="isCanSettle && items.pl != 0" (click)="clearSettlement(items,'minus')" class="text-uppercase btn-settelment font-weight-bold btn-xs text-light mr-1">Settlement</button>
+                                    <a routerLink="/reports/account-statement/{{items.id}}" class="btn-history text-uppercase font-weight-bold btn-xs" target="_blank">History</a>
+                                  
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                       
+                            <tr *ngIf="aList1Total?.parentPl !== undefined && aList1Total?.parentPl !== ''">
+                                <td></td>
+                                <td class="text-right text-white">Parent PL :</td>
+                                <td class="text-white"> <i class="mdi mdi-currency-inr"></i> {{aList1Total?.parentPl}}</td>
+                                <td></td>
+                            </tr>
+                            <tr *ngIf="aList1Total?.cash !== undefined && aList1Total?.cash !== ''">
+                                <td></td>
+                                <td class="text-right text-white">Cash :</td>
+                                <td class="text-white"> <i class="mdi mdi-currency-inr"></i> {{aList1Total?.cash}}</td>
+                                <td></td>
+                            </tr>
+                            <tr style="background: #041528;" *ngIf="aList1Total?.total !== ''">
+                                <td></td>
+                                <td class="text-white font-weight-bold text-right">Total :</td>
+                                <td class="text-white font-weight-bold"> <i class="mdi mdi-currency-inr"></i> {{aList1Total?.total}}
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+        </div> -->
+
+    </div>
+
+
+</div>
+
+<div class="modal fade modal-s1 modal-one clear-settlement" tabindex="-1" role="dialog" aria-labelledby="myCenterModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-dark">
+                <h4 class="modal-title text-light" id="myCenterModalLabel"> Settlement of <b>{{SettleUser}}</b></h4>
+                <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="frm" (ngSubmit)="submitForm()">
+                    <div class="form-group mb-3">
+                        <label>Amount</label>
+                        <div class="input-group">
+                            <input type="number" required formControlName="amount" (input)="settlement(frm.get('amount'))" class="form-control" placeholder="Amount">
+                        </div>
+                        <p class="form-refer-text"> <span class="show-error red" *ngIf="frmAmount.invalid && (frmAmount.dirty || frmAmount.touched)">Invalid Amount ! | </span> Amount | Ex 1000 | Remaining Amount : <b class="green">{{userBalance | number}}</b></p>
+                        <p *ngIf="isErrorShow" class="form-refer-text red">{{errorSummary}}</p>
+                    </div>
+                
+                    <div class="form-group mb-3">
+                        <label>Remark</label>
+                        <div class="input-group">
+                            <input type="text" required formControlName="remark" class="form-control" placeholder="Remark">
+                        </div>
+                        <p class="form-refer-text"> <span class="show-error red" *ngIf="frmRemark.invalid && (frmRemark.dirty || frmRemark.touched)">Remark Not Null! | </span> Remark | Ex xyz</p>
+                    </div>
+                    <div class="form-group text-center">
+                        <div class="button-list">
+                            <button [ngClass]="{'disabled': !frm.valid || isErrorShow }" type="submit" class="btn btn-success btn-md">Submit</button>
+                            <button class="btn btn-danger btn-md" data-dismiss="modal" aria-hidden="true" id="close-settlement">Close</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="modal fade modal-s1 modal-one clear-settlement-admin" tabindex="-1" role="dialog" aria-labelledby="myCenterModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-dark">
+                <h4 class="modal-title text-light" id="myCenterModalLabel"> Settlement of <b>Admin</b></h4>
+                <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="frm" (ngSubmit)="submitFormAdmin()">
+                    <div class="form-group mb-3">
+                        <label>Amount</label>
+                        <div class="input-group">
+                            <input type="number" required formControlName="amount" (input)="settlement(frm.get('amount'))" class="form-control" placeholder="Amount">
+                        </div>
+                        <p class="form-refer-text"> <span class="show-error red" *ngIf="frmAmount.invalid && (frmAmount.dirty || frmAmount.touched)">Invalid Amount ! | </span> Amount | Ex 1000 </p>
+                        <p *ngIf="isErrorShow" class="form-refer-text red">{{errorSummary}}</p>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Remark</label>
+                        <div class="input-group">
+                            <input type="text" required formControlName="remark" class="form-control" placeholder="Remark">
+                        </div>
+                        <p class="form-refer-text"> <span class="show-error red" *ngIf="frmRemark.invalid && (frmRemark.dirty || frmRemark.touched)">Remark Not Null! | </span> Remark | Ex xyz</p>
+                    </div>
+                    <div class="form-group text-center">
+                        <div class="button-list">
+                            <button [ngClass]="{'disabled': !frm.valid || isErrorShow }" type="submit" class="btn btn-success btn-md">Submit</button>
+                            <button class="btn btn-danger btn-md" data-dismiss="modal" aria-hidden="true" id="close-settlement-admin">Close</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+ 
+    </div>
+
+</div>

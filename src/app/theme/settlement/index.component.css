@@ -1,0 +1,132 @@
+.game-detail-acc ul li{
+    
+    font-size: 16px;
+    font-weight: 900;
+   
+}
+.game-detail-acc ul li button{
+
+    width: 200px;
+    border: none;
+    border-radius: 4px;
+    margin-top: 5px;
+    color: #000;
+    padding: 1px 0px;
+}
+.game-detail-acc ul li button:hover{
+    color: #fff;
+}
+.game-detail-acc1 ul li{
+    
+    font-size: 16px;
+    font-weight: 900;
+   
+}
+.game-detail-acc1 ul li button{
+   
+    width: 200px;
+    border: none;
+    border-radius: 4px;
+    margin-top: 5px;
+    color: #000;
+}
+.dash-icon{
+    width: 20px;
+  height: 20px;
+  margin: 5px 10px 5px 0px;
+  }
+
+  .new{
+    background: rgba(209, 206, 206,1);
+    padding: 8px 0px;
+  }
+  .new p{
+    margin-bottom: 0px;
+  } 
+  .new .col-3{
+    border-right: 1px solid #000;
+    
+  }
+  .header{
+    color: #4d4a4a;
+    text-transform: capitalize;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .value{
+    color: #243a48;
+    font-size: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+  .table{
+    text-align: center;
+    white-space: nowrap;
+  }
+  th{
+    padding: 0.3rem;
+  }
+ .action1{
+  padding: 0.3rem;
+  display: inline-flex;
+
+ }
+ .table1{
+  overflow: scroll;
+ }
+ .username1{
+  color: #000;
+  cursor: pointer;
+  font-size: 14px;
+ }
+ .username1 span{
+  color: #6c757d;
+ }
+ .dena{
+  color: green;
+  font-size: 12px;
+ }
+ .lena{
+  color: red;
+  font-size: 12px;
+ }
+ .ctm-datables .table tbody tr td{
+  border: none;
+ }
+ .ctm-datables .table thead tr th{
+  color: #fff !important;
+ 
+ }
+
+  @media (max-width:767.98px){
+    .action1{
+      float: right;
+    }
+    .username1{
+
+      font-size: 12px;
+     }
+    .dena{
+      color: green;
+      font-size: 10px;
+     }
+     .lena{
+      color: red;
+      font-size: 10px;
+     }
+    .row{
+      margin: 0;
+      padding: 0;
+    }
+    .container-fluid{
+      width: 100%;
+    }
+    
+    .header{
+        color: #4d4a4a;
+        font-size: 10px;
+    }
+    .value{
+        font-size: 11px;
+    }
+  }

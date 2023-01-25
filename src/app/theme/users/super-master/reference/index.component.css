@@ -1,0 +1,41 @@
+.roleh {
+    padding: 6px;
+    background: green;
+    margin-right: 5px;
+    border-radius: 50%;
+    color: black;
+}
+
+.rolea {
+    padding: 6px;
+    background: yellow;
+    margin-right: 5px;
+    border-radius: 50%;
+    color: black;
+}
+
+.rolec {
+    padding: 6px;
+    background: red;
+    margin-right: 5px;
+    border-radius: 50%;
+    color: black;
+}
+
+.name1 {
+    font-weight: 900;
+    color: blue;
+    text-transform: capitalize;
+}
+
+.name1 {
+    font-weight: 900;
+    color: blue;
+    text-transform: capitalize;
+}
+
+.name2 {
+    font-weight: 900;
+    color: black;
+    text-transform: capitalize;
+}

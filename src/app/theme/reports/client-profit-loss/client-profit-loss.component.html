@@ -1,0 +1,223 @@
+<!-- Start Content-->
+<div class="container-fluid">
+
+    <div class="row justify-content-between">
+
+        <div class="col-md-12 py-1">
+            <h4 class="page-title">
+                <button class="dash-back-btn" *ngIf="isBack" (click)="goToUserSummaryBack(pUserId)">
+          <i class="fas fa-chevron-left"></i>
+        </button> {{title}} <b *ngIf="cUserName"> -> {{cUserName}} </b>
+
+                <a class="btn-filter collapsed float-right d-none" data-toggle="collapse" href="#filter" aria-expanded="false" aria-controls="filter">
+                    <i class="mdi mdi-filter pr-0"></i>
+                </a>
+            </h4>
+        </div>
+
+        <div class="col-xl-12  py-2 ctm-datables">
+            <!-- search bar -->
+            <div class="collapse" id="filter">
+                <div class="row py-1 mb-2 align-items-center mx-0 border-bottom border-danger">
+                    <div class="col-xl-12">
+                        <div class="row">
+                            <div class="col-xl-8">
+                                <form [formGroup]="frm" (ngSubmit)="submitForm()">
+                                    <div class="form-row align-items-center">
+                                        <div class="col-md-3 col-3 mb-1 ml-1 px-0">
+                                            <input type="date" required formControlName="start" class="form-control">
+                                        </div>
+                                        <div class="col-md-1 col-2 mb-1 time1">
+                                            <span> 9:00 AM</span>
+                                           
+                                        </div>
+                                        <div class="col-md-1 col-1 mb-1 text-dark text-center">
+                                            <span> To </span>
+                                        </div>
+
+                                        
+                                        <div class="col-md-3 col-3 mb-1 px-0">
+                                            <div class="input-group">
+                                                <input type="date" required formControlName="end" class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1 col-2 mb-1 time1">
+                                            <span> 8:59 AM</span>
+                                        </div>
+                                         <!--<div class="col-md-2 col-12 mb-1">
+                                            <button [ngClass]="{'disabled': !frm.valid }" type="submit" class="btn btn-dark w-100">Search</button>
+                                        </div>-->
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-xl-4 text-right px-0 mx-0">
+                                <div class="button-list">
+                                    <div class="dt-buttons btn-group">
+                                      <button type="button" (click)="filters('today')" class="btn btn1 mr-1" title="Just fot Today">
+                                        <span>Just fot Today</span>
+                                      </button>
+                                      <button type="button" (click)="filters('yesterday')" class="btn btn1 mr-1" title="From Yesterday">
+                                        <span>From Yesterday</span>
+                                      </button>
+                                      <button [ngClass]="{'disabled': !frm.valid }" type="button" (click)=" frm.valid && submitForm('month')" class="btn btn1 mr-1" title="Get P & L">
+                                        <span>Get P & L</span>
+                                      </button>
+                                       <!--<a *ngIf="user.role == 'ADMIN' && this.uid == undefined" routerLink="/reports/system-profit-loss" target="_blank" type="button" class="btn btn-blue" title="W P/L">
+                                        <span>W P/L</span>
+                                      </a>-->
+                                    </div>
+                                  </div>
+                 
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- search bar -->
+
+            <div class="table-responsive">
+                <table *ngIf="isDefault" class="table w-100 nowrap table-hover">
+                    <thead class="bg-danger">
+                        <tr class="text-white">
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="text-dark">
+                            <td>Please Select Date & time For {{title}} Entry !</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table *ngIf="!isDefault" id="{{dataTableId}}" class="table w-100 nowrap table-hover">
+                    <thead class="bg-danger">
+                        <tr>
+                            <th class="text-center">No</th>
+                            <th class="text-center">Name [ Username ]</th>
+                            <!-- <th>Admin</th>
+              <th>Admin 2</th>
+              <th>Super Master 1</th>
+              <th>Super Master 2</th>
+              <th>Master</th>
+              <th>Total</th> -->
+                            <th class="text-center">Profit/Loss Downline</th>
+                            <th class="text-center">Profit/Loss Upline</th>
+                            <th class="text-center">commission</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="aList">
+                        <tr *ngFor="let items of aList; let i = index;" class="text-dark">
+                            <td class="text-center">{{ i + 1 }}</td>
+                            <td>
+                                <span *ngIf="items.role == 'SM1' || items.role == 'SM2'" class="super-master">sm</span>
+                                <span *ngIf="items.role == 'M1' || items.role == 'M2'" class="master">m</span>
+                                <span *ngIf="items.role == 'C'" class="client">c</span>
+                                <span *ngIf="items.role == 'ADMIN2'" class="white-label m-1">W</span>
+                                <b class="text-primary" *ngIf="items.role != 'C'" (click)="goToUserSummary(items)">{{items.name}}</b>
+                                <b *ngIf="items.role == 'C'">{{items.name}}</b>
+                            </td>
+                            <!-- <td>
+                <strong *ngIf="items?.a < 0" style="color: red">{{items.a}}</strong>
+                <strong *ngIf="items?.a > 0" style="color: green">{{items.a}}</strong>
+                <strong *ngIf="items?.a == 0">0.0</strong>
+              </td>
+              <td>
+                <strong *ngIf="items?.a2 < 0" style="color: red">{{items.a2}}</strong>
+                <strong *ngIf="items?.a2 > 0" style="color: green">{{items.a2}}</strong>
+                <strong *ngIf="items?.a2 == 0">0.0</strong>
+              </td>
+              <td>
+                <strong *ngIf="items.sm1 < 0" style="color: red">{{items.sm1}}</strong>
+                <strong *ngIf="items.sm1 > 0" style="color: green">{{items.sm1}}</strong>
+                <strong *ngIf="items.sm1 == 0">0.0</strong>
+              </td>
+              <td>
+                <strong *ngIf="items.sm2 < 0" style="color: red">{{items.sm2}}</strong>
+                <strong *ngIf="items.sm2 > 0" style="color: green">{{items.sm2}}</strong>
+                <strong *ngIf="items.sm2 == 0">0.0</strong>
+              </td> -->
+                            <td class="text-center">
+                                <strong *ngIf="items.c < 0" style="color: green">{{items.c}}</strong>
+                                <strong *ngIf="items.c > 0" style="color: red">{{items.c}}</strong>
+                                <strong *ngIf="items.c == 0">0.0</strong>
+                            </td>
+                            <td class="text-center">
+                                <strong *ngIf="items.c < 0" style="color: red">{{items.c}}</strong>
+                                <strong *ngIf="items.c > 0" style="color: green">{{items.c}}</strong>
+                                <strong *ngIf="items.c == 0">0.0</strong>
+                            </td>
+                            <td class="text-center">
+                                <strong *ngIf="items.cm < 0" style="color: red">{{items.cm}}</strong>
+                                <strong *ngIf="items.cm > 0" style="color: green">{{items.cm}}</strong>
+                                <strong *ngIf="items.cm == 0">0.0</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-dark text-light">
+                            <td class="text-center"></td>
+                            <td class="text-center"><strong>Total:</strong></td>
+                            <td class="text-center">
+                                <strong *ngIf="aListTotal?.c < 0" style="color: green">{{aListTotal?.c}}</strong>
+                                <strong *ngIf="aListTotal?.c > 0" style="color: red">{{aListTotal?.c}}</strong>
+                                <strong *ngIf="aListTotal?.c == 0">0.0</strong>
+                            </td>
+                            <td class="text-center">
+                                <strong *ngIf="aListTotal?.c < 0" style="color: red">{{aListTotal?.c}}</strong>
+                                <strong *ngIf="aListTotal?.c > 0" style="color: green">{{aListTotal?.c}}</strong>
+                                <strong *ngIf="aListTotal?.c == 0">0.0</strong>
+                            </td>
+                            <td class="text-center">
+                                <strong *ngIf="aListTotal?.cm < 0" style="color: red">{{aListTotal?.cm}}</strong>
+                                <strong *ngIf="aListTotal?.cm > 0" style="color: green">{{aListTotal?.cm}}</strong>
+                                <strong *ngIf="aListTotal?.cm == 0">0.0</strong>
+                            </td>
+                        </tr>
+                    </tfoot>
+
+
+                    <!-- <tfoot>
+            <tr class="bg-dark text-light">
+              <td></td>
+              <td><strong>Total:</strong></td>
+              
+              <td>
+                <strong *ngIf="aListTotal?.a < 0" style="color: red">{{aListTotal?.a}}</strong>
+                <strong *ngIf="aListTotal?.a > 0" style="color: green">{{aListTotal?.a}}</strong>
+                <strong *ngIf="aListTotal?.a == 0">0.0</strong>
+              </td>
+              <td>
+                <strong *ngIf="aListTotal?.a2 < 0" style="color: red">{{aListTotal?.a2}}</strong>
+                <strong *ngIf="aListTotal?.a2 > 0" style="color: green">{{aListTotal?.a2}}</strong>
+                <strong *ngIf="aListTotal?.a2 == 0">0.0</strong>
+              </td>
+              <td>
+                <strong *ngIf="aListTotal?.sm1 < 0" style="color: red">{{aListTotal?.sm1}}</strong>
+                <strong *ngIf="aListTotal?.sm1 > 0" style="color: green">{{aListTotal?.sm1}}</strong>
+                <strong *ngIf="aListTotal?.sm1 == 0">0.0</strong>
+              </td>
+              <td>
+                <strong *ngIf="aListTotal?.sm2 < 0" style="color: red">{{aListTotal?.sm2}}</strong>
+                <strong *ngIf="aListTotal?.sm2 > 0" style="color: green">{{aListTotal?.sm2}}</strong>
+                <strong *ngIf="aListTotal?.sm2 == 0">0.0</strong>
+              </td>
+              <td>
+                <strong *ngIf="aListTotal?.m1 < 0" style="color: red">{{aListTotal?.m1}}</strong>
+                <strong *ngIf="aListTotal?.m1 > 0" style="color: green">{{aListTotal?.m1}}</strong>
+                <strong *ngIf="aListTotal?.m1 == 0">0.0</strong>
+              </td>
+              <td>
+                <strong *ngIf="aListTotal?.c < 0" style="color: red">{{aListTotal?.c}}</strong>
+                <strong *ngIf="aListTotal?.c > 0" style="color: green">{{aListTotal?.c}}</strong>
+                <strong *ngIf="aListTotal?.c == 0">0.0</strong>
+              </td>
+            </tr>
+          </tfoot> -->
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- end row -->
+
+</div>
+<!-- container -->

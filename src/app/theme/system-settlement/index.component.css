@@ -1,0 +1,33 @@
+.new{
+    background: rgba(209, 206, 206,1);
+    padding: 8px 0px;
+  }
+  .new p{
+    margin-bottom: 0px;
+  } 
+  .new .col-3{
+    border-right: 1px solid #000;
+    
+  }
+  .header{
+    color: #4d4a4a;
+    text-transform: capitalize;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .value{
+    color: #243a48;
+    font-size: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+
+  @media (max-width:767.98px){
+    .header{
+        color: #4d4a4a;
+        font-size: 10px;
+    }
+    .value{
+        font-size: 11px;
+    }
+  }

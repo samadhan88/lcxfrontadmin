@@ -1,0 +1,241 @@
+<!-- Start Content-->
+<div class="container-fluid">
+
+    <div class="row justify-content-between">
+
+        <!--back & create-->
+        <div class="col-7 py-1">
+            <h4 class="page-title">
+                <!--<a class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
+          <i class="mdi mdi-arrow-left"></i> Back
+        </a>-->
+                {{title}}
+            </h4>
+        </div>
+        <div class="col-5 text-right py-1">
+            <a *ngIf="user?.role == 'ADMIN' || user?.role == 'ADMIN2' || user?.role == 'SM1'" routerLink="{{createUrl}}" class="btn btn-xs btn-create font-weight-bold text-uppercase create-btn">Create New</a>
+        </div>
+        <div class="col-12 text-center">
+            <select class="form-select py-1 px-3 bg-dark text-white" (change)="selectEventBystatus($event.target.value)">
+    <!--<option selected>select status</option>-->
+    <option selected value="1" >Active</option>
+    <option value="0">blocked</option>
+    <option value="2">All</option>
+  </select>
+            <!--<button type="button" class="btn btn-success ml-2" (click)="selectEventBystatus(placeId)" >Submit</button>-->
+
+        </div>
+        <!--back & create-->
+
+        <div class="col-xl-12 py-2 ctm-datables d-view">
+            <table id="{{dataTableId}}" class="table w-100 nowrap table-hover">
+                <thead class="bg-danger">
+                    <tr class="text-white">
+                        <th data-toggle="true" class="text-center">S.No</th>
+                        <th class="text-center">Name [username]</th>
+                       
+                        <th class="text-center">sharing (%)</th>
+                        <th class="text-center">sharing P&L</th>
+                        <th class="text-center">Balance</th>
+                        <th class="text-center">Note</th>
+                     
+                        <th *ngIf="user?.role != 'SA'">u</th>
+                        <th *ngIf="user?.role != 'SA'">b</th>
+
+                        <th *ngIf="user?.role != 'SA' && user?.role === 'ADMIN' ">d</th>
+                        <th *ngIf="user?.role != 'SA'">w</th>
+                        <th *ngIf="user?.role != 'SA'">c</th>
+                        <th *ngIf="user?.role != 'SA'">p</th>
+                        <th *ngIf="user?.role != 'SA'">CS</th>
+                        <th class="text-center" *ngIf="user?.role != 'SA'">action</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr *ngFor="let item of aList; let i = index;" class="text-dark">
+                        <td class="text-center">{{ i + page.start }}</td>
+                        <td class="text-center cursor-pointer">
+
+                            <span class="name1" routerLink="/users/super-master/reference/{{item.id}}">{{item.name}} [{{item.username}}]</span>
+                           
+                        </td>
+                     
+                        <td class="text-center">{{item.pl}} %</td>
+                        <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'" ><a (click)="clearSettlement(item)">{{item.plBalance}}</a></td>
+                        <td class="text-center"><strong>{{item.balance}}</strong></td>
+                        <td class="text-center">{{item.remark}}</td>
+                       
+
+                        <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
+                            <a (click)="doStatusUpdate(item.id, 1)" class="btn btn-xs text-light border-0 bg-{{item.isBlock.class1}}" title="{{item.isBlock.text}}">
+                                <i class="mdi {{item.isBlock.class2}}"></i>
+                            </a>
+                        </td>
+                        <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
+                            <a (click)="doStatusUpdate(item.id, 2)" class="btn btn-xs text-light border-0 bg-{{item.isLock.class1}}" title="{{item.isLock.text}}">
+                                <i class="mdi {{item.isLock.class2}}"></i>
+                            </a>
+                        </td>
+                        <td *ngIf="user?.role != 'SA' && user?.role === 'ADMIN' " class="sm-buttons text-center" nowrap="nowrap">
+                            <a (click)="doStatusDelete(item.id)" class="btn btn-xs text-light border-0 bg-danger" title="Delete">
+                                <i class="mdi mdi-delete"></i>
+                            </a>
+                        </td>
+                        <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
+                            <a routerLink="/users/action/withdrawal/{{item.id}}" class="btn btn-xs btn-w" title="Free Chips out">W</a>
+                        </td>
+                        <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
+                            <a routerLink="/users/action/deposit/{{item.id}}" class="btn btn-xs btn-d" title="Free Chips in">D</a>
+                        </td>
+                        <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
+                            <a routerLink="/users/action/reset-password/{{item.id}}" class="btn btn-xs btn-rp" title="chnage password">P</a>
+                        </td>
+                        <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
+                            <a routerLink="/reports/chip-history/{{item.id}}" class="btn btn-xs btn-ch" title="Chip Statement" target="_blank">CS</a>
+                        </td>
+                        <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
+                            <!--<a routerLink="/reports/profit-loss/{{item.id}}" class="btn btn-xs btn-pl" title="Profit Loss" target="_blank">SB</a>-->
+                            <a routerLink="/reports/profit-loss/{{item.id}}" class="btn btn-xs btn-pl" title="Profit Loss" target="_blank">PL</a>
+                            <a routerLink="/reports/casino-profit-loss/{{item.id}}" class="btn btn-xs btn-pl" title="Casino Profit Loss" target="_blank">CPL</a>
+                            <a routerLink="/reports/teenpatti-profit-loss/99/{{item.id}}" class="btn btn-xs btn-3pl" title="Exchange Game Profit Loss" target="_blank">EG</a>
+                            <a routerLink="/reports/account-statement/{{item.id}}" class="btn btn-xs btn-as" title="Account Statement" target="_blank">AS</a>
+                        </td>
+                      
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="col-xl-12 py-2 ctm-datables m-view">
+          <table id="{{dataTableId}}" class="table w-100 nowrap table-hover">
+              <thead class="bg-danger">
+                  <tr class="text-white">
+                      <th data-toggle="true" class="text-center">S.No</th>
+                      <th class="text-center">Name [username]</th>
+                     
+                      <th class="text-center">sharing (%)</th>
+                      <th class="text-center">sharing P&L</th>
+                      <th class="text-center">Balance</th>
+                      <th class="text-center">Note</th>
+                   
+                  
+                      <th *ngIf="user?.role != 'SA'">w</th>
+                      <th *ngIf="user?.role != 'SA'">c</th>
+                    
+                      <th class="text-center" *ngIf="user?.role != 'SA'">action</th>
+                  </tr>
+              </thead>
+              <tbody>
+
+                  <tr *ngFor="let item of aList; let i = index;" class="text-dark">
+                      <td class="text-center">{{ i + page.start }}</td>
+                      <td class="text-center cursor-pointer">
+
+                          <span class="name1" routerLink="/users/super-master/reference/{{item.id}}">{{item.name}} [{{item.username}}]</span>
+                         
+                      </td>
+                   
+                      <td class="text-center">{{item.pl}} %</td>
+                      <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'" ><a (click)="clearSettlement(item)">{{item.plBalance}}</a></td>
+                      <td class="text-center"><strong>{{item.balance}}</strong></td>
+                      <td class="text-center">{{item.remark}}</td>
+                     
+
+                      <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
+                          <a routerLink="/users/action/withdrawal/{{item.id}}" class="btn btn-xs btn-d" title="Free Chips out">W</a>
+                      </td>
+                      <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
+                          <a routerLink="/users/action/deposit/{{item.id}}" class="btn btn-xs btn-pl" title="Free Chips in">D</a>
+                      </td>
+                     
+                      <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
+           
+                      
+                          <div class="dropdown dropleft">
+                            <button class="btn btn-xs btn-rp dropdown-toggle px-2" style="font-size: 15px;" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                             <b> ...</b>
+                            </button>
+                            <div class="dropdown-menu bg-light" aria-labelledby="dropdownMenuButton">
+                              <a (click)="doStatusUpdate(item.id, 1)" class="btn  d-block btn-xs text-light border-0 bg-{{item.isBlock.class1}}" title="{{item.isBlock.text}}">
+                                <i class="mdi {{item.isBlock.class2}}"></i>{{item.isBlock.text}}
+                            </a>
+                            <a (click)="doStatusUpdate(item.id, 2)" class="btn  d-block btn-xs text-light border-0 bg-{{item.isLock.class1}}" title="{{item.isLock.text}}">
+                              <i class="mdi {{item.isLock.class2}}"></i>{{item.isLock.text}}
+                          </a>
+                          <!--<a (click)="doStatusUpdate(item.id, 2)" class="btn  d-block btn-xs text-light border-0 bg-{{item.isLock.class1}}" title="{{item.isLock.text}}">
+                            <i class="mdi {{item.isLock.class2}}"></i>sports block
+                        </a>-->
+                          <a *ngIf="user?.role != 'SA' && user?.role === 'ADMIN' " (click)="doStatusDelete(item.id)" class="btn  d-block btn-xs text-light border-0 bg-danger" title="Delete">
+                            <i class="mdi mdi-delete"></i>Delete
+                        </a>
+                        <a routerLink="/users/action/reset-password/{{item.id}}" class="btn  d-block btn-xs btn-rp" title="chnage password">chnage password</a>
+                        <a routerLink="/reports/chip-history/{{item.id}}" class="btn  d-block btn-xs btn-ch" title="Chip Statement" target="_blank">Chip Statement</a>
+                        <a routerLink="/reports/profit-loss/{{item.id}}" class="btn  d-block btn-xs btn-pl" title="Profit Loss" target="_blank">Profit Loss</a>
+                          <a routerLink="/reports/casino-profit-loss/{{item.id}}" class="btn  d-block btn-xs btn-pl" title="Casino Profit Loss" target="_blank">Casino Profit Loss</a>
+                          <a routerLink="/reports/teenpatti-profit-loss/99/{{item.id}}" class="btn d-block  btn-xs btn-3pl" title="Exchange Game Profit Loss" target="_blank">EG Profit Loss</a>
+                          <a routerLink="/reports/account-statement/{{item.id}}" class="btn d-block  btn-xs btn-as" title="Account Statement" target="_blank">Account Statement</a>
+                      
+                      
+                      </div>
+                          </div>
+                      
+                      
+                        </td>
+                    
+                  </tr>
+              </tbody>
+
+          </table>
+      </div>
+
+
+
+        
+    </div>
+</div>
+<!-- end row -->
+
+
+<!-- container -->
+
+
+<div class="modal fade modal-s1 modal-one clear-settlement-admin" id="sharingpl" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-dark">
+                <h4 class="modal-title text-light" id="myCenterModalLabel"> Settlement of <b>Admin</b></h4>
+                <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="frm" (ngSubmit)="submitForm()">
+                    <div class="form-group mb-3">
+                        <label>Amount</label>
+                        <div class="input-group">
+                            <input type="number" required formControlName="amount"  class="form-control" placeholder="Amount">
+                        </div>
+                        <p class="form-refer-text"> <span class="show-error red" *ngIf="frmAmount.invalid && (frmAmount.dirty || frmAmount.touched)">Invalid Amount ! | </span> Amount | Ex 1000 | Remaining Amount : <b class="green">{{userBalance | number}}</b></p>
+                        <p *ngIf="isErrorShow" class="form-refer-text"> <span class="show-error red" >Invalid Amount ! | </span> Amount | Ex 1000 </p>
+                      
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Remark</label>
+                        <div class="input-group">
+                            <input type="text" required formControlName="remark" class="form-control" placeholder="Remark">
+                        </div>
+                        <p class="form-refer-text"> <span class="show-error red" *ngIf="frmRemark.invalid && (frmRemark.dirty || frmRemark.touched)">Remark Not Null! | </span> Remark | Ex xyz</p>
+                    </div>
+                    <div class="form-group text-center">
+                        <div class="button-list">
+                            <button  type="submit" class="btn btn-success btn-md">Submit</button>
+                            <button class="btn btn-danger btn-md" data-dismiss="modal" aria-hidden="true" id="close-settlement">Close</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+ 
+    </div>
+
+</div>
