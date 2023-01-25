@@ -62,7 +62,7 @@ export class HttpService {
 
 
 
-       operatorId = 10008; 
+       operatorId = 1; 
        
        
     //  operatorId = 10008;            // lcx247 theme-04
@@ -72,10 +72,10 @@ export class HttpService {
  
 
     // For production
- baseUrl= 'https://adminapi.fancybet.io/api/';
- base1Url='https://adminapi.fancybet.io/api/';
- base2Url='https://cliwebapi.fancybet.io/api/'; 
- nodeUrl ='https://odds.fancybet.io:8443/m/';
+ baseUrl= 'https://adminapi.lcx247.live/api/';
+ base1Url='https://adminapi.lcx247.live/api/';
+ base2Url='https://api.lcx247.live/api/'; 
+ nodeUrl ='https://odds8443.ak9.live/m/';
   base4Url= 'http://51.195.159.115:3000/master';
 
   //  baseUrl = 'http://65.0.199.160/DevLiveLineAdmin/public/api/';
@@ -219,7 +219,7 @@ themeDefaultSetting(theme) {
     switch (theme) {
       
 
-        case 1:
+        /*case 1:
         return {
           systemname: 'Welcome Admin',
           operatorId: '1',
@@ -227,13 +227,13 @@ themeDefaultSetting(theme) {
           favIcon: 'assets/images/favicon-leo.ico',
           rightUrl:'All rights reserved by LeoExch. Underage gambling is an offence.'
         };
-        break;
+        break;*/
 
-        case 10008:
+        case 1:
           return {
             assetsUrl: 'assets/images/',
             uploadsUrl: '',
-            operatorId: '10008',
+            operatorId: '1',
             system_key: 'skysportkMDIJiLCPC',
             logo: 'assets/images/lcxlogo.png',
             logo_small: 'assets/images/lcxfavicon.ico',
