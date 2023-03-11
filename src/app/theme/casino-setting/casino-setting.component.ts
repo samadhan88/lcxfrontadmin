@@ -71,6 +71,7 @@ export class CasinoSettingComponent implements OnInit, AfterViewInit, OnDestroy 
   onSuccess(res) {
     if (res.status !== undefined && res.status === 1) {
       const data= this.http.stringDecryption(res.data);
+      console.log('Inside ngOnInit of casino-setting component this.aList:' + JSON.stringify(data));
       if (data !== undefined && data !== undefined) {
         $('#DataTables_setting_casino').dataTable().fnDestroy();
         const items = data;

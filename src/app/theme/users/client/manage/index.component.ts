@@ -191,6 +191,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
                 }
 
                 this.aList = data;
+                console.log('Inside onSuccess of client manage component value of this.aList:' + JSON.stringify(this.aList));
                 this.page.end = this.page.end + res.data.length - 1;
                 this.initDataTables('DataTables_client');
                 // this.notscrolly = true;

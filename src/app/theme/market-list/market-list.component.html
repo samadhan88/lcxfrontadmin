@@ -17,7 +17,7 @@
 
         <tr *ngFor="let item of aList; let i = index;" class="text-dark">
           <td>{{ i + page.start }}</td>
-          <td>{{item.name}}</td>
+          <td>{{item.name}}</td>  
           <td>{{item.username}}</td>
           <td class="sm-buttons" nowrap="nowrap">
             <div>
@@ -27,7 +27,7 @@
               <a (click)="doStatusDelete(item.id)" class="btn btn-xs text-light border-0 bg-danger" title="Delete">
                 <i class="mdi mdi-delete"></i>
               </a>
-              <a routerLink="/users/action/reset-password/{{item.id}}" class="btn btn-xs btn-rp" title="Reset Password">RP</a>
+              <!--<a routerLink="/users/action/reset-password/{{item.id}}" class="btn btn-xs btn-rp" title="Reset Password">RP</a>-->
             </div>
           </td>
         </tr>

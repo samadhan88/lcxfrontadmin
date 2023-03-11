@@ -136,7 +136,7 @@ export class LeftSidebarComponent implements OnInit, AfterViewInit {
               const data= this.http.stringDecryption(response.data);
                 this.userData = data;
             
-              //  console.log('Inside getuserData of left sidebar component' + JSON.stringify(this.userData));
+                console.log('Inside getuserData of left sidebar component' + JSON.stringify(this.userData));
                 
                 window.localStorage.setItem('commentary', data.commentary);
                 window.localStorage.setItem('lastcomm', data.lastcomm);
