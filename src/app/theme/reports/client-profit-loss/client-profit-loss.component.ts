@@ -199,10 +199,11 @@ export class ClientProfitLossComponent extends BaseComponent implements OnInit, 
         end:data.end+'T08:59',
       })
     }
+    console.log('Inside goToUserSummaryBack value of data1:' + JSON.stringify(data1));
     var encrypted= this.http.stringEncryption(data1);
-   const data3= {data3:encrypted}
+   const data2= {data2:encrypted}
    var Id = this.http.stringEncryption(pid);
-    this.service.clientProfitLoss(Id,data3).subscribe((res) => this.onSuccess(res));
+    this.service.clientProfitLoss(pid,data2).subscribe((res) => this.onSuccess(res));
   }
 
   loadScript() {

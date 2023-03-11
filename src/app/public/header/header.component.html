@@ -138,11 +138,11 @@
                     </a>
                 
                       <hr class="m-0">
-                    <a routerLink="/users/client" class="dropdown-item notify-item">
+                    <a routerLink="/users/client" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
                         <i class="mdi mdi-account"></i>
                         <span>client list</span>
                     </a>
-                    <a routerLink="/market-list" class="dropdown-item notify-item">
+                    <a routerLink="/market-list" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
                         <i class="mdi mdi-database"></i>
                         <span>market list</span>
                     </a>
