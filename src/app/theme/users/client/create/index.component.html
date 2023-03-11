@@ -100,10 +100,7 @@
    <input type="text" pattern="[0-9]*" maxlength="1" maxlength="2" [(ngModel)]="def" (input)="checkProfitLoss2(frmProfitLoss2)" max="{{tmpplError2}}" required formControlName="is_comm" class="form-control" placeholder="Is_commission" aria-label="" aria-describedby="" value="0">
    <em class="show-error" *ngIf="frmProfitLoss2.invalid && (frmProfitLoss2.dirty || frmProfitLoss2.touched)">Profit Loss Invalid !</em>
  </div>
- <!--<p class="form-refer-text">Is_commission | Ex 55 |
-   <span *ngIf="this.user.role == 'SM1' || this.user.role == 'SM2'" style="font-weight: 700; font-size: 13px;" [ngClass]="{'green': plError2 >= 0,'red': plError2 < 0 }">{{parentUser}} on {{plError2}} % </span>
-   <span *ngIf="this.user.role != 'SM1' && this.user.role != 'SM2'" style="font-weight: 700; font-size: 13px;" [ngClass]="{'green': plError2 > 0,'red': plError2 <= 0 }">{{parentUser}} on {{plError2}} % </span>
- </p>-->
+
 </div>
 
               <div class="form-group mb-3">

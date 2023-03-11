@@ -1120,7 +1120,7 @@
                             </div>
                         </div>
                         <div *ngFor="let item of fancy2Market; let i = index" class="row justify-content-between align-items-center pl-1">
-                            <div class="col-xl-6 col-7 text-left">
+                            <div class="col-xl-6 col-6 text-left">
                                 <p class="m-0 gd-event-title">
                                     <!-- <i class="mdi mdi-chart-bar"></i> -->
                                     <button  *ngIf="cUserData?.role === 'ADMIN'"   (click)="getMenuSetting(uid, item?.marketId, item?.title)" class="text-light btn btn-outline-secondary btn-xs" type="button">
@@ -1150,7 +1150,7 @@
                                 <button *ngIf="cUserData?.role != 'SV' && !checkMarket(item?.marketId)" type="button" class="btn  btn-dark-book d-none">Book</button>
                                 <button *ngIf="cUserData?.role != 'SV' && checkMarket(item?.marketId)" (click)="getBookDataFancy(uid, item?.marketId, item?.title)" type="button" class="btn  btn-success-book" data-toggle="modal" data-target=".modal-s2">Book</button>
                             </div>
-                            <div *ngIf="marketOdds?.fancy2" class="col-xl-5 col-4 text-right mb-1 px-0">
+                            <div *ngIf="marketOdds?.fancy2" class="col-xl-5 col-5 text-right mb-1">
                                 <div class="suspended-div">
                                     <div class="button-list">
                                         <button class="btn btn-lay odd-btn">
@@ -1215,7 +1215,7 @@
                             </div>
                         </div>
                         <div *ngFor="let item of fancyMarket; let i = index" class="row justify-content-between align-items-center pl-1">
-                            <div class="col-xl-6 col-7 text-left">
+                            <div class="col-xl-6 col-6 text-left">
                                 <p class="m-0 gd-event-title">
                                     <!-- <i class="mdi mdi-chart-bar"></i> -->
                                     <button   *ngIf="cUserData?.role === 'ADMIN'"  (click)="getMenuSetting(uid, item?.marketId, item?.title)" class="text-light btn btn-outline-secondary btn-xs" type="button">
@@ -1239,7 +1239,7 @@
                                 <button *ngIf="cUserData?.role != 'SV' && !checkMarket(item?.marketId)" type="button" class="btn btn-dark-book d-none">Book</button>
                                 <button *ngIf="cUserData?.role != 'SV' && checkMarket(item?.marketId)" (click)="getBookDataFancy(uid, item.marketId, item?.title)" type="button" class="btn btn-success-book" data-toggle="modal" data-target=".modal-s2">Book</button>
                             </div>
-                            <div *ngIf="marketOdds?.fancy" class="col-xl-5 col-4 text-right mb-1 px-0">
+                            <div *ngIf="marketOdds?.fancy" class="col-xl-5 col-5 text-right mb-1 px-0">
                                 <div class="suspended-div">
                                     <div class="button-list">
                                         <button class="btn btn-lay odd-btn">
@@ -1306,7 +1306,7 @@
                         </div>
 
                         <div *ngFor="let item of ballSession; let i = index" class="row justify-content-between align-items-center pl-1">
-                            <div class="col-xl-6 col-7 text-left">
+                            <div class="col-xl-6 col-6 text-left">
                                 <p class="m-0 gd-event-title">
                                     <button   *ngIf="cUserData?.role === 'ADMIN'"  (click)="getMenuSetting(uid, item?.marketId, item?.title)" class="text-light btn btn-outline-secondary btn-xs" type="button">
                                         <i class="mdi mdi-settings text-dark" ></i>
@@ -1329,7 +1329,7 @@
                                 <button *ngIf="cUserData?.role != 'SV' && !checkMarket(item?.marketId)" type="button" class="btn btn-dark-book d-none">Book</button>
                                     <button *ngIf="cUserData?.role != 'SV' && checkMarket(item?.marketId)" (click)="getBookDataBallSession(uid, item.marketId, item?.title)" type="button" class="btn btn-success-book" data-toggle="modal" data-target=".modal-s2">Book</button>
                             </div>
-                            <div *ngIf="marketOdds?.ballbyball" class="col-xl-5 col-4 text-right mb-1 px-0">
+                            <div *ngIf="marketOdds?.ballbyball" class="col-xl-5 col-5 text-right mb-1">
                                 <div class="suspended-div">
                                     <div class="button-list">
                                         <button class="btn btn-lay odd-btn">
@@ -1394,7 +1394,7 @@
                             </div>
                         </div>
                         <div *ngFor="let item of fancy3Market; let i = index" class="row justify-content-between align-items-center pl-1">
-                            <div class="col-xl-6 col-7 text-left">
+                            <div class="col-xl-6 col-6 text-left">
                                 <p class="m-0 gd-event-title">
                                     <button  *ngIf="cUserData?.role === 'ADMIN'"   (click)="getMenuSetting(uid, item?.marketId, item?.title)" class="text-light btn btn-outline-secondary btn-xs" type="button">
                                         <i class="mdi mdi-settings text-dark" ></i>
@@ -1416,7 +1416,7 @@
                                 <button *ngIf="cUserData?.role != 'SV' && !checkMarket(item?.marketId)" type="button" class="btn btn-dark-book  d-none">Book</button>
                                 <button *ngIf="cUserData?.role != 'SV' && checkMarket(item?.marketId)" (click)="getBookDataFancy3(uid, item.marketId, item?.title)" type="button" class="btn btn-success-book" data-toggle="modal" data-target=".modal-s2">Book</button>
                             </div>
-                            <div *ngIf="marketOdds?.fancy3" class="col-xl-5 col-4 text-right mb-1 px-0">
+                            <div *ngIf="marketOdds?.fancy3" class="col-xl-5 col-5 text-right mb-1">
                                 <div class="suspended-div">
                                     <div class="button-list">
                                         <button class="btn btn-back odd-btn">
@@ -1481,7 +1481,7 @@
                             </div>
                         </div>
                         <div *ngFor="let item of oddEvenMarket; let i = index" class="row justify-content-between align-items-center pl-1">
-                            <div class="col-xl-6 col-7 text-left">
+                            <div class="col-xl-6 col-6 text-left">
                                 <p class="m-0 gd-event-title">
                                     <!-- <i class="mdi mdi-chart-bar"></i> -->
                                     <button  *ngIf="cUserData?.role === 'ADMIN'"   (click)="getMenuSetting(uid, item?.marketId, item?.title)" class="text-light btn btn-outline-secondary btn-xs" type="button">
@@ -1505,7 +1505,7 @@
     <button *ngIf="cUserData?.role != 'SV' && !checkMarket(item?.marketId)" type="button" class="btn btn-dark-book d-none">Book</button>
     <button *ngIf="cUserData?.role != 'SV' && checkMarket(item?.marketId)" (click)="getBookDataFancy3(uid, item.marketId, item?.title)" type="button" class="btn btn-success-book" data-toggle="modal" data-target=".modal-s2">Book</button>
 </div>
-                            <div *ngIf="marketOdds?.oddeven" class="col-xl-5 col-4 text-right mb-1 px-0">
+                            <div *ngIf="marketOdds?.oddeven" class="col-xl-5 col-5 text-right mb-1">
                                 <div class="suspended-div">
                                     <div class="button-list">
                                         <button class="btn btn-back odd-btn">
@@ -1570,7 +1570,7 @@
                             </div>
                         </div>
                         <div *ngFor="let item of khadoSession" class="row justify-content-between align-items-center pl-1">
-                            <div class="col-xl-6 col-7 text-left">
+                            <div class="col-xl-6 col-6 text-left">
                                 <p class="m-0 gd-event-title">
                                     <!-- <i class="mdi mdi-chart-bar"></i> -->
                                     <button  *ngIf="cUserData?.role === 'ADMIN'"   (click)="getMenuSetting(uid, item?.marketId, item?.title)" class="text-light btn btn-outline-secondary btn-xs" type="button">
@@ -1596,7 +1596,7 @@
                                 <button *ngIf="cUserData?.role != 'SV' && !checkMarket(item?.marketId)" type="button" class="btn btn-dark-book d-none">Book</button>
                                 <button *ngIf="cUserData?.role != 'SV' && checkMarket(item?.marketId)" (click)="getBookDataKhado(uid, item.marketId, item?.title)" type="button" class="btn btn-success-book" data-toggle="modal" data-target=".modal-s2">Book</button>
                             </div>
-                            <div *ngIf="marketOdds?.khado" class="col-xl-5 col-4 text-right mb-1 px-0">
+                            <div *ngIf="marketOdds?.khado" class="col-xl-5 col-5 text-right mb-1">
                                 <div class="suspended-div">
                                     <div class="button-list">
                                         <button class="btn btn-back odd-btn">
