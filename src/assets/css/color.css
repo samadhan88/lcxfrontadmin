@@ -1,9 +1,8 @@
-
-
 /* theme-04 */
-.theme-04 .login{
+.theme-04 .login {
     background: #fff;
 }
+
 .theme-04 .border,
 .theme-04 .login-card .form-center,
 .theme-04 .group input {
@@ -21,11 +20,11 @@
 .theme-04 .logout,
 .theme-04 .balance,
 .theme-04 .profile1,
-.theme-04 .setting-btn
- {
+.theme-04 .setting-btn {
     border: 1px solid #fec107;
 }
-.theme-04 .top-searchbar{
+
+.theme-04 .top-searchbar {
     border: 1px solid #fff;
 }
 
@@ -41,6 +40,7 @@
 .theme-04 .login-card .form-center {
     background: rgb(105, 103, 103);
 }
+
 .theme-04 .navbar-custom,
 .theme-04 .ctm-form .ctm-form-div a:hover,
 .theme-04 .ctm-form .ctm-form-div button {
@@ -170,23 +170,28 @@
 .theme-04 .accordion .card-anchor:after {
     color: #fff !important;
 }
-.theme-04 .settel-thead{
+
+.theme-04 .settel-thead {
     background: #03225c;
     color: #fff;
     border: none;
 }
 
 @media (max-width:767.98px) {
+
     .theme-04 .dash-tabd ul.my-nav-tabs li:nth-child(1),
     .theme-04 .dash-tabd ul.my-nav-tabs li:nth-child(2) {
         background: transparent linear-gradient(90deg, #000000 0%, #3A3A3A 12%, #000000 27%, #0E1011 100%) 0% 0% no-repeat padding-box;
     }
+
     .theme-04 .btn-filter {
         background: transparent linear-gradient(90deg, #000000 0%, #3A3A3A 12%, #000000 27%, #0E1011 100%) 0% 0% no-repeat padding-box;
     }
+
     .theme-04 .nav-thrid-level li a {
         border-bottom: 1px solid #fec107;
     }
+
     .theme-04 .navbar-custom .button-menu-mobile {
         color: #000;
     }
@@ -194,3 +199,201 @@
 
 
 /* theme-04 */
+
+.theme-01 .login {
+    background: #fff;
+}
+
+.theme-01 .border,
+.theme-01 .login-card .form-center,
+.theme-01 .group input {
+    border: 2px solid #15805e;
+}
+
+.theme-01 .ctm-form .ctm-form-div button:hover,
+.theme-01 .ctm-form .ctm-form-div a,
+.theme-01 .ctm-form .ctm-form-div input,
+.theme-01 .ctm-form .ctm-form-div select,
+.theme-01 .ctm-form .ctm-form-div textarea,
+.theme-01 .custom-select:focus,
+.theme-01 .custom-select,
+/* .theme-01 .option, */
+.theme-01 .logout,
+.theme-01 .balance,
+.theme-01 .profile1,
+.theme-01 .setting-btn {
+    border: 1px solid #15805e;
+}
+
+.theme-01 .top-searchbar {
+    border: 1px solid #fff;
+}
+
+.theme-01 .navbar-custom {
+    border-bottom: 1px solid #15805e;
+}
+
+.theme-01 .border-bottom,
+.theme-01 .nav-thrid-level li a {
+    border-bottom: 1px solid #181a1d;
+}
+
+.theme-01 .login-card .form-center {
+    background: rgb(42 49 40);
+}
+
+.theme-01 .navbar-custom,
+.theme-01 .ctm-form .ctm-form-div a:hover,
+.theme-01 .ctm-form .ctm-form-div button {
+    background: #15805e;
+}
+
+.theme-01 .text-danger,
+.theme-01 span.noti-number,
+.theme-01 .login-card .code-verify i,
+.theme-01 #ScoreBOARD span.t-score,
+.theme-01 #ScoreBOARD span.t-score em,
+.theme-01 .manual-session-ui .tab-content h5.team-time-out,
+.theme-01 ul.my-nav-tabs li a.nav-link.active i,
+.theme-01 .game-detail-acc p.gd-event-title small strong,
+.theme-01 .nav-second-level li.active>a,
+.theme-01 .nav-third-level li.active>a,
+.theme-01 .page-title-box .breadcrumb a i,
+.theme-01 .page-title-box .breadcrumb a,
+.theme-01 ul.my-nav-tabs li a.nav-item.nav-link:hover {
+    color: red !important;
+}
+
+.theme-01 .custom-select,
+.theme-01 div.dataTables_wrapper div.dataTables_length label,
+.theme-01 .ctm-datables .dataTables_wrapper .dataTables_length label,
+.theme-01 .ctm-datables .dataTables_wrapper .dataTables_filter label {
+    color: #000;
+}
+
+.theme-01 .custom-select:focus,
+.theme-01 .marquee-bg .marquee-text,
+/* .theme-01 .option>ul>li>a,
+.theme-01 .option>ul>li>a i, */
+.theme-01 span.eyes,
+.theme-01 .balance-text {
+    color: #15805e;
+}
+
+.theme-01 .giris-yap-buton,
+.theme-01 .giris-yap-buton:hover {
+    background: transparent linear-gradient(168deg, #000000 0%, #3A3A3A 12%, #000000 27%, #0E1011 100%) 0% 0% no-repeat padding-box;
+}
+
+.theme-01 .nav-second-level li a:hover,
+.theme-01 .nav-thrid-level li a:hover {
+    background: transparent linear-gradient(270deg, #0E1011 0%, #3A3A3A 13%, #0E1011 100%) 0% 0% no-repeat padding-box;
+}
+
+.theme-01 .back-change {
+    background: #fff;
+}
+
+
+
+.theme-01 ul.nav-second-level,
+.theme-01 .option>ul>li>a:hover {
+    background: transparent linear-gradient(90deg, #0E1011 0%, #3A3A3A 100%) 0% 0% no-repeat padding-box;
+}
+
+.theme-01 .ctm-datables .table tbody tr:nth-child(even),
+.theme-01 .game-detail-acc .gda-div .card-header small,
+.game-detail-acc .gda-div .card-header button,
+.theme-01 .bg-header,
+.theme-01 .dash-div .row:nth-child(odd) {
+    background: rgb(231, 230, 230);
+}
+
+.theme-01 .ctm-datables thead.bg-danger,
+.theme-01 .bg-header {
+    background: rgb(209, 206, 206);
+}
+
+.theme-01 .dashmain li {
+    background: #414747;
+}
+
+.theme-01 .dash-bets1,
+.theme-01 .settlement-plus ul li button,
+.theme-01 .dashmain li:hover,
+.theme-01 .btn-success-unblock,
+.theme-01 button.lh-08,
+.theme-01 .btn-outline-secondary,
+.theme-01 .btn-danger,
+.theme-01 .log-bg,
+.log-bg:hover,
+.theme-01 .dropdown-item:hover,
+.dropdown-item:focus,
+/* .theme-01 .game-detail-acc table tbody tr td a, */
+.theme-01 .ctm-datables .dataTables_wrapper .page-item.active .page-link,
+.theme-01 .settlement-plus h2,
+.theme-01 .total,
+.theme-01 .dash-div .row div span.dash-bets,
+.theme-01 .badge-danger,
+.theme-01 a.logout-menu,
+.theme-01 ul.my-nav-tabs li a.nav-link,
+.theme-01 p.upcoming-dash,
+.theme-01 #ScoreBOARD ul.nav-tabs a.active,
+.theme-01 p.remarks,
+.theme-01 .marquee-bg .btn-cmtry,
+.theme-01 table.dataTable.dtr-inline.collapsed>tbody>tr[role=row]>td:first-child:before,
+.theme-01 table.dataTable.dtr-inline.collapsed>tbody>tr[role=row]>th:first-child:before,
+.theme-01 .dash-tabd::-webkit-scrollbar-thumb,
+.theme-01 .ctm-datables td.sm-buttons a:hover,
+.theme-01 .ctm-datables .dataTable a.btn:hover,
+.theme-01 .dash-back-btn,
+.theme-01 .all-dash-tabs .dash-col-3:hover,
+.theme-01 .all-dash-tabs .dash-col-3:hover,
+
+/* .theme-01  .option>ul>li>a:hover, */
+
+.theme-01 .btn-success-book,
+.theme-01 .all-dash-tabs .dash-col-3:hover {
+    background-color: #15805e !important;
+}
+
+.theme-01 ::-webkit-scrollbar-thumb {
+    background-color: #15805e;
+}
+
+.theme-01 .game-detail-acc1 ul li button,
+.theme-01 .settlement-minus h2 {
+    background: transparent linear-gradient(90deg, #000000 0%, #3A3A3A 12%, #000000 27%, #0E1011 100%) 0% 0% no-repeat padding-box;
+}
+
+.theme-01 .option>ul>li>a:hover i,
+.theme-01 .accordion .card-anchor.collapsed:after,
+.theme-01 .accordion .card-anchor:after {
+    color: #fff !important;
+}
+
+.theme-01 .settel-thead {
+    background: #03225c;
+    color: #fff;
+    border: none;
+}
+
+@media (max-width:767.98px) {
+
+    .theme-01 .dash-tabd ul.my-nav-tabs li:nth-child(1),
+    .theme-01 .dash-tabd ul.my-nav-tabs li:nth-child(2) {
+        background: transparent linear-gradient(90deg, #000000 0%, #3A3A3A 12%, #000000 27%, #0E1011 100%) 0% 0% no-repeat padding-box;
+    }
+
+    .theme-01 .btn-filter {
+        background: transparent linear-gradient(90deg, #000000 0%, #3A3A3A 12%, #000000 27%, #0E1011 100%) 0% 0% no-repeat padding-box;
+    }
+
+    .theme-01 .nav-thrid-level li a {
+        border-bottom: 1px solid #15805e;
+    }
+
+    .theme-01 .navbar-custom .button-menu-mobile {
+        color: #000;
+    }
+}
