@@ -91,7 +91,8 @@ export class HttpService {
   //  operatorId = 10013;            //Winbuzz theme-04
   //  operatorId = 10014;            //7wickets theme-04
   //  operatorId = 10015;            //baji9 theme-01
-  //  operatorId = 10016;            //baji9 theme-02
+  //  operatorId = 10016;            //9sports theme-02
+  //  operatorId = 10017;            //7sports theme-01
 
   // For production
   baseUrl = 'https://adminapi.lcx247.live/api/';
@@ -398,9 +399,31 @@ export class HttpService {
           apkdownloadLink: '/download/9 Sports.apk',
           downloadTag: 'baji9',
           rightUrl:
-            'All rights reserved by 9Sports. Underage gambling is an offence.',
+            'All rights reserved by 9 Sports. Underage gambling is an offence.',
         };
         break;
+
+        case 10017:
+          return {
+            assetsUrl: 'assets/images/',
+            uploadsUrl: '',
+            operatorId: '10017',
+            system_key: 'FTX9hxKQzq6hRrb',
+            logo: 'assets/images/new-logos/7Sportslogo.png',
+            logo_small: 'assets/images/new-logos/7sportsfevicon.ico',
+            favIcon: 'assets/images/new-logos/7sportsfevicon.ico',
+            theme_id: '1',
+            systemname: 'Welcome Admin',
+            isActiveSYS: -1,
+            systemInActiveMsg: '',
+            primaryColor: '#059796',
+            themeClass: 'operator-id-1',
+            apkdownloadLink: '/download/7 Sports.apk',
+            downloadTag: 'baji9',
+            rightUrl:
+              'All rights reserved by 7 Sports. Underage gambling is an offence.',
+          };
+          break;
     }
   }
 
