@@ -242,7 +242,10 @@
     background: rgb(42 49 40);
 }
 
-.theme-01 .navbar-custom,
+.theme-01 .navbar-custom {
+    background: rgb(42 49 40);
+}
+
 .theme-01 .ctm-form .ctm-form-div a:hover,
 .theme-01 .ctm-form .ctm-form-div button {
     background: #15805e;
@@ -440,7 +443,7 @@
     background: rgb(105, 103, 103);
 }
 
-.theme-02 .navbar-custom,
+
 .theme-02 .ctm-form .ctm-form-div a:hover,
 .theme-02 .ctm-form .ctm-form-div button {
     background: #df1d26;
@@ -476,6 +479,10 @@
 .theme-02 span.eyes,
 .theme-02 .balance-text {
     color: #df1d26;
+}
+
+.theme-02 .navbar-custom {
+    background: rgb(105, 103, 103);
 }
 
 .theme-02 .giris-yap-buton,
