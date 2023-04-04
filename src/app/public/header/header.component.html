@@ -4,11 +4,11 @@
     <div class="logo-box">
         <a routerLink="/" class="logo text-center">
             <span class="logo-lg">
-        <img  class="img-fluid" src="{{logoUrl}}" alt="">
-      </span>
+                <img class="img-fluid" src="{{logoUrl}}" alt="">
+            </span>
             <span class="logo-sm">
-        <img class="img-fluid" src="{{logoUrl}}" alt="">
-      </span>
+                <img class="img-fluid" src="{{logoUrl}}" alt="">
+            </span>
         </a>
     </div>
 
@@ -16,17 +16,17 @@
 
         <li>
             <button class="button-menu-mobile">
-        <i class="mdi mdi-menu"></i>
-      </button>
+                <i class="mdi mdi-menu"></i>
+            </button>
         </li>
 
         <li class="text-center">
             <a routerLink="/">
                 <span class=" logo-mobile">
-  
-        <img src="{{logoUrl}}" alt="">
 
-      </span>
+                    <img src="{{logoUrl}}" alt="">
+
+                </span>
             </a>
         </li>
 
@@ -36,7 +36,8 @@
                 <div class="input-group">
                     <input type="text" class="form-control user-search-val" placeholder="Client ID">
                     <div class="input-group-prepend">
-                        <button class="btn" type="button" (click)="submitForm()"><i class="fa fa-search" style="color: #6C829A;"></i></button>
+                        <button class="btn" type="button" (click)="submitForm()"><i class="fa fa-search"
+                                style="color: #6C829A;"></i></button>
                     </div>
                 </div>
             </a>
@@ -49,24 +50,24 @@
     </p> -->
     <p class="balance1 dekstop">
         <span> <span class="text-success font-weight-bold">Total Exposure</span><br> {{userBalance?.exposure}} </span>
-        
+
     </p>
     <p class="balance1 ">
         <span> <span class="text-success font-weight-bold">Upline P/L</span><br> {{userBalance?.pl_balance}} </span>
-        
+
     </p>
     <p class="balance1 dekstop">
-        <span>  <span class="text-danger font-weight-bold">Total Balance</span><br> {{userBalance?.available_bal}}</span>
+        <span> <span class="text-danger font-weight-bold">Total Balance</span><br> {{userBalance?.available_bal}}</span>
         <!-- <span>W-1234567</span>  -->
     </p>
     <p class="balance1">
-        <span>  <span class="text-danger font-weight-bold">Balance</span><br> {{userBalance?.balance}}</span>
+        <span> <span class="text-danger font-weight-bold">Balance</span><br> {{userBalance?.balance}}</span>
         <!-- <span>W-1234567</span>  -->
     </p>
-  
-   
-    
-    
+
+
+
+
 
 
 
@@ -76,17 +77,20 @@
 <div class="header-list ">
     <ul class="list-group list-group-horizontal" *ngIf="mainMenuList">
         <li class="list-group-item" *ngFor="let item of mainMenuList">
-            <button *ngIf="item.child == '0'" id="{{item.id}} dropdownMenuButton"  aria-haspopup="true" aria-expanded="false" class="mainmenuother activemenu" routerLink="{{item.url}}">
-                  <i class="{{item.icon}}"></i>
-                  <span class="text-center"> {{item.title}} </span>
+            <button *ngIf="item.child == '0'" id="{{item.id}} dropdownMenuButton" aria-haspopup="true"
+                aria-expanded="false" class="mainmenuother activemenu" routerLink="{{item.url}}">
+                <i class="{{item.icon}}"></i>
+                <span class="text-center"> {{item.title}} </span>
             </button>
-            <button *ngIf="item.child != '0'" id="{{item.id}} dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="mainmenuother activemenu" (click)="changeClass(2, item.title,item.id,0)" >
-                  <i class="{{item.icon}}"></i>
-                  <span class="text-center"> {{item.title}} </span>
-              <span *ngIf="item.child != '0'" class="menu-arrow"></span>
+            <button *ngIf="item.child != '0'" id="{{item.id}} dropdownMenuButton" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false" class="mainmenuother activemenu"
+                (click)="changeClass(2, item.title,item.id,0)">
+                <i class="{{item.icon}}"></i>
+                <span class="text-center"> {{item.title}} </span>
+                <span *ngIf="item.child != '0'" class="menu-arrow"></span>
             </button>
-  
-            
+
+
             <!-- <ul *ngIf="item.child != '0'"  aria-expanded="false">
               <li *ngFor="let item2 of item.child;" class="{{item.class}} dropdown-menu dropdown-menu-center header-drop">
                 <a routerLink="{{item2.url}}"  class="dropdown-item notify-item">
@@ -100,83 +104,86 @@
             </li>
             </ul> -->
 
-            <div class="dropdown-menu dropdown-menu-center header-drop" *ngIf="item.child != '0'"  aria-expanded="false">
-                <div *ngFor="let item2 of item.child;"  class=" d-inline  {{item.class}}">
+            <div class="dropdown-menu dropdown-menu-center header-drop" *ngIf="item.child != '0'" aria-expanded="false">
+                <div *ngFor="let item2 of item.child;" class=" d-inline  {{item.class}}">
                     <a class="dropdown-item notify-item" routerLink="{{item2.url}}">
                         <i class="mdi mdi-account"></i>
                         <span>{{item2.title}}</span>
                     </a>
-                    
+
                 </div>
 
             </div>
-          </li>
-          <li class="list-group-item" *ngIf="userData?.role === 'ADMIN' ">   
-            <button class="mainmenuother activemenu " (click)="changeClass(2, 'Result',2,1)" routerLink="/result" id="2">
-                     <i class="fa fa-list-alt" ></i>
-                     <span> Result </span>
+        </li>
+
+        <li class="list-group-item" *ngIf="userData?.role === 'ADMIN' ">
+            <button class="mainmenuother activemenu " (click)="changeClass(2, 'Result',2,1)" routerLink="/result"
+                id="2">
+                <i class="fa fa-list-alt"></i>
+                <span> Result </span>
             </button>
-             </li>
-
-           
+        </li>
 
 
-             <li class="list-group-item">
-                <button type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    Setting
-                </button>
-    
-                <div class="dropdown-menu dropdown-menu-center header-drop">
-                   
-                      <a class="dropdown-item notify-item">
-                      
-                        <span>Welcome! <b>{{userData?.name}}</b></span>
-                    </a>
-                    <a class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
-                      
-                        <span>Online Client : {{onLineClient}}</span>
-                    </a>
-                
-                      <hr class="m-0">
-                    <a routerLink="/users/client" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
-                        <i class="mdi mdi-account"></i>
-                        <span>client list</span>
-                    </a>
-                    <a routerLink="/market-list" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
-                        <i class="mdi mdi-database"></i>
-                        <span>market list</span>
-                    </a>
-                    <a routerLink="/casino-setting" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
-                        <i class="mdi mdi-settings"></i>
-                        <span>casino setting</span>
-                    </a>
-                    <a routerLink="/setting/manage" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'" >
-                        <i class="mdi mdi-settings"></i>
-                        <span>setting</span>
-                    </a>
-    
-                    <a routerLink="/reports/activity-log" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
-                        <i class="mdi fa-bell"></i>
-                        <span>activity log</span>
-                    </a>
-                    <a routerLink="/users/action/change-password/{{userData?.uid}}" class="dropdown-item notify-item">
-                        <i class="mdi mdi-lock"></i>
-                        <span>Change password</span>
-                    </a>
-                    <a (click)="UserLogout();closenav()" class="dropdown-item text-center" style="background: red;">
-    
-                        <span>logout</span>
-                    </a>
-                </div>
-            </li>
-            <li class="list-group-item" *ngIf="userData?.role === 'ADMIN' ">
-                <button (click)="allUserLogout()">
-                    <i class="fa fa-power-off power-off"></i> 
-                 <span>   logout all</span>
-                </button>
-            </li>
-  
-            <!-- <li class="list1" *ngIf="userData?.role !== 'SV' && userData?.role === 'ADMIN' " (click)="closenav()">   
+
+
+        <li class="list-group-item">
+            <button type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true"
+                aria-expanded="false">
+                Setting
+            </button>
+
+            <div class="dropdown-menu dropdown-menu-center header-drop">
+
+                <a class="dropdown-item notify-item">
+
+                    <span>Welcome! <b>{{userData?.name}}</b></span>
+                </a>
+                <a class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
+
+                    <span>Online Client : {{onLineClient}}</span>
+                </a>
+
+                <hr class="m-0">
+                <a routerLink="/users/client" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
+                    <i class="mdi mdi-account"></i>
+                    <span>client list</span>
+                </a>
+                <a routerLink="/market-list" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
+                    <i class="mdi mdi-database"></i>
+                    <span>market list</span>
+                </a>
+                <a routerLink="/casino-setting" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
+                    <i class="mdi mdi-settings"></i>
+                    <span>casino setting</span>
+                </a>
+                <a routerLink="/setting/manage" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
+                    <i class="mdi mdi-settings"></i>
+                    <span>setting</span>
+                </a>
+
+                <a routerLink="/reports/activity-log" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
+                    <i class="mdi fa-bell"></i>
+                    <span>activity log</span>
+                </a>
+                <a routerLink="/users/action/change-password/{{userData?.uid}}" class="dropdown-item notify-item">
+                    <i class="mdi mdi-lock"></i>
+                    <span>Change password</span>
+                </a>
+                <a (click)="UserLogout();closenav()" class="dropdown-item text-center" style="background: red;">
+
+                    <span>logout</span>
+                </a>
+            </div>
+        </li>
+        <li class="list-group-item" *ngIf="userData?.role === 'ADMIN' ">
+            <button (click)="allUserLogout()">
+                <i class="fa fa-power-off power-off"></i>
+                <span> logout all</span>
+            </button>
+        </li>
+
+        <!-- <li class="list1" *ngIf="userData?.role !== 'SV' && userData?.role === 'ADMIN' " (click)="closenav()">   
               <a  class="mainmenuother activemenu" routerLink="/users/client">
                        <i class="mdi mdi-account" ></i>
                        <span> client list </span>
@@ -213,7 +220,7 @@
                          <span>Change Password</span>
                    </a>
                  </li>-->
-        
+
 
 
     </ul>
@@ -223,17 +230,21 @@
 <!-- end Topbar -->
 
 <!-- search model -->
-<div class="modal fade modal-search-desktop modal-one" tabindex="-1" role="dialog" aria-labelledby="myCenterModalLabel1" aria-hidden="true" style="display: none;">
-    <div class="modal-dialog modal-dialog-centered" style="min-width: 30% !important; min-height: calc(100% - 30rem) !important;">
+<div class="modal fade modal-search-desktop modal-one" tabindex="-1" role="dialog" aria-labelledby="myCenterModalLabel1"
+    aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-dialog-centered"
+        style="min-width: 30% !important; min-height: calc(100% - 30rem) !important;">
         <div class="modal-content">
             <div class="modal-header bg-dark">
-                <h4 class="modal-title text-light text-capitalize" id="myCenterModalLabel1">Search Result For: '{{searchUser}}' </h4>
+                <h4 class="modal-title text-light text-capitalize" id="myCenterModalLabel1">Search Result For:
+                    '{{searchUser}}' </h4>
                 <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
             </div>
             <div class="modal-body">
 
                 <div class="table-responsive ctm-datables">
-                    <table *ngIf="searchUserData != undefined" class="mb-0 table table-borderless dark-table-ui finder-table table-centered">
+                    <table *ngIf="searchUserData != undefined"
+                        class="mb-0 table table-borderless dark-table-ui finder-table table-centered">
                         <thead>
                             <tr>
                                 <th>Role</th>
@@ -251,7 +262,8 @@
                         <tbody>
                             <tr class="bg-white text-dark">
                                 <td>
-                                    <p *ngIf="searchUserData?.role == 'SM1' || searchUserData?.role == 'SM2'" class="super-master">HY</p>
+                                    <p *ngIf="searchUserData?.role == 'SM1' || searchUserData?.role == 'SM2'"
+                                        class="super-master">HY</p>
                                     <p *ngIf="searchUserData?.role == 'M1'" class="master">AG</p>
                                     <p *ngIf="searchUserData?.role == 'C'" class="client">CL</p>
                                 </td>
@@ -260,44 +272,73 @@
                                 <td *ngIf="searchUserData?.role != 'C'">{{searchUserData?.pl}} %</td>
                                 <td>{{searchUserData?.pl_balance}}</td>
                                 <td *ngIf="searchUserData?.role == 'C'">{{searchUserData?.available}}</td>
-                                <td *ngIf="searchUserData?.role == 'C'" routerLink="/current-bets/{{searchUserData?.uid}}" class="text-danger" data-dismiss="modal">{{searchUserData?.expose}}</td>
+                                <td *ngIf="searchUserData?.role == 'C'"
+                                    routerLink="/current-bets/{{searchUserData?.uid}}" class="text-danger"
+                                    data-dismiss="modal">{{searchUserData?.expose}}</td>
                                 <td>{{searchUserData?.balance}}</td>
                                 <td *ngIf="searchUserData?.role != 'C'">
-                                    <a *ngIf="searchUserData?.reference?.smCount && searchUserData?.reference?.smCount > '0'" target="_blank" routerLink="/users/super-master/reference/{{searchUserData?.uid}}" title="Super Master">
+                                    <a *ngIf="searchUserData?.reference?.smCount && searchUserData?.reference?.smCount > '0'"
+                                        target="_blank"
+                                        routerLink="/users/super-master/reference/{{searchUserData?.uid}}"
+                                        title="Super Master">
                                         <p class="super-master">SM {{searchUserData?.reference?.smCount}}</p>
                                     </a>
-                                    <a *ngIf="searchUserData?.reference?.mCount && searchUserData?.reference?.mCount > '0'" target="_blank" routerLink="/users/master/reference/{{searchUserData?.uid}}" title="Master">
+                                    <a *ngIf="searchUserData?.reference?.mCount && searchUserData?.reference?.mCount > '0'"
+                                        target="_blank" routerLink="/users/master/reference/{{searchUserData?.uid}}"
+                                        title="Master">
                                         <p class="master">M {{searchUserData?.reference?.mCount}}</p>
                                     </a>
-                                    <a *ngIf="searchUserData?.reference?.cCount && searchUserData?.reference?.cCount > '0'" target="_blank" routerLink="/users/client/reference/{{searchUserData?.uid}}" title="Client">
+                                    <a *ngIf="searchUserData?.reference?.cCount && searchUserData?.reference?.cCount > '0'"
+                                        target="_blank" routerLink="/users/client/reference/{{searchUserData?.uid}}"
+                                        title="Client">
                                         <p class="client">C {{searchUserData?.reference?.cCount}}</p>
                                     </a>
                                 </td>
                                 <td *ngIf="userData?.role == 'ADMIN'" class="sm-buttons text-center">
-                                    <a (click)="doStatusUpdate(searchUserData?.uid, 1)" class="btn btn-xs text-light border-0 bg-{{searchUserData?.isBlock.class1}}" title="{{searchUserData?.isBlock.text}}">
+                                    <a (click)="doStatusUpdate(searchUserData?.uid, 1)"
+                                        class="btn btn-xs text-light border-0 bg-{{searchUserData?.isBlock.class1}}"
+                                        title="{{searchUserData?.isBlock.text}}">
                                         <i class="mdi {{searchUserData?.isBlock.class2}}"></i>
                                     </a>
-                                    <a (click)="doStatusUpdate(searchUserData?.uid, 2)" class="btn btn-xs text-light border-0 bg-{{searchUserData?.isLock.class1}}" title="{{searchUserData?.isLock.text}}">
+                                    <a (click)="doStatusUpdate(searchUserData?.uid, 2)"
+                                        class="btn btn-xs text-light border-0 bg-{{searchUserData?.isLock.class1}}"
+                                        title="{{searchUserData?.isLock.text}}">
                                         <i class="mdi {{searchUserData?.isLock.class2}}"></i>
                                     </a>
-                                    <a *ngIf="searchUserData?.role == 'C'" routerLink="/current-bets/{{searchUserData?.uid}}" target="_blank" class="btn btn-xs btn-clock" title="Bet History">
+                                    <a *ngIf="searchUserData?.role == 'C'"
+                                        routerLink="/current-bets/{{searchUserData?.uid}}" target="_blank"
+                                        class="btn btn-xs btn-clock" title="Bet History">
                                         <i class="mdi mdi-clock"></i>
                                     </a>
-                                    <a *ngIf="searchUserData?.role == 'C'" routerLink="/users/client/setting/{{searchUserData?.uid}}" target="_blank" class="btn btn-xs btn-sett1" title="Setting">
+                                    <a *ngIf="searchUserData?.role == 'C'"
+                                        routerLink="/users/client/setting/{{searchUserData?.uid}}" target="_blank"
+                                        class="btn btn-xs btn-sett1" title="Setting">
                                         <i class="mdi mdi-settings-outline"></i>
                                     </a>
-                                    <a (click)="doStatusDelete(searchUserData?.uid)" class="btn btn-xs text-light border-0 bg-danger" title="Delete">
+                                    <a (click)="doStatusDelete(searchUserData?.uid)"
+                                        class="btn btn-xs text-light border-0 bg-danger" title="Delete">
                                         <i class="mdi mdi-delete"></i>
                                     </a>
-                                    <a routerLink="/users/action/withdrawal/{{searchUserData?.uid}}" target="_blank" class="btn btn-xs btn-w" title="Withdrawal chips">W</a>
-                                    <a routerLink="/users/action/deposit/{{searchUserData?.uid}}" target="_blank" class="btn btn-xs btn-d" title="Deposit chips">D</a>
-                                    <a routerLink="/users/action/reset-password/{{searchUserData?.uid}}" target="_blank" class="btn btn-xs btn-rp" title="Reset Password">RP</a>
-                                    <a routerLink="/reports/chip-history/{{searchUserData?.uid}}" class="btn btn-xs btn-ch" title="Chip History" target="_blank">CH</a>
-                                    <a routerLink="/reports/profit-loss/{{searchUserData?.uid}}" class="btn btn-xs btn-pl" title="Profit Loss" target="_blank">PL</a>
-                                    <a routerLink="/reports/casino-profit-loss/{{searchUserData.uid}}" class="btn btn-xs btn-pl" title="Casino Profit Loss" target="_blank">CPL</a>
-                                    <a routerLink="/reports/teenpatti-profit-loss/99/{{searchUserData?.uid}}" class="btn btn-xs btn-3pl" title="Exchange Game Profit Loss" target="_blank">EG</a>
-                                    <a routerLink="/reports/teenpatti-profit-loss/999/{{searchUserData?.uid}}" class="btn btn-xs btn-3pl" title="Indian casino Profit Loss" target="_blank">IC</a>
-                                    <a routerLink="/reports/account-statement/{{searchUserData?.uid}}" class="btn btn-xs btn-as" title="Account Statement" target="_blank">AS</a>
+                                    <a routerLink="/users/action/withdrawal/{{searchUserData?.uid}}" target="_blank"
+                                        class="btn btn-xs btn-w" title="Withdrawal chips">W</a>
+                                    <a routerLink="/users/action/deposit/{{searchUserData?.uid}}" target="_blank"
+                                        class="btn btn-xs btn-d" title="Deposit chips">D</a>
+                                    <a routerLink="/users/action/reset-password/{{searchUserData?.uid}}" target="_blank"
+                                        class="btn btn-xs btn-rp" title="Reset Password">RP</a>
+                                    <a routerLink="/reports/chip-history/{{searchUserData?.uid}}"
+                                        class="btn btn-xs btn-ch" title="Chip History" target="_blank">CH</a>
+                                    <a routerLink="/reports/profit-loss/{{searchUserData?.uid}}"
+                                        class="btn btn-xs btn-pl" title="Profit Loss" target="_blank">PL</a>
+                                    <a routerLink="/reports/casino-profit-loss/{{searchUserData.uid}}"
+                                        class="btn btn-xs btn-pl" title="Casino Profit Loss" target="_blank">CPL</a>
+                                    <a routerLink="/reports/teenpatti-profit-loss/99/{{searchUserData?.uid}}"
+                                        class="btn btn-xs btn-3pl" title="Exchange Game Profit Loss"
+                                        target="_blank">EG</a>
+                                    <a routerLink="/reports/teenpatti-profit-loss/999/{{searchUserData?.uid}}"
+                                        class="btn btn-xs btn-3pl" title="Indian casino Profit Loss"
+                                        target="_blank">IC</a>
+                                    <a routerLink="/reports/account-statement/{{searchUserData?.uid}}"
+                                        class="btn btn-xs btn-as" title="Account Statement" target="_blank">AS</a>
                                 </td>
                             </tr>
                         </tbody>
