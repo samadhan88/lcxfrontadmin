@@ -84,6 +84,7 @@
 
                         <th class="text-center">Account</th>
                         <th class="text-center">Credit Ref.</th>
+                        <!--<th class="text-center">Avl.Credit Ref.</th>-->
                         <th class="text-center">Balance</th>
                         <th class="text-center">Exposure</th>
                         <th class="text-center">Avail. bal.</th>
@@ -124,15 +125,29 @@
                                 [{{item.username}}]</span>
 
                         </td>
-                        <td class="text-center cursor-pointer" data-toggle="modal" data-target="#clientref">
-                            {{item?.creditRef==!null?"item?.creditRef":"0.00"}} <i class="mdi mdi-lead-pencil"></i>
+                        <td class="text-center cursor-pointer" *ngIf="item.creditRef != ''" (click)="getFrmData(item)" data-toggle="modal" data-target="#clientref">
+                            {{item.creditRef}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
-                        <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a
+                        <td class="text-center cursor-pointer" *ngIf="item.creditRef == ''" (click)="getFrmData(item)" data-toggle="modal" data-target="#clientref">
+                            {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
+                        </td>
+                        <!--<td class="text-center" *ngIf="item.avlcreditRef != 0"  >
+                            {{item.avlcreditRef}}
+                        </td>
+                        <td class="text-center" *ngIf="item.avlcreditRef == 0"  >
+                            {{"0"}}
+                        </td>-->
+                        <td class="text-center" ><a
                                 (click)="clearSettlement(item)">{{item.plBalance}}</a></td>
-                        <td class="text-center">{{item.exposer}}</td>
+                        <td class="text-center" [ngClass]="'minus'">{{item.exposer}}</td>
                         <td class="text-center"><strong>{{item.avlBalance}}</strong></td>
                         <td class="text-center"><strong>{{item.playerBalance}}</strong></td>
-                        <td class="text-center"><strong>{{item.pl}}</strong></td>
+                        <td class="text-center" *ngIf="item.avlcreditRef != 0"  >
+                            {{item.avlcreditRef}}
+                        </td>
+                        <td class="text-center" *ngIf="item.avlcreditRef == 0"  >
+                            {{"0"}}
+                        </td>
                         <td class="text-center"><strong [ngClass]="item.isBlock.class1">{{item.isBlock.text ==="User Unblock"?"Active":"Deactive"}}</strong></td>
 
 
@@ -272,7 +287,7 @@
                         <label>Amount</label>
                         <div class="input-group">
                             <input type="number" required formControlName="amount"
-                                (input)="settlement(frm.get('amount'))" class="form-control" placeholder="Amount">
+                                 class="form-control" placeholder="Amount">
                         </div>
                         <p class="form-refer-text"> <span class="show-error red"
                                 *ngIf="frmAmount.invalid && (frmAmount.dirty || frmAmount.touched)">Invalid Amount ! |

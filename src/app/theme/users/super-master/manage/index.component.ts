@@ -15,6 +15,7 @@ interface User {
   pName: string;
   remark: string;
   creditRef?: string;
+  avlcreditRef?: string;
   exposer?: string;
   avlBalance?: string;
   playerBalance?: string;
@@ -42,6 +43,8 @@ class UserObj implements User {
   balance: string;
   pName: string;
   remark: string;  
+  creditRef?: string;
+  avlcreditRef?: string;
   isBlock: {
     text: string;
     class1: string;
@@ -172,6 +175,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
             cData.mCount = item.mCount;
             cData.cCount = item.cCount;
             cData.creditRef = item.cr_referance;
+            cData.avlcreditRef = item.avl_credit_ref;
             cData.exposer = item.expose;
             cData.avlBalance = item.avl_balance;
             cData.playerBalance = item.player_balance;
@@ -317,7 +321,12 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
     }
   }
   submitFormAdmin(){
-  
+    const data= this.frm.value;
+    this.service1.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
+  }
+  oncreditReff(res){
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
   }
   loadScript() {
     // tslint:disable-next-line:only-arrow-functions
@@ -381,6 +390,9 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
     if (res.status === 1) {
       this.applyFilters();
     }
+  }
+  getFrmData(data){
+    this.uid=data.id;
   }
   onScroll(ev) {
     console.log("scrolled down!!", ev);

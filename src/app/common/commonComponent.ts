@@ -31,6 +31,8 @@ export class BaseComponent {
     public spinner: NgxSpinnerService;
     public formBuilder: FormBuilder;
     public frm: FormGroup;
+    public frm2: FormGroup;
+    public frm3: FormGroup;
     public backToLocation: Location;
     public toster: ToastrService
 

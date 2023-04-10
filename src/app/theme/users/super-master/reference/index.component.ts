@@ -1,5 +1,5 @@
 import {Component, OnInit, AfterViewInit, OnDestroy} from '@angular/core';
-import {ActionService, SuperMasterService} from '../../../../_api/index';
+import {ActionService, SuperMasterService,SummaryService} from '../../../../_api/index';
 import {AuthIdentityService, ScriptLoaderService} from '../../../../_services/index';
 import swal from 'sweetalert2';
 import {Location} from '@angular/common';
@@ -18,7 +18,8 @@ interface User {
   balance: string;
   pName: string;
   remark: string;
-  creditRef?:any;
+  creditRef?: string;
+  avlcreditRef?: string;
   exposer?: string;
   status?: any;
   avlBalance?: string;
@@ -45,6 +46,8 @@ class UserObj implements User {
   role: string;
   pl: string;
   plBalance: string;
+  creditRef?: string;
+  avlcreditRef?: string;
   balance: string;
   pName: string;
   remark: string;
@@ -68,7 +71,7 @@ class UserObj implements User {
   selector: 'app-user',
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css'],
-  providers: [SuperMasterService, ActionService,]
+  providers: [SuperMasterService, ActionService,SummaryService]
 })
 
 export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -93,6 +96,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
 
   constructor(
       private service: SuperMasterService,
+      private service1: SummaryService,
       private service2: ActionService,
       private loadJs: ScriptLoaderService,
       private route: ActivatedRoute,
@@ -174,6 +178,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.balance = item.balance;
             cData.remark = item.remark;
             cData.creditRef = item.cr_referance;
+            cData.avlcreditRef = item.avl_credit_ref;
             cData.pName = item.pName;
             cData.smCount = item.smCount;
             cData.mCount = item.mCount;
@@ -211,6 +216,8 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.balance = item.balance;
             cData.remark = item.remark;
             cData.status = item.status;
+            cData.creditRef = item.cr_referance;
+            cData.avlcreditRef = item.avl_credit_ref;
             cData.pName = item.pName;
             cData.smCount = item.smCount;
             cData.mCount = item.mCount;
@@ -243,6 +250,8 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.plBalance = item.pl_balance;
             cData.balance = item.balance;
             cData.remark = item.remark;
+            cData.creditRef = item.cr_referance;
+            cData.avlcreditRef = item.avl_credit_ref;
             cData.pName = item.pName;
             cData.smCount = item.smCount;
             cData.mCount = item.mCount;
@@ -271,6 +280,17 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     }
     this.spinner.hide();
+  }
+  submitFormAdmin(){
+    const data= this.frm.value;
+    this.service1.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
+  }
+  oncreditReff(res){
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
+  }
+  getFrmData(data){
+    this.uid=data.id;
   }
 
   loadScript() {
@@ -329,6 +349,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
       // this.service1.doSettlement(this.uid, data1).subscribe((res) => this.onSubmit(res));
     }
   }
+  
   onSubmit(res) {
     if (res.status === 1) {
       document.getElementById('close-settlement').click();

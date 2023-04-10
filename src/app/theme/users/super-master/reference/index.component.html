@@ -50,6 +50,7 @@
 
                         <th class="text-center">Account</th>
                         <th class="text-center">Credit Ref.</th>
+                        <th class="text-center">Avl.Credit Ref.</th>
                         <th class="text-center">Balance</th>
                         <th class="text-center">Exposure</th>
                         <th class="text-center">Avail. bal.</th>
@@ -70,8 +71,17 @@
                                 [{{item.username}}]</span>
 
                         </td>
-                        <td class="text-center cursor-pointer" data-toggle="modal" data-target="#clientref">
-                            {{item?.creditRef==!null?"item?.creditRef":"0.00"}} <i class="mdi mdi-lead-pencil"></i>
+                        <td class="text-center cursor-pointer" *ngIf="item.creditRef != ''" (click)="getFrmData(item)" data-toggle="modal" data-target="#clientref">
+                            {{item.creditRef}} <i class="mdi mdi-lead-pencil"></i>
+                        </td>
+                        <td class="text-center cursor-pointer" *ngIf="item.creditRef == ''" (click)="getFrmData(item)" data-toggle="modal" data-target="#clientref">
+                            {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
+                        </td>
+                        <td class="text-center" *ngIf="item.avlcreditRef != 0"  >
+                            {{item.avlcreditRef}}
+                        </td>
+                        <td class="text-center" *ngIf="item.avlcreditRef == 0"  >
+                            {{"0"}}
                         </td>
                         <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a
                                 (click)="clearSettlement(item)">{{item.plBalance}}</a></td>

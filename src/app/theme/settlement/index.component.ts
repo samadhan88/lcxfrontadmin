@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, Injector} from '@angular/core';
-import {SummaryService} from '../../_api';
+import {SummaryService,ActionService} from '../../_api';
 import {AuthIdentityService,HttpService} from '../../_services';
 import { Validators} from '@angular/forms';
 import {BaseComponent} from '../../common/commonComponent';
@@ -33,12 +33,11 @@ declare var $;
   selector: 'app-home',
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css'],
-  providers: [SummaryService]
+  providers: [SummaryService,ActionService]
 })
-
 export class SettlementComponent extends BaseComponent implements OnInit, AfterViewInit, OnDestroy {
   page = { start: 1, end: 5 };
-  title = 'Settlement';
+  title = 'Banking';
   breadcrumb: any = [{title: 'Settlement', url: '/' }];
   uid = '';
   user: any;
@@ -68,6 +67,7 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
   constructor(
       inj: Injector,
       private service: SummaryService,
+      private service1: ActionService,
       private http: HttpService,
   ) {
     super(inj);
@@ -269,6 +269,22 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
       uid: [''],
       checkbox: [''],
     });
+    this.frm2 = this.formBuilder.group({
+      amount: ['', Validators.required],
+      remark: ['', Validators.required],
+      tempamount: [''],
+      type: [''],
+      uid: [''],
+      checkbox: [''],
+    });
+    this.frm3 = this.formBuilder.group({
+      amount: ['', Validators.required],
+      remark: ['', Validators.required],
+      tempamount: [''],
+      type: [''],
+      uid: [''],
+      checkbox: [''],
+    });
   }
 
   submitForm() {
@@ -291,12 +307,28 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
     }
   }
 
-  submitFormAdmin() {
-    if (this.frm.valid && this.isSummerySubmit === false && !this.isErrorShow ) {
-      const data = this.frm.value; this.isSummerySubmit = true;
-      var encrypted= this.http.stringEncryption(data);
-   const data1= {data2:encrypted};
-      this.service.doSettlementAdmin(data1).subscribe((res) => this.onSubmitAdmin(res));
+  submitFormAdmin(){
+    const data= this.frm.value;
+    this.service.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
+  }
+  oncreditReff(res){
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
+  }
+
+  submitFormDeposit() {
+     const data=this.frm2.value;
+    this.service1.depositBalance(data).subscribe((res) => this.onSuccess(res));
+  }
+  submitFormWithdraw() {
+    const data=this.frm3.value;
+    this.service1.withdrawalBalance(data).subscribe((res) => this.onSuccess(res));
+  }
+
+  onSuccess(res) {
+    if (res.status === 1) {
+      this.frm2.reset();
+      this.frm3.reset();
     }
   }
 
@@ -336,7 +368,7 @@ onSuccessBanking(res) {
 
   // alert("hello")
   this.bankingDetails = res.data;
-
+ console.log('Inside onSuccessBanking value of this.bankingDetails:' + JSON.stringify(this.bankingDetails));
  
   //console.log('Inside onSuccessPlus of settlement component before if');
 //   if (res.status !== undefined && res.status === 1) {
@@ -402,6 +434,9 @@ onSuccessBanking(res) {
       }); // Complex headers with column visibility Datatable
     });
 
+  }
+  getFrmData(data){
+    this.uid=data.id;
   }
 
   get frmAmount() { return this.frm.get('amount'); }
