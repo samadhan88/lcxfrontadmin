@@ -5,6 +5,7 @@ import swal from 'sweetalert2';
 import {Location} from '@angular/common';
 import {ActivatedRoute} from '@angular/router';
 import {NgxSpinnerService} from 'ngx-spinner';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 declare var $;
 interface User {
@@ -17,6 +18,11 @@ interface User {
   balance: string;
   pName: string;
   remark: string;
+  creditRef?:any;
+  exposer?: string;
+  status?: any;
+  avlBalance?: string;
+  playerBalance?: string;
   isBlock: {
     text: string;
     class1: string;
@@ -62,7 +68,7 @@ class UserObj implements User {
   selector: 'app-user',
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css'],
-  providers: [SuperMasterService, ActionService]
+  providers: [SuperMasterService, ActionService,]
 })
 
 export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -74,11 +80,16 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
   cItem: User;
   isEmpty = false;
   isLoading = false;
-  dataTableId = 'DataTables_sm';
-
+  frm:FormGroup;
+  errorSummary: string;
+  isSummerySubmit: boolean = false;
+  isErrorShow: boolean = false;
+  dataTableId = 'DataTables_sm'; 
   title = 'Reference Hyper';
   createUrl = '/users/Hyper/create';
   breadcrumb: any = [{title: 'Hyper', url: '/' }, {title: 'Reference', url: '/' }];
+  balance_data:any;
+  public namess:any="akask";
 
   constructor(
       private service: SuperMasterService,
@@ -86,6 +97,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
       private loadJs: ScriptLoaderService,
       private route: ActivatedRoute,
       private spinner: NgxSpinnerService,
+      private formBuilder:FormBuilder,
       // tslint:disable-next-line:variable-name
       private _location: Location
   ) {
@@ -103,11 +115,14 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
     if ( window.localStorage.getItem('title') != null && window.localStorage.getItem('title') != undefined ) {
       this.title = 'Reference Super Master - ' + window.localStorage.getItem('title');
     }
+    
   }
 
   ngOnInit() {
     this.spinner.show();
+    this.createForm();
     this.applyFilters();
+ 
   }
 
   ngAfterViewInit() {
@@ -116,10 +131,21 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnDestroy() {
     window.localStorage.removeItem(this.dataTableId);
   }
-
+  createForm() {
+    this.frm = this.formBuilder.group({
+      amount: [''],
+      remark: [''],
+      tempamount: [''],
+      type: [''],
+      uid: [''],
+      checkbox: [''],
+    });
+  }
   applyFilters() {
     //this.service.reference(this.uid).subscribe((res) => this.onSuccess(res));
     this.service.sMreference(this.uid).subscribe((res) => this.onSuccess(res));
+    console.log(this.uid)
+   
   }
 
   onSuccess(res) {
@@ -131,6 +157,8 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
         const item3 = res.data['Client'];
         const data: User[] = [];
         this.aList = [];
+        this.balance_data = res.user_transction; 
+        
         if (item1) {
 
           
@@ -145,9 +173,13 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.plBalance = item.pl_balance;
             cData.balance = item.balance;
             cData.remark = item.remark;
+            cData.creditRef = item.cr_referance;
             cData.pName = item.pName;
             cData.smCount = item.smCount;
             cData.mCount = item.mCount;
+            cData.exposer = item.expose;
+            cData.avlBalance = item.avl_balance;
+            cData.playerBalance = item.player_balance;
             cData.cCount = item.cCount;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'Unblock' : 'Block',
@@ -178,6 +210,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.plBalance = item.pl_balance;
             cData.balance = item.balance;
             cData.remark = item.remark;
+            cData.status = item.status;
             cData.pName = item.pName;
             cData.smCount = item.smCount;
             cData.mCount = item.mCount;
@@ -287,6 +320,25 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
       this.applyFilters();
     }
   }
-
+  submitForm() {
+    if (this.frm.valid && this.isSummerySubmit === false && !this.isErrorShow ) {
+      const data = this.frm.value; this.isSummerySubmit = true;
+      console.log('Inside submitForm of settlement component value of data:' + JSON.stringify(data));
+      // var encrypted= this.http.stringEncryption(data);
+  //  const data1= {data2:encrypted};
+      // this.service1.doSettlement(this.uid, data1).subscribe((res) => this.onSubmit(res));
+    }
+  }
+  onSubmit(res) {
+    if (res.status === 1) {
+      document.getElementById('close-settlement').click();
+      this.applyFilters();
+    } else {
+      this.isErrorShow = true;
+      this.errorSummary = res.error.message;
+    }
+  }
+  get frmAmount() { return this.frm.get('amount'); }
+  get frmRemark() { return this.frm.get('remark'); }
 }
 

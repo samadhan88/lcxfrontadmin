@@ -7,33 +7,35 @@
         <div class="col-12 py-1">
             <h4 class="page-title">
 
-                {{title}}
+                {{balance_data?.role_name}}
             </h4>
         </div>
         <div class="total_box">
+        
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Balance</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU  {{balance_data?.balance}}</dd>
+                  
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Exposure</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU  {{balance_data?.total_expose}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Avail. bal.</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU {{balance_data?.total_avl_balance}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Balance</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU  {{balance_data?.balance}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Available Balance</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU  {{balance_data?.avl_balance}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Player Balance</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU {{balance_data?.total_player_balance}}</dd>
             </dl>
 
         </div>
@@ -44,13 +46,7 @@
             <table id="{{dataTableId}}" class="table w-100 nowrap table-hover">
                 <thead class="bg-danger">
                     <tr class="text-white">
-                        <!-- <th data-toggle="true">#</th>
-                        <th>Name [username]</th>
-
-                        <th>sharing (%)</th>
-                        <th>sharing P&L</th>
-                        <th>Balance</th>
-                        <th>Note</th> -->
+                   
 
                         <th class="text-center">Account</th>
                         <th class="text-center">Credit Ref.</th>
@@ -67,21 +63,7 @@
                 <tbody>
 
                     <tr *ngFor="let item of aList; let i = index;" class="text-dark">
-                        <!-- <td>{{ i + page.start }}</td>
-                        <td>
-
-
-                            <a routerLink="/users/super-master/reference/{{item.id}}"
-                                [ngClass]=" item?.role === 'CL' ? 'name2' : 'name1'" target="_blank"><span
-                                    [ngClass]="{roleh: item?.role == 'Hy', rolea: item?.role == 'AG', rolec: item?.role == 'CL'}">{{item.role}}</span>{{item.name}}
-                                [{{item.username}}] </a>
-
-                        </td>
-
-                        <td>{{item.pl}} %</td>
-                        <td [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><strong>{{item.plBalance}}</strong></td>
-                        <td><strong>{{item.balance}}</strong></td>
-                        <td>{{item.remark}}</td> -->
+                       
                         <td class="text-center cursor-pointer">
 
                             <span class="name1" routerLink="/users/super-master/reference/{{item.id}}">{{item.name}}
@@ -89,15 +71,15 @@
 
                         </td>
                         <td class="text-center cursor-pointer" data-toggle="modal" data-target="#clientref">
-                            100 <i class="mdi mdi-lead-pencil"></i>
+                            {{item?.creditRef==!null?"item?.creditRef":"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
                         <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a
                                 (click)="clearSettlement(item)">{{item.plBalance}}</a></td>
-                        <td class="text-center">{{item.pl}} %</td>
-                        <td class="text-center"><strong>{{item.balance}}</strong></td>
-                        <td class="text-center"><strong>{{item.balance}}</strong></td>
-                        <td class="text-center"><strong>{{item.balance}}</strong></td>
-                        <td class="text-center"><strong>Active</strong></td>
+                        <td class="text-center">{{item.exposer > 0?item.exposer:"-" }}</td>
+                        <td class="text-center"><strong>{{item.avlBalance > 0?item.avlBalance:"-"}}</strong></td>
+                        <td class="text-center"><strong>{{item.playerBalance > 0?item.playerBalance:"-"}}</strong></td>
+                        <td class="text-center"><strong>{{item.plBalance> 0?item.plBalance:"-"}}</strong></td>
+                        <td [ngClass]="{'text-center':true,'text-success':item.status ==1,'text-danger':item.status != 1}"><strong>{{item.status ==1?"Active":"Deactive"}}</strong></td>
 
                         <td class="sm-buttons" nowrap="nowrap">
                             <div>
@@ -127,7 +109,7 @@
 </div>
 
 
-<div class="modal fade modal-s1 modal-one clear-settlement-admin" id="clientref" tabindex="-1"
+ <div class="modal fade modal-s1 modal-one clear-settlement-admin" id="clientref" tabindex="-1"
     aria-labelledby="clientref" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -155,9 +137,7 @@
                             <input type="password" required formControlName="remark" class="form-control"
                                 placeholder="password">
                         </div>
-                        <!-- <p class="form-refer-text"> <span class="show-error red"
-                                *ngIf="frmRemark.invalid && (frmRemark.dirty || frmRemark.touched)">Remark Not Null! |
-                            </span> Remark | Ex xyz</p> -->
+                      
                     </div>
                     <div class="form-group text-center">
                         <div class="button-list">
@@ -173,4 +153,5 @@
 
     </div>
 
-</div>
+</div>  
+ 

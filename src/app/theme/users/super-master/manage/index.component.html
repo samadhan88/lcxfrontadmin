@@ -9,9 +9,18 @@
                 <!--<a class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
           <i class="mdi mdi-arrow-left"></i> Back
         </a>-->
-                {{title}}
+                {{balance_data?.role_name}}
             </h4>
-        </div>
+            <!-- <div class="content"> 
+                <div class="arrow1">
+                   <a class="arrow">Arrow</a>
+                   <a class="arrow">Arrow</a>
+                   <a class="arrow">Arrow</a>
+                </div>
+            </div> -->
+        </div> 
+
+
         <div class="col-5 text-right py-1">
             <a *ngIf="user?.role == 'ADMIN' || user?.role == 'ADMIN2' || user?.role == 'SM1'" routerLink="{{createUrl}}"
                 class="btn btn-xs btn-create font-weight-bold text-uppercase create-btn">Create New</a>
@@ -20,27 +29,27 @@
         <div class="total_box">
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Balance</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU  {{balance_data?.total_balance}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Exposure</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU  {{balance_data?.total_expose}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Avail. bal.</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU  {{balance_data?.total_avl_balance}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Balance</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU  {{balance_data?.balance}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Available Balance</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU  {{balance_data?.avl_balance}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Player Balance</dt>
-                <dd id="totalBalance">PBU 105.20</dd>
+                <dd id="totalBalance">PBU  {{balance_data?.total_player_balance}}</dd>
             </dl>
 
         </div>
@@ -116,21 +125,21 @@
 
                         </td>
                         <td class="text-center cursor-pointer" data-toggle="modal" data-target="#clientref">
-                            100 <i class="mdi mdi-lead-pencil"></i>
+                            {{item?.creditRef==!null?"item?.creditRef":"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
                         <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a
                                 (click)="clearSettlement(item)">{{item.plBalance}}</a></td>
-                        <td class="text-center">{{item.pl}} %</td>
-                        <td class="text-center"><strong>{{item.balance}}</strong></td>
-                        <td class="text-center"><strong>{{item.balance}}</strong></td>
-                        <td class="text-center"><strong>{{item.balance}}</strong></td>
-                        <td class="text-center"><strong>Active</strong></td>
+                        <td class="text-center">{{item.exposer}}</td>
+                        <td class="text-center"><strong>{{item.avlBalance}}</strong></td>
+                        <td class="text-center"><strong>{{item.playerBalance}}</strong></td>
+                        <td class="text-center"><strong>{{item.pl}}</strong></td>
+                        <td class="text-center"><strong [ngClass]="item.isBlock.class1">{{item.isBlock.text ==="User Unblock"?"Active":"Deactive"}}</strong></td>
 
 
 
                         <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
                             <a (click)="doStatusUpdate(item.id, 1)"
-                                class="btn btn-xs text-light border-0 bg-{{item.isBlock.class1}}"
+                                class="btn btn-xs text-light border-0 bg-{{item.isLock.class1}}"
                                 title="{{item.isBlock.text}}">
                                 <i class="mdi {{item.isBlock.class2}}"></i>
                             </a>

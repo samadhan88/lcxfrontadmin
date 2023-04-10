@@ -62,6 +62,7 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
   isCanSettle: boolean = false;
   isCheckBox: boolean = false;
   isErrorShow: boolean = false;
+  bankingDetails:any=[];
 
   // tslint:disable-next-line:max-line-length
   constructor(
@@ -83,6 +84,7 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
     this.spinner.show();
     this.createForm();
     this.applyFilters();
+    this.bnkingdata();
   }
 
   ngAfterViewInit() {
@@ -321,6 +323,72 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
     if ( this.userBalance < 0 ) { this.isErrorShow = true; } else { this.isErrorShow = false; }
     this.isSummerySubmit = false;
   }
+
+//lokehs
+
+bnkingdata() {
+  
+  this.service.bankingDetails().subscribe((res) => this.onSuccessBanking(res));
+}
+
+onSuccessBanking(res) { 
+
+
+  // alert("hello")
+  this.bankingDetails = res.data;
+
+ 
+  //console.log('Inside onSuccessPlus of settlement component before if');
+//   if (res.status !== undefined && res.status === 1) {
+//     if (res.cUserData !== undefined) {
+//       const data=this.http.stringDecryption(res.cUserData);
+//       this.cUserName = data.cUserName;
+//       this.pUserId =  data.pid;
+//       this.isBack =  data.isBack;
+//       this.isCanSettle = data.isCanSettle;
+//       //console.log('Inside onSuccessMinus of if statement value of data:' + JSON.stringify(data));
+//     }
+
+//     if (res.data !== undefined && res.data !== undefined) {
+// //        $('#ScrollVerticalPlus').dataTable().fnDestroy();
+
+//       this.aListTotal = this.http.stringDecryption(res.totalData);
+//       this.newTotalList = this.http.stringDecryption(res.newtotalData);
+    
+//       const data: userData[] = [];
+//       if (res.data.length > 0) {
+//         const items = this.http.stringDecryption(res.data);
+//         //console.log('Inside onSuccessPlus of if statement value of items:' + JSON.stringify(items));
+//         this.aList = [];
+//         for (const item of items) {
+//           const cData: userData = new userDataObj();
+//           cData.id = item.uid;
+//           cData.pid = item.pid;
+//           cData.name = item.name;
+//           cData.role = item.role;
+//           cData.pl = item.pl;
+//           cData.pl2 = '0';
+//           cData.pltype = item.pl_type;
+//            if(item.pl!=0){
+//             this.aList.push(cData);
+//            }
+//            else{
+//             data.push(cData);
+//            }
+//         }
+//       } else {
+//         this.isEmpty = true;
+//       }
+
+//       this.allList = data;
+//       this.page.end = this.page.end + res.data.length - 1;
+// //      this.loadScript();
+//       this.spinner.hide();
+//     }
+  // }
+ 
+   
+}  
 
   loadScript() {
     // tslint:disable-next-line:only-arrow-functions

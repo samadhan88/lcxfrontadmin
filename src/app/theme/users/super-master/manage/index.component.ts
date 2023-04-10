@@ -14,6 +14,10 @@ interface User {
   balance: string;
   pName: string;
   remark: string;
+  creditRef?: string;
+  exposer?: string;
+  avlBalance?: string;
+  playerBalance?: string;
   isBlock: {
     text: string;
     class1: string;
@@ -37,7 +41,7 @@ class UserObj implements User {
   plBalance: string;
   balance: string;
   pName: string;
-  remark: string;
+  remark: string;  
   isBlock: {
     text: string;
     class1: string;
@@ -82,6 +86,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
   isCheckBox: boolean = false;
   createUrl = '/users/super-master/create';
   breadcrumb: any = [{title: 'Super Master', url: '/' }, {title: 'Manage', url: '/' }];
+  balance_data:any;
 
   constructor(
       inj: Injector,
@@ -147,9 +152,11 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
         $('#DataTables_sm').dataTable().fnDestroy();
         const data: User[] = [];
 
+        this.balance_data = res.user_transction; 
         if (res.data.length > 0) {
-          const items = this.http.stringDecryption(res.data);
+          const items = this.http.stringDecryption(res.data); 
           this.aList = [];
+          
           for (const item of items) {
             const cData: User = new UserObj();
 
@@ -164,9 +171,13 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
             cData.smCount = item.smCount;
             cData.mCount = item.mCount;
             cData.cCount = item.cCount;
+            cData.creditRef = item.cr_referance;
+            cData.exposer = item.expose;
+            cData.avlBalance = item.avl_balance;
+            cData.playerBalance = item.player_balance;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'User Unblock' : 'User Block',
-              class1: item.isBlock === 1 ? 'success' : 'danger',
+              class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
               class2: item.isBlock === 1 ? 'mdi-check' : 'mdi-close'
             };
             cData.isLock = {
@@ -305,7 +316,9 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
       this.errorSummary = res.error.message;
     }
   }
-
+  submitFormAdmin(){
+  
+  }
   loadScript() {
     // tslint:disable-next-line:only-arrow-functions
     $(document).ready( function() {
@@ -376,4 +389,5 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
     get frmRemark() { return this.frm.get('remark'); }
 
 }
+
 

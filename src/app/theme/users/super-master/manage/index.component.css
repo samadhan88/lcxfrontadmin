@@ -37,3 +37,37 @@
     line-height: 20px;
     font-weight: 700;
 }
+
+.arrow {
+    cursor: pointer;
+    display: inline-block;  
+    height: 40px;
+    margin-left: 40px;
+    margin-right: -22px;
+    position: relative;
+    line-height: 2.5em;
+    padding-left: 1em;
+    padding-right: 2em;
+    background: rgb(153, 43, 43);
+    color: black;
+}
+.arrow:after {
+     
+      border-left: 20px solid rgb(145, 36, 36);
+    }
+ 
+  
+  .arrow:after {
+
+    content: "";
+    position: absolute;
+    border-bottom: 20px solid transparent;
+    border-top: 20px solid transparent;
+    height: 0px;
+    width: 0px;
+    margin-right: -19px;
+    right: 0; 
+  }
+  .arrow1{
+    display: flex;
+  }

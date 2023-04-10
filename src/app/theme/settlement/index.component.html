@@ -74,24 +74,24 @@
             </thead>
             <tbody>
 
-                <tr class="text-dark">
+                <tr class="text-dark" *ngFor="let bnkdata of bankingDetails">
 
                     <td class="text-center cursor-pointer">
 
-                        <span class="name1">Raman
+                        <span class="name1">{{bnkdata.username}}
                         </span>
 
                     </td>
-                    <td class="text-center"><strong>100</strong></td>
-                    <td class="text-center"><a>100</a></td>
-                    <td class="text-center">100%</td>
+                    <td class="text-center"><strong>{{bnkdata.balance}}</strong></td>
+                    <td class="text-center"><a>{{bnkdata.avl_balance}}</a></td>
+                    <td class="text-center">{{bnkdata.expose}}</td>
                     <td _ngcontent-ehx-c8="" class="sm-buttons text-center " nowrap="nowrap"><a class="btn btn-xs btn-w"
                             routerLink="/users/action/deposit" title="Free Chips in">D</a></td>
                     <td class="sm-buttons text-center ng-star-inserted" nowrap="nowrap"><a class="btn btn-xs btn-w"
                             routerLink="/users/action/withdrawal" title="Free Chips out">W</a></td>
 
                     <td class="text-center cursor-pointer" data-toggle="modal" data-target="#clientref">
-                        100 <i class="mdi mdi-lead-pencil"></i>
+                        {{bnkdata.avl_credit_ref}} <i class="mdi mdi-lead-pencil"></i>
                     </td>
                     <td class="text-center"><strong>100</strong></td>
 
