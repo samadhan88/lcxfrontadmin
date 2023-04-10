@@ -1,52 +1,71 @@
 <!-- Start Content-->
 <div class="container-fluid border-danger">
+    <div class="d-flex">
+        <div class="p-1 page-title align-self-center">
+            <a *ngIf="isBack" (click)="goToUserSummaryBack(pUserId)"
+                class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
+                <i class="mdi mdi-arrow-left"></i> Back
+            </a>
+            {{title}}
+        </div>
+        <div class="m-auto p-1">
+            <select class=" form-select py-1 px-3 bg-dark text-white text-center">
 
-    <div class="row align-items-center pb-0">
-        <div class="col-md-12 py-1">
-            <h4 class="page-title d-inline">
+                <option selected value="1">Active</option>
+                <option value="0">blocked</option>
+                <option value="2">All</option>
+            </select>
+        </div>
+        <div class="ml-auto new">
+
+            <p class="header">your Balance</p>
+            <p class="value">{{newTotalList?.balance}}</p>
+
+        </div>
+    </div>
+
+    <!-- <div class="row align-items-center pb-0">
+        <div class="col-md-12 py-1  d-inline">
+            <div class="page-title d-flex">
                 <a *ngIf="isBack" (click)="goToUserSummaryBack(pUserId)"
                     class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
                     <i class="mdi mdi-arrow-left"></i> Back
                 </a>
                 {{title}}
-                <!-- <button *ngIf="user.role == 'ADMIN'" (click)="clearSettlementAdmin()"
-                    class="pull-right btn btn-danger text-uppercase font-weight-bold btn-xs">Admin Settlement</button> -->
-            </h4>
-        </div>
-    </div>
+     
 
-    <div class="row ">
+                <select class=" form-select py-1 px-3 bg-dark text-white text-center">
+                  
+                    <option selected value="1">Active</option>
+                    <option value="0">blocked</option>
+                    <option value="2">All</option>
+                </select>
+
+                <div class="pull-right new">
+                    <p class="header">your Balance</p>
+                    <p class="value">{{newTotalList?.balance}}</p>
+                </div>
+            </div>
+
+        </div>
+    </div> -->
+
+    <!-- <div class="row ">
         <div class="col-12 d-inline-flex new">
             <div class="col-3">
                 <p class="header">your Balance</p>
                 <p class="value">{{newTotalList?.balance}}</p>
             </div>
-            <!--<div class="col-3">
-                <p class="header">Total Avail. bal.</p>
-                <p class="value">{{newTotalList?.available_bal}}</p>
-            </div>
-            <div class="col-3">
-                <p class="header">Upline P/L</p>
-                <p class="value">{{newTotalList?.pl_balance}}</p>
-            </div>
-            <div class="col-3 border-0">
-                <p class="header">Our Commission</p>
-                <p class="value">{{newTotalList?.commission}}</p>
-            </div>-->
+        
 
 
 
         </div>
 
-    </div>
+    </div> -->
 
     <div class="col-12 text-center">
-        <select class="form-select py-1 px-3 bg-dark text-white">
-            <!--<option selected>select status</option>-->
-            <option selected value="1">Active</option>
-            <option value="0">blocked</option>
-            <option value="2">All</option>
-        </select>
+
         <!--<button type="button" class="btn btn-success ml-2" (click)="selectEventBystatus(placeId)" >Submit</button>-->
 
     </div>
@@ -85,15 +104,19 @@
                     <td class="text-center"><strong>{{bnkdata.balance}}</strong></td>
                     <td class="text-center"><a>{{bnkdata.avl_balance}}</a></td>
                     <td class="text-center">{{bnkdata.expose}}</td>
-                    <td class="sm-buttons text-center " nowrap="nowrap" routerLink="/users/action/deposit/{{bnkdata.id}}" ><a class="btn btn-xs btn-w"
-                             title="Free Chips in">D</a></td>
-                    <td class="sm-buttons text-center" nowrap="nowrap" routerLink="/users/action/withdrawal/{{bnkdata.id}}"><a class="btn btn-xs btn-w"
-                             title="Free Chips out">W</a></td>
+                    <td class="sm-buttons text-center " nowrap="nowrap"
+                        routerLink="/users/action/deposit/{{bnkdata.id}}"><a class="btn btn-xs btn-w"
+                            title="Free Chips in">D</a></td>
+                    <td class="sm-buttons text-center" nowrap="nowrap"
+                        routerLink="/users/action/withdrawal/{{bnkdata.id}}"><a class="btn btn-xs btn-w"
+                            title="Free Chips out">W</a></td>
 
                     <td class="text-center cursor-pointer" data-toggle="modal" data-target="#clientref">
                         {{bnkdata.cr_referance}} <i class="mdi mdi-lead-pencil" (click)="getFrmData(bnkdata)"></i>
                     </td>
-                    <td class="text-center" [ngClass]=" bnkdata.avl_credit_ref>=0 ? 'plus' : 'minus'" ><strong>{{bnkdata.avl_credit_ref}}</strong></td>
+                    <td class="text-center" [ngClass]=" bnkdata.avl_credit_ref>=0 ? 'plus' : 'minus'">
+                        <strong>{{bnkdata.avl_credit_ref}}</strong>
+                    </td>
 
 
 
@@ -278,8 +301,8 @@
                     <div class="form-group mb-3">
                         <label>Amount</label>
                         <div class="input-group">
-                            <input type="number" required formControlName="amount"
-                                 class="form-control" placeholder="Amount">
+                            <input type="number" required formControlName="amount" class="form-control"
+                                placeholder="Amount">
                         </div>
                         <p class="form-refer-text"> <span class="show-error red"
                                 *ngIf="frmAmount.invalid && (frmAmount.dirty || frmAmount.touched)">Invalid Amount ! |
@@ -312,4 +335,3 @@
     </div>
 
 </div>
-

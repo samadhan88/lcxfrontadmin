@@ -50,8 +50,10 @@
   margin-bottom: 0px;
 }
 
-.new .col-3 {
-  border-right: 1px solid #000;
+.new {
+
+  padding: 8px 15px;
+  background: rgba(209, 206, 206, 1);
 
 }
 
@@ -59,14 +61,14 @@
   color: #4d4a4a;
   text-transform: capitalize;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 10px;
 }
 
 .value {
   color: #243a48;
-  font-size: 15px;
+  font-size: 13px;
   text-transform: uppercase;
-  font-weight: bold;
+  font-weight: 900;
 }
 
 .table {
