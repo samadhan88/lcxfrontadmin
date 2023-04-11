@@ -6,52 +6,43 @@
         <!--back & create-->
         <div class="col-7 py-1">
             <h4 class="page-title">
-                <!--<a class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
-          <i class="mdi mdi-arrow-left"></i> Back
-        </a>-->
+
                 {{balance_data?.role_name}}
             </h4>
-            <!-- <div class="content"> 
-                <div class="arrow1">
-                   <a class="arrow">Arrow</a>
-                   <a class="arrow">Arrow</a>
-                   <a class="arrow">Arrow</a>
-                </div>
-            </div> -->
-        </div> 
+
+        </div>
 
 
         <div class="col-5 text-right py-1">
-            <!--<a *ngIf="user?.role == 'ADMIN' || user?.role == 'ADMIN2' || user?.role == 'SM1'" routerLink="{{createUrl}}"
-                class="btn btn-xs btn-create font-weight-bold text-uppercase create-btn">Create New</a>-->
-                <a  routerLink="{{createUrl}}"
+
+            <a routerLink="{{createUrl}}"
                 class="btn btn-xs btn-create font-weight-bold text-uppercase create-btn">Create New</a>
         </div>
 
         <div class="total_box">
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Balance</dt>
-                <dd id="totalBalance">PBU  {{balance_data?.total_balance}}</dd>
+                <dd id="totalBalance">PBU {{balance_data?.total_balance}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Exposure</dt>
-                <dd id="totalBalance">PBU  {{balance_data?.total_expose}}</dd>
+                <dd id="totalBalance">PBU {{balance_data?.total_expose}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Avail. bal.</dt>
-                <dd id="totalBalance">PBU  {{balance_data?.total_avl_balance}}</dd>
+                <dd id="totalBalance">PBU {{balance_data?.total_avl_balance}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Balance</dt>
-                <dd id="totalBalance">PBU  {{balance_data?.balance}}</dd>
+                <dd id="totalBalance">PBU {{balance_data?.balance}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Available Balance</dt>
-                <dd id="totalBalance">PBU  {{balance_data?.avl_balance}}</dd>
+                <dd id="totalBalance">PBU {{balance_data?.avl_balance}}</dd>
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Player Balance</dt>
-                <dd id="totalBalance">PBU  {{balance_data?.total_player_balance}}</dd>
+                <dd id="totalBalance">PBU {{balance_data?.total_player_balance}}</dd>
             </dl>
 
         </div>
@@ -61,12 +52,11 @@
         <div class="col-12 text-center">
             <select class="form-select py-1 px-3 bg-dark text-white"
                 (change)="selectEventBystatus($event.target.value)">
-                <!--<option selected>select status</option>-->
                 <option selected value="1">Active</option>
                 <option value="0">blocked</option>
                 <option value="2">All</option>
             </select>
-            <!--<button type="button" class="btn btn-success ml-2" (click)="selectEventBystatus(placeId)" >Submit</button>-->
+
 
         </div>
         <!--back & create-->
@@ -75,18 +65,10 @@
             <table id="{{dataTableId}}" class="table w-100 nowrap table-hover">
                 <thead class="bg-danger">
                     <tr class="text-white">
-                        <!-- <th data-toggle="true" class="text-center">S.No</th>
-                        <th class="text-center">Name [username]</th>
-
-                        <th class="text-center">sharing (%)</th>
-                        <th class="text-center">sharing P&L</th>
-                        <th class="text-center">Balance</th>
-                        <th class="text-center">Note</th> -->
 
 
                         <th class="text-center">Account</th>
                         <th class="text-center">Credit Ref.</th>
-                        <!--<th class="text-center">Avl.Credit Ref.</th>-->
                         <th class="text-center">Balance</th>
                         <th class="text-center">Exposure</th>
                         <th class="text-center">Avail. bal.</th>
@@ -98,8 +80,7 @@
                         <th *ngIf="user?.role != 'SA'">b</th>
 
                         <th *ngIf="user?.role != 'SA' && user?.role === 'ADMIN' ">d</th>
-                        <!-- <th *ngIf="user?.role != 'SA'">w</th>
-                        <th *ngIf="user?.role != 'SA'">c</th> -->
+
                         <th *ngIf="user?.role != 'SA'">p</th>
                         <th *ngIf="user?.role != 'SA'">CS</th>
                         <th class="text-center" *ngIf="user?.role != 'SA'">action</th>
@@ -108,49 +89,38 @@
                 <tbody>
 
                     <tr *ngFor="let item of aList; let i = index;" class="text-dark">
-                        <!-- <td class="text-center">{{ i + page.start }}</td>
+
                         <td class="text-center cursor-pointer">
 
                             <span class="name1" routerLink="/users/super-master/reference/{{item.id}}">{{item.name}}
                                 [{{item.username}}]</span>
 
                         </td>
-
-                        <td class="text-center">{{item.pl}} %</td>
-                        <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a
-                                (click)="clearSettlement(item)">{{item.plBalance}}</a></td>
-                        <td class="text-center"><strong>{{item.balance}}</strong></td>
-                        <td class="text-center">{{item.remark}}</td> -->
-                        <td class="text-center cursor-pointer">
-
-                            <span class="name1" routerLink="/users/super-master/reference/{{item.id}}">{{item.name}}
-                                [{{item.username}}]</span>
-
-                        </td>
-                        <td class="text-center cursor-pointer" *ngIf="item.creditRef != ''" (click)="getFrmData(item)" data-toggle="modal" data-target="#clientref">
+                        <td class="text-center cursor-pointer" *ngIf="item.creditRef != ''" (click)="getFrmData(item)"
+                            data-toggle="modal" data-target="#clientref">
                             {{item.creditRef}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
-                        <td class="text-center cursor-pointer" *ngIf="item.creditRef == ''" (click)="getFrmData(item)" data-toggle="modal" data-target="#clientref">
+                        <td class="text-center cursor-pointer" *ngIf="item.creditRef == ''" (click)="getFrmData(item)"
+                            data-toggle="modal" data-target="#clientref">
                             {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
-                        <!--<td class="text-center" *ngIf="item.avlcreditRef != 0"  >
-                            {{item.avlcreditRef}}
-                        </td>
-                        <td class="text-center" *ngIf="item.avlcreditRef == 0"  >
-                            {{"0"}}
-                        </td>-->
-                        <td class="text-center" ><a
-                                (click)="clearSettlement(item)">{{item.plBalance}}</a></td>
+
+                        <td class="text-center"><a (click)="clearSettlement(item)">{{item.plBalance}}</a></td>
                         <td class="text-center" [ngClass]="'minus'">{{item.exposer}}</td>
                         <td class="text-center"><strong>{{item.avlBalance}}</strong></td>
                         <td class="text-center"><strong>{{item.playerBalance}}</strong></td>
-                        <td class="text-center" *ngIf="item.avlcreditRef != 0"  >
+                        <td class="text-center" *ngIf="item.avlcreditRef != 0">
                             {{item.avlcreditRef}}
                         </td>
-                        <td class="text-center" *ngIf="item.avlcreditRef == 0"  >
+                        <td class="text-center" *ngIf="item.avlcreditRef == 0">
                             {{"0"}}
                         </td>
-                        <td class="text-center"><strong [ngClass]="item.isBlock.class1">{{item.isBlock.text ==="User Unblock"?"Active":"Deactive"}}</strong></td>
+                        <td class="text-center">
+                            <strong [ngClass]="item.isBlock.class1">
+                                {{item.isBlock.text ==="User Unblock"?"Active":"Deactive"}}
+
+                            </strong>
+                        </td>
 
 
 
@@ -175,14 +145,7 @@
                                 <i class="mdi mdi-delete"></i>
                             </a>
                         </td>
-                        <!-- <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
-                            <a routerLink="/users/action/withdrawal/{{item.id}}" class="btn btn-xs btn-w"
-                                title="Free Chips out">W</a>
-                        </td>
-                        <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
-                            <a routerLink="/users/action/deposit/{{item.id}}" class="btn btn-xs btn-d"
-                                title="Free Chips in">D</a>
-                        </td> -->
+
                         <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
                             <a routerLink="/users/action/reset-password/{{item.id}}" class="btn btn-xs btn-rp"
                                 title="chnage password">P</a>
@@ -288,8 +251,8 @@
                     <div class="form-group mb-3">
                         <label>Amount</label>
                         <div class="input-group">
-                            <input type="number" required formControlName="amount"
-                                 class="form-control" placeholder="Amount">
+                            <input type="number" required formControlName="amount" class="form-control"
+                                placeholder="Amount">
                         </div>
                         <p class="form-refer-text"> <span class="show-error red"
                                 *ngIf="frmAmount.invalid && (frmAmount.dirty || frmAmount.touched)">Invalid Amount ! |
