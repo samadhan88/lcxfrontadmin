@@ -111,8 +111,11 @@
                         routerLink="/users/action/withdrawal/{{bnkdata.id}}"><a class="btn btn-xs btn-w"
                             title="Free Chips out">W</a></td>
 
-                    <td class="text-center cursor-pointer" data-toggle="modal" data-target="#clientref">
+                    <td class="text-center cursor-pointer" *ngIf="bnkdata.cr_referance != ''" data-toggle="modal" data-target="#clientref">
                         {{bnkdata.cr_referance}} <i class="mdi mdi-lead-pencil" (click)="getFrmData(bnkdata)"></i>
+                    </td>
+                    <td class="text-center cursor-pointer" *ngIf="bnkdata.cr_referance == ''" data-toggle="modal" data-target="#clientref">
+                        {{0}} <i class="mdi mdi-lead-pencil" (click)="getFrmData(bnkdata)"></i>
                     </td>
                     <td class="text-center" [ngClass]=" bnkdata.avl_credit_ref>=0 ? 'plus' : 'minus'">
                         <strong>{{bnkdata.avl_credit_ref}}</strong>
@@ -297,7 +300,7 @@
                 <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
             </div>
             <div class="modal-body">
-                <form [formGroup]="frm" (ngSubmit)="submitFormcredit()">
+                <form [formGroup]="frm" >
                     <div class="form-group mb-3">
                         <label>Amount</label>
                         <div class="input-group">

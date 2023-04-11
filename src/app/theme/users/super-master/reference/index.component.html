@@ -14,7 +14,7 @@
         
             <dl id="totalBalanceDL" class="total_dl" style="">
                 <dt>Total Balance</dt>
-                <dd id="totalBalance">PBU  {{balance_data?.balance}}</dd>
+                <dd id="totalBalance">PBU  {{balance_data?.total_balance}}</dd>
                   
             </dl>
             <dl id="totalBalanceDL" class="total_dl" style="">
@@ -67,8 +67,10 @@
                        
                         <td class="text-center cursor-pointer">
 
-                            <span class="name1" routerLink="/users/super-master/reference/{{item.id}}">{{item.name}}
-                                [{{item.username}}]</span>
+                            <!--<span class="name1" routerLink="/users/super-master/reference/{{item.id}}">{{item.name}}
+                                [{{item.username}}]</span>-->
+                                <a routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
+                                title="Free Chip In">{{item.name}}[{{item.username}}]</a>
 
                         </td>
                         <td class="text-center cursor-pointer" *ngIf="item.creditRef != ''" (click)="getFrmData(item)" data-toggle="modal" data-target="#clientref">
@@ -84,7 +86,7 @@
                             {{"0"}}
                         </td>
                         <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a
-                                (click)="clearSettlement(item)">{{item.plBalance}}</a></td>
+                                >{{item.plBalance}}</a></td>
                         <td class="text-center">{{item.exposer > 0?item.exposer:"-" }}</td>
                         <td class="text-center"><strong>{{item.avlBalance > 0?item.avlBalance:"-"}}</strong></td>
                         <td class="text-center"><strong>{{item.playerBalance > 0?item.playerBalance:"-"}}</strong></td>
@@ -133,7 +135,7 @@
                         <label>Amount</label>
                         <div class="input-group">
                             <input type="number" required formControlName="amount"
-                                (input)="settlement(frm.get('amount'))" class="form-control" placeholder="Amount">
+                                 class="form-control" placeholder="Amount">
                         </div>
                         <p class="form-refer-text"> <span class="show-error red"
                                 *ngIf="frmAmount.invalid && (frmAmount.dirty || frmAmount.touched)">Invalid Amount ! |

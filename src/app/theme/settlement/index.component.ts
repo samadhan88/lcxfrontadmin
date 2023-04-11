@@ -83,7 +83,7 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
   ngOnInit() {
     this.spinner.show();
     this.createForm();
-    this.applyFilters();
+    //this.applyFilters();
     this.bnkingdata();
   }
 
@@ -369,7 +369,7 @@ onSuccessBanking(res) {
   // alert("hello")
   this.bankingDetails = res.data;
  console.log('Inside onSuccessBanking value of this.bankingDetails:' + JSON.stringify(this.bankingDetails));
- 
+ this.spinner.hide();
   //console.log('Inside onSuccessPlus of settlement component before if');
 //   if (res.status !== undefined && res.status === 1) {
 //     if (res.cUserData !== undefined) {

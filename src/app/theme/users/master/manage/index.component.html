@@ -13,7 +13,7 @@
             </h4>
         </div>
         <div class="col-5 text-right py-1">
-            <a *ngIf="user?.role == 'ADMIN' || user?.role == 'ADMIN2' || user?.role == 'SM1' || user?.role == 'SM2' "
+            <a
                 routerLink="{{createUrl}}"
                 class="btn btn-xs btn-create font-weight-bold text-uppercase create-btn">Create New</a>
         </div>
