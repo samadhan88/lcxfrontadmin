@@ -50,7 +50,7 @@
 
                         <th class="text-center">Account</th>
                         <th class="text-center">Credit Ref.</th>
-                        <th class="text-center">Avl.Credit Ref.</th>
+                        <!--<th class="text-center">Avl.Credit Ref.</th>-->
                         <th class="text-center">Balance</th>
                         <th class="text-center">Exposure</th>
                         <th class="text-center">Avail. bal.</th>
@@ -79,19 +79,20 @@
                         <td class="text-center cursor-pointer" *ngIf="item.creditRef == ''" (click)="getFrmData(item)" data-toggle="modal" data-target="#clientref">
                             {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
+                        <td class="text-center" *ngIf="item?.role != 'CL'" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a
+                                >{{item.plBalance}}</a></td>
+                                <td class="text-center" *ngIf="item?.role == 'CL'" [ngClass]=" item?.balance > 0 ? 'plus' : 'minus'"><a
+                                    >{{item.balance}}</a></td>
+                        <td class="text-center">{{item.exposer > 0? item.exposer : "-" }}</td>
+                        <td class="text-center"><strong>{{item.avlBalance > 0?item.avlBalance:"-"}}</strong></td>
+                        <td class="text-center"><strong>{{item.playerBalance > 0?item.playerBalance:"-"}}</strong></td>
                         <td class="text-center" *ngIf="item.avlcreditRef != 0"  >
                             {{item.avlcreditRef}}
                         </td>
                         <td class="text-center" *ngIf="item.avlcreditRef == 0"  >
                             {{"0"}}
                         </td>
-                        <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a
-                                >{{item.plBalance}}</a></td>
-                        <td class="text-center">{{item.exposer > 0?item.exposer:"-" }}</td>
-                        <td class="text-center"><strong>{{item.avlBalance > 0?item.avlBalance:"-"}}</strong></td>
-                        <td class="text-center"><strong>{{item.playerBalance > 0?item.playerBalance:"-"}}</strong></td>
-                        <td class="text-center"><strong>{{item.plBalance> 0?item.plBalance:"-"}}</strong></td>
-                        <td [ngClass]="{'text-center':true,'text-success':item.status ==1,'text-danger':item.status != 1}"><strong>{{item.status ==1?"Active":"Deactive"}}</strong></td>
+                        <td class="text-center"><strong [ngClass]="item.isBlock.class1">{{item.isBlock.text ==="Unblock"?"Active":"Deactive"}}</strong></td>
 
                         <td class="sm-buttons" nowrap="nowrap">
                             <div>

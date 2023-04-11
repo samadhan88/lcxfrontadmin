@@ -216,6 +216,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.balance = item.balance;
             cData.remark = item.remark;
             cData.status = item.status;
+            cData.exposer = item.expose;
             cData.creditRef = item.cr_referance;
             cData.avlcreditRef = item.avl_credit_ref;
             cData.pName = item.pName;
@@ -252,6 +253,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.remark = item.remark;
             cData.creditRef = item.cr_referance;
             cData.avlcreditRef = item.avl_credit_ref;
+            cData.exposer = item.expose;
             cData.pName = item.pName;
             cData.smCount = item.smCount;
             cData.mCount = item.mCount;
@@ -275,6 +277,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
 
         this.aList = data;
         this.page.end = this.page.end ;
+        console.log('Inside submitFormAdmin value of this.aList is:' + JSON.stringify(this.aList));
         // this.loadJs.load('script' , 'assets/js/datatables.init.js');
         this.loadScript();
       }

@@ -76,7 +76,7 @@ export class LeftSidebarComponent implements OnInit, AfterViewInit {
     await this.service.getList().subscribe(
       // tslint:disable-next-line:no-shadowed-variable
       (data) => {
-  //console.log('Inside LeftSidebarComponent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
+  console.log('Inside LeftSidebarComponent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
         this.onSuccess(data);
       },
       error => {
@@ -105,7 +105,7 @@ export class LeftSidebarComponent implements OnInit, AfterViewInit {
         this.onLineClient = data.onLineClient;
        
       }
-    //   console.log('Inside LeftSidebarComponent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
+       console.log('Inside LeftSidebarComponent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
     }
   }
  gotoRoute(slug){
@@ -226,7 +226,7 @@ this.onSuccessGetBalance(data)
   changeClass(id, title, selectedId, closeMenu) {
     $('.activemenu').removeClass('active');
     $('#' + selectedId).addClass('active');
-    if (title === 'Level') {
+    if (title === 'Downline List') {
         $('.inActivegroup').toggle();
         $('.reportsgroup').hide();
         $('.manage-system').hide();
