@@ -1,10 +1,11 @@
 import { Component, OnInit, AfterViewInit, OnDestroy  } from '@angular/core';
-import {ActionService, MasterService} from '../../../../_api/index';
+import {ActionService, MasterService,SummaryService} from '../../../../_api/index';
 import {AuthIdentityService, ScriptLoaderService} from '../../../../_services/index';
 import swal from 'sweetalert2';
 import {Location} from '@angular/common';
 import {ActivatedRoute} from '@angular/router';
 import {NgxSpinnerService} from 'ngx-spinner';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 declare var $;
 interface User {
@@ -13,6 +14,8 @@ interface User {
   username: string;
   pl: string;
   plBalance: string;
+  creditRef?: string;
+  avlcreditRef?: string;
   balance: string;
   pName: string;
   remark: string;
@@ -37,6 +40,8 @@ class UserObj implements User {
   pl: string;
   plBalance: string;
   balance: string;
+  creditRef?: string;
+  avlcreditRef?: string;
   pName: string;
   remark: string;
   isBlock: {
@@ -69,10 +74,11 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
 
   aList: User[] = [];
   cItem: User;
+  frm:FormGroup;
   isEmpty = false;
   isLoading = false;
   dataTableId = 'DataTables_master';
-
+  balance_data:any;
   title = 'Reference Agent';
   createUrl = '/users/Agent/create';
   breadcrumb: any = [{title: 'Agent', url: '/' }, {title: 'Reference', url: '/' }];
@@ -80,9 +86,11 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
       private service: MasterService,
       private service2: ActionService,
+      private service1: SummaryService,
       private loadJs: ScriptLoaderService,
       private route: ActivatedRoute,
       private spinner: NgxSpinnerService,
+      private formBuilder:FormBuilder,
       // tslint:disable-next-line:variable-name
       private _location: Location
   ) {
@@ -106,6 +114,17 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngAfterViewInit() {
   }
+createForm() {
+    this.frm = this.formBuilder.group({
+      amount: [''],
+      remark: ['', ],
+      tempamount: [''],
+      type: [''],
+      uid: [''],
+      checkbox: [''],
+    });
+  }
+
 
   ngOnDestroy() {
     window.localStorage.removeItem('title');
@@ -125,6 +144,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
         const item2 = res.data['Master'];
         const item3 = res.data['Client'];
         const data: User[] = [];
+        this.balance_data = res.user_transction;
         this.aList = [];
 
         if (item1) {
@@ -136,6 +156,8 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.username = item.username;
             cData.pl = item.pl;
             cData.plBalance = item.pl_balance;
+            cData.creditRef = item.cr_referance;
+            cData.avlcreditRef = item.avl_credit_ref;
             cData.balance = item.balance;
             cData.remark = item.remark;
             cData.pName = item.pName;
@@ -229,6 +251,15 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
     this.spinner.hide();
   }
 
+  submitFormAdmin(){
+    const data= this.frm.value;
+    this.service1.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
+  }
+  oncreditReff(res){
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
+  }
+
   loadScript() {
     // tslint:disable-next-line:only-arrow-functions
     $(document).ready( function() {
@@ -249,6 +280,9 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
       }); // Complex headers with column visibility Datatable
     });
 
+  }
+  getFrmData(data){
+    this.uid=data.id;
   }
 
   setTitleOnClick(title) {

@@ -18,6 +18,9 @@ interface User {
     pName: string;
     remark: string;
     isLogin: string;
+    creditRef?: string;
+  avlcreditRef?: string;
+  exposer?: string;
     isActive: string;
     isBlock: {
         text: string;
@@ -44,6 +47,9 @@ class UserObj implements User {
     remark: string;
     isLogin: string;
     isActive: string;
+    creditRef?: string;
+  avlcreditRef?: string;
+  exposer?: string;
     isBlock: {
         text: string;
         class1: string;
@@ -88,9 +94,11 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
     uid = '';
     public frm1:any;
 
+
     public notscrolly: boolean = true;
     public notEmptyPost: boolean = true;
     public pageNo: number = 1;
+    balance_data:any;
 
     constructor(
         inj: Injector,
@@ -146,6 +154,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
             if (res.data !== undefined && res.data !== undefined) {
                 $('#DataTables_client').dataTable().fnDestroy();
                 const data: User[] = [];
+                this.balance_data = res.user_transction;
                 // if (items.length === 0) {
                 //     this.notEmptyPost = false;
                 // } else {
@@ -167,6 +176,8 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
                         cData.balance = item.balance;
                         cData.expose = item.expose;
                         cData.available = item.available;
+                        cData.creditRef = item.cr_referance;
+                      cData.avlcreditRef = item.avl_credit_ref;
                         cData.remark = item.remark;
                         cData.pName = item.pName;
                         cData.isActive = item.isActive;
@@ -316,6 +327,14 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
             }
           }
 
+          submitFormAdmin(){
+            const data= this.frm.value;
+            this.service1.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
+            console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
+          }
+          oncreditReff(res){
+            console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
+          }
 
     doStatusUpdate(uid, typ) {
         swal.fire({
@@ -393,7 +412,9 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
     onScroll(ev) {
         console.log("scrolled down!!", ev);
     }
-
+    getFrmData(data){
+        this.uid=data.id;
+      }
     get frmClient() { return this.frm.get('client'); }
     get frmAmount() { return this.frm1.get('amount'); }
     get frmRemark() { return this.frm1.get('remark'); }

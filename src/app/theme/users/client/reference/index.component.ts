@@ -18,6 +18,8 @@ interface User {
   available: string;
   pName: string;
   remark: string;
+  creditRef?: string;
+  avlcreditRef?: string;
   isBlock: {
     text: string;
     class1: string;
@@ -39,6 +41,8 @@ class UserObj implements User {
   mc: string;
   expose: string;
   available: string;
+  creditRef?: string;
+  avlcreditRef?: string;
   pName: string;
   remark: string;
   isBlock: {
@@ -74,6 +78,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
 
   title = 'Reference Client';
   createUrl = '/users/client/create';
+  balance_data:any;
   breadcrumb: any = [{title: 'Client', url: '/' }, {title: 'Reference', url: '/' }];
 
   constructor(
@@ -117,7 +122,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
         $('#DataTables_client').dataTable().fnDestroy();
         const items = res.data;
         const data: User[] = [];
-
+        this.balance_data = res.user_transction;
         if (items.length > 0) {
           this.aList = [];
           for (const item of items) {
@@ -131,6 +136,8 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.balance = item.balance;
             cData.expose = item.expose;
             cData.available = item.available;
+            cData.creditRef = item.cr_referance;
+            cData.avlcreditRef = item.avl_credit_ref;
             cData.remark = item.remark;
             cData.pName = item.pName;
             cData.isBlock = {
@@ -205,6 +212,9 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
     if (res.status === 1) {
       this.applyFilters();
     }
+  }
+  getFrmData(data){
+    this.uid=data.id;
   }
 
 }

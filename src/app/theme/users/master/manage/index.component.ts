@@ -14,6 +14,9 @@ interface User {
   balance: string;
   pName: string;
   remark: string;
+  creditRef?: string;
+  avlcreditRef?: string;
+  exposer?: string;
   isBlock: {
     text: string;
     class1: string;
@@ -37,6 +40,9 @@ class UserObj implements User {
   balance: string;
   pName: string;
   remark: string;
+  creditRef?: string;
+  avlcreditRef?: string;
+  exposer?: string;
   isBlock: {
     text: string;
     class1: string;
@@ -76,6 +82,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
   isErrorShow: boolean = false;
   userBalance:number = 0;
   isCheckBox: boolean = false;
+  balance_data:any;
   title = 'Agent';
   createUrl = '/users/master/create';
   breadcrumb: any = [{title: 'Agent', url: '/' }, {title: 'Manage', url: '/' }];
@@ -138,7 +145,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
       if (res.data !== undefined && res.data !== undefined) {
         $('#DataTables_master').dataTable().fnDestroy();
         const data: User[] = [];
-
+        this.balance_data = res.user_transction;
         if (res.data.length > 0) {
           const items = this.http.stringDecryption(res.data);
           this.aList = [];
@@ -151,6 +158,8 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
             cData.pl = item.pl;
             cData.plBalance = item.pl_balance;
             cData.balance = item.balance;
+            cData.creditRef = item.cr_referance;
+            cData.avlcreditRef = item.avl_credit_ref;
             cData.remark = item.remark;
             cData.pName = item.pName;
             cData.mCount = item.mCount;
@@ -204,6 +213,8 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
             cData.plBalance = item.pl_balance;
             cData.balance = item.balance;
             cData.remark = item.remark;
+            cData.creditRef = item.cr_referance;
+            cData.avlcreditRef = item.avl_credit_ref;
             cData.pName = item.pName;
             cData.mCount = item.mCount;
             cData.cCount = item.cCount;
@@ -237,6 +248,15 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
       }
     }
     this.spinner.hide();
+  }
+
+  submitFormAdmin(){
+    const data= this.frm.value;
+    this.service1.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
+  }
+  oncreditReff(res){
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
   }
 
   clearSettlement(item) {
@@ -330,6 +350,9 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
     });
   }
 
+  getFrmData(data){
+    this.uid=data.id;
+  }
   onSuccessStatusUpdate(res) {
     if (res.status === 1) {
       this.applyFilters();
