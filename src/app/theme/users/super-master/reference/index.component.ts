@@ -222,6 +222,8 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.pName = item.pName;
             cData.smCount = item.smCount;
             cData.mCount = item.mCount;
+            cData.avlBalance = item.avl_balance;
+            cData.playerBalance = item.player_balance;
             cData.cCount = item.cCount;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'Unblock' : 'Block',
@@ -256,6 +258,8 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.exposer = item.expose;
             cData.pName = item.pName;
             cData.smCount = item.smCount;
+            cData.avlBalance = item.avl_balance;
+            cData.playerBalance = item.player_balance;
             cData.mCount = item.mCount;
             cData.cCount = item.cCount;
             cData.isBlock = {
@@ -287,10 +291,12 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
   submitFormAdmin(){
     const data= this.frm.value;
     this.service1.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
-    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
+    //console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
   }
   oncreditReff(res){
-    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
+    document.getElementById("close-settlement-admin").click();
+    location.reload();
+    //console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
   }
   getFrmData(data){
     this.uid=data.id;
