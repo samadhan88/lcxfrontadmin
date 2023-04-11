@@ -69,9 +69,10 @@
 
                             <!--<span class="name1" routerLink="/users/super-master/reference/{{item.id}}">{{item.name}}
                                 [{{item.username}}]</span>-->
-                                <a routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
+                                <a *ngIf="item.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
                                 title="Free Chip In">{{item.name}}[{{item.username}}]</a>
-
+                                <a  *ngIf="item.role == 'CL'" target="_blank"  class="name1"
+                                title="Free Chip In">{{item.name}}[{{item.username}}]</a>
                         </td>
                         <td class="text-center cursor-pointer" *ngIf="item.creditRef != ''" (click)="getFrmData(item)" data-toggle="modal" data-target="#clientref">
                             {{item.creditRef}} <i class="mdi mdi-lead-pencil"></i>
@@ -79,9 +80,7 @@
                         <td class="text-center cursor-pointer" *ngIf="item.creditRef == ''" (click)="getFrmData(item)" data-toggle="modal" data-target="#clientref">
                             {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
-                        <td class="text-center" *ngIf="item?.role != 'CL'" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a
-                                >{{item.plBalance}}</a></td>
-                                <td class="text-center" *ngIf="item?.role == 'CL'" [ngClass]=" item?.balance > 0 ? 'plus' : 'minus'"><a
+                                <td class="text-center" [ngClass]=" item?.balance > 0 ? 'plus' : 'minus'"><a
                                     >{{item.balance}}</a></td>
                         <td class="text-center">{{item.exposer > 0? item.exposer : "-" }}</td>
                         <td class="text-center"><strong>{{item.avlBalance > 0?item.avlBalance:"-"}}</strong></td>
