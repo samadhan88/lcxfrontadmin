@@ -85,8 +85,8 @@
                         <td class="text-center" *ngIf="item?.role == 'CL'"
                             [ngClass]=" item?.balance > 0 ? 'plus' : 'minus'"><a>{{item.balance}}</a></td>
                         <td class="text-center">{{item.exposer > 0? item.exposer : "-" }}</td>
-                        <td class="text-center"><strong>{{item.avlBalance > 0?item.avlBalance:"-"}}</strong></td>
-                        <td class="text-center"><strong>{{item.playerBalance > 0?item.playerBalance:"-"}}</strong></td>
+                        <td class="text-center"><strong>{{item.avl_balance > 0?item.avl_balance:"-"}}</strong></td>
+                        <td class="text-center"><strong>{{item.play_balance > 0?item.play_balance:"-"}}</strong></td>
                         <td class="text-center" *ngIf="item.avlcreditRef != 0">
                             {{item.avlcreditRef}}
                         </td>

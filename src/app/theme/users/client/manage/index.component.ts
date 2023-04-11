@@ -15,6 +15,8 @@ interface User {
     mc: string;
     expose: string;
     available: string;
+    avl_balance: string;
+  play_balance: string;
     pName: string;
     remark: string;
     isLogin: string;
@@ -42,6 +44,8 @@ class UserObj implements User {
     balance: string;
     mc: string;
     expose: string;
+    avl_balance: string;
+  play_balance: string;
     available: string;
     pName: string;
     remark: string;
@@ -176,6 +180,8 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
                         cData.balance = item.balance;
                         cData.expose = item.expose;
                         cData.available = item.available;
+                        cData.avl_balance= item.avl_balance;
+            cData.play_balance= item.player_balance;
                         cData.creditRef = item.cr_referance;
                       cData.avlcreditRef = item.avl_credit_ref;
                         cData.remark = item.remark;
@@ -237,6 +243,8 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
                         cData.mc = item.mc;
                         cData.balance = item.balance;
                         cData.expose = item.expose;
+                        cData.creditRef = item.cr_referance;
+                        cData.avlcreditRef = item.avl_credit_ref;
                         cData.available = item.available;
                         cData.remark = item.remark;
                         cData.pName = item.pName;

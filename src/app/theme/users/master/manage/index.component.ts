@@ -12,6 +12,8 @@ interface User {
   pl: string;
   plBalance: string;
   balance: string;
+  avl_balance: string;
+  play_balance: string;
   pName: string;
   remark: string;
   creditRef?: string;
@@ -37,6 +39,8 @@ class UserObj implements User {
   username: string;
   pl: string;
   plBalance: string;
+  avl_balance: string;
+  play_balance: string;
   balance: string;
   pName: string;
   remark: string;
@@ -148,6 +152,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
         this.balance_data = res.user_transction;
         if (res.data.length > 0) {
           const items = this.http.stringDecryption(res.data);
+          console.log('Inside onSuccess of agent component value of items:' + JSON.stringify(items));
           this.aList = [];
           for (const item of items) {
             const cData: User = new UserObj();
@@ -158,6 +163,8 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
             cData.pl = item.pl;
             cData.plBalance = item.pl_balance;
             cData.balance = item.balance;
+            cData.avl_balance= item.avl_balance;
+            cData.play_balance= item.player_balance;
             cData.creditRef = item.cr_referance;
             cData.avlcreditRef = item.avl_credit_ref;
             cData.remark = item.remark;
@@ -184,6 +191,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
         }
 
         this.aList = data;
+         console.log('Inside onSuccess of agent component value of this.aList:' + JSON.stringify(this.aList));
         this.page.end = this.page.end + res.data.length - 1;
         // this.loadJs.load('script' , 'assets/js/datatables.init.js');
         this.initDataTables('DataTables_master');
