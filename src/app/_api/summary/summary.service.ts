@@ -226,7 +226,23 @@ export class SummaryService {
 
     return this.http.init(httpRequestModel, processDisplay);
   }
- 
+  systembankingDetails(): Observable<JSON> {
+    const httpRequestModel = new HttpRequestModel();
+    // tslint:disable-next-line:triple-equals
+    
+      httpRequestModel.url = 'fancy/app-user/systemgetbanking';
+    
+    httpRequestModel.method = 'GET';
+    httpRequestModel.body = {};
+    httpRequestModel.header = 'Auth';
+
+    const processDisplay = new HttpRequestProcessDisplay();
+    processDisplay.loader = true;
+    processDisplay.loaderMessage = 'Loading Data!';
+    processDisplay.responseMessage = false;
+
+    return this.http.init(httpRequestModel, processDisplay);
+  }
 
 
 }

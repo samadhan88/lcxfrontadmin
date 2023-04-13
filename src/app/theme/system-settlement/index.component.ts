@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, Injector, OnDestroy, OnInit} from '@angular/core';
-import {SummaryService} from '../../_api';
+import {SummaryService,ActionService} from '../../_api';
 import {AuthIdentityService,HttpService} from '../../_services';
 import { Validators} from '@angular/forms';
 import {BaseComponent} from '../../common/commonComponent';
@@ -29,12 +29,12 @@ declare var $;
   selector: 'app-home',
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css'],
-  providers: [SummaryService]
+  providers: [SummaryService,,ActionService]
 })
 
 export class SystemSettlementComponent extends BaseComponent implements OnInit, AfterViewInit, OnDestroy {
   page = { start: 1, end: 5 };
-  title = 'White Label - Settlement';
+  title = 'White Label - Banking';
   breadcrumb: any = [{title: 'Settlement', url: '/' }];
   uid = '';
   user: any;
@@ -45,13 +45,14 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
   aList1: userData[] = [];
   cItem: userData;
   isEmpty = false;
+  bankingDetails:any=[];
   isLoading = false;
   cUserName: string;
   pUserId: string;
   SettleUser: string;
   SettleType: string;
   errorSummary: string;
-  userBalance:number = 0;
+  userBalance:string;
   isSummerySubmit: boolean = false;
   isBack: boolean = false;
   isCanSettle: boolean = false;
@@ -62,6 +63,7 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
   constructor(
       inj: Injector,
       private service: SummaryService,
+      private service1: ActionService,
       private http: HttpService,
   ) {
     super(inj);
@@ -77,7 +79,8 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
   ngOnInit() {
     this.spinner.show();
     this.createForm();
-    this.applyFilters();
+    //this.applyFilters();
+    this.bnkingdata();
   }
 
   ngAfterViewInit() {
@@ -161,6 +164,21 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
     }
   }
 
+  bnkingdata() {
+  
+    this.service.systembankingDetails().subscribe((res) => this.onSuccessBanking(res));
+  }
+  
+  onSuccessBanking(res) { 
+  
+  
+    // alert("hello")
+    this.bankingDetails = res.data;
+    this.userBalance= res.user_balance;
+   console.log('Inside onSuccessBanking value of this.bankingDetails:' + JSON.stringify(this.bankingDetails));
+   this.spinner.hide();
+  }
+
   goToUserSummary(usr) {
     this.service.systemPlusUsers(usr.id).subscribe((res) => this.onSuccessPlus(res));
     this.service.systemMinusUsers(usr.id).subscribe((res) => this.onSuccessMinus(res));
@@ -172,7 +190,7 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
   }
 
   clearSettlement(item, typ) {
-    this.frm.reset(); this.userBalance = 0;
+    this.frm.reset(); //this.userBalance = 0;
     this.isErrorShow = false; this.isCheckBox = false;
     if ( item.role === 'C' ) {
       this.isCheckBox = true;
@@ -204,6 +222,22 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
       uid: [''],
       checkbox: [''],
     });
+    this.frm2 = this.formBuilder.group({
+      amount: ['', Validators.required],
+      remark: ['', Validators.required],
+      tempamount: [''],
+      type: [''],
+      uid: [''],
+      checkbox: [''],
+    });
+    this.frm3 = this.formBuilder.group({
+      amount: ['', Validators.required],
+      remark: ['', Validators.required],
+      tempamount: [''],
+      type: [''],
+      uid: [''],
+      checkbox: [''],
+    });
   }
 
   submitForm() {
@@ -212,6 +246,24 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
       this.service.doSystemSettlement(this.uid, data).subscribe((res) => this.onSubmit(res));
     }
   }
+
+  submitFormAdmin(){
+    const data= this.frm.value;
+    this.service.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
+  }
+  oncreditReff(res){
+    console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
+  }
+
+  /*submitFormDeposit() {
+     const data=this.frm2.value;
+    this.service.depositBalance(data).subscribe((res) => this.onSuccess(res));
+  }
+  submitFormWithdraw() {
+    const data=this.frm3.value;
+    this.service1.withdrawalBalance(data).subscribe((res) => this.onSuccess(res));
+  }*/
 
   onSubmit(res) {
     if (res.status === 1) {
@@ -228,12 +280,12 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
     const tt: any = this.frm.get('tempamount');
     if (val.value !== '') {
       // tslint:disable-next-line:radix
-      this.userBalance = parseInt(tt.value) - parseInt(val.value);
+      //this.userBalance = parseInt(tt.value) - parseInt(val.value);
     } else {
       // tslint:disable-next-line:radix
-      this.userBalance = parseInt(tt.value);
+     // this.userBalance = parseInt(tt.value);
     }
-    if ( this.userBalance < 0 ) { this.isErrorShow = true; } else { this.isErrorShow = false; }
+    //if ( this.userBalance < 0 ) { this.isErrorShow = true; } else { this.isErrorShow = false; }
 
   }
 

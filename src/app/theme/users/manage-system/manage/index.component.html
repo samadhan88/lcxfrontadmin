@@ -36,8 +36,12 @@
                         <th class="text-center">System Name</th>
                         <th class="text-center">operatorId [System Key]</th>
                         <th class="text-center">Name [Username]</th>
+                        <th class="text-center">Credit Ref.</th>
+                        <th class="text-center">Exposure</th>
+                        <!--<th class="text-center">Avail. bal.</th>-->
+                        <th class="text-center">Player Balance</th>
                         <th class="text-center">sharing (%)</th>
-                        <th class="text-center">sharing P&L</th>
+                        <!--<th class="text-center">sharing P&L</th>-->
                         <th class="text-center">Balance</th>
                         <th class="text-center">Reference</th>
                         <th *ngIf="user?.role != 'SA'">u</th>
@@ -55,11 +59,23 @@
 
                     <tr *ngFor="let item of aList; let i = index;" class="text-dark">
                         <td class="text-center">{{ i + page.start }}</td>
-                        <td class="text-center">{{item.system_name}}</td>
+                        <td class="text-center">
+                            <span class="name1" routerLink="/users/super-master/reference/{{item.id}}">{{item.system_name}}</span></td>
                         <td class="text-center">{{item.systemid}} [{{item.system_key}}]</td>
                         <td class="text-center">{{item.name}} [{{item.username}}]</td>
+                        <td class="text-center cursor-pointer" *ngIf="item?.creditRef != ''" (click)="getFrmData(item)"
+                            data-toggle="modal" data-target="#clientref">
+                            {{item?.creditRef}} <i class="mdi mdi-lead-pencil"></i>
+                        </td>
+                        <td class="text-center cursor-pointer" *ngIf="item?.creditRef == ''" (click)="getFrmData(item)"
+                            data-toggle="modal" data-target="#clientref">
+                            {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
+                        </td>
+                        <td class="text-center" [ngClass]="'minus'">{{item?.exposer}}</td>
+                        <!--<td class="text-center"><strong>{{item?.avlBalance}}</strong></td>-->
+                        <td class="text-center"><strong>{{item?.playerBalance}}</strong></td>
                         <td class="text-center">{{item.pl}} %</td>
-                        <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'" ><strong>{{item.plBalance}}</strong></td>
+                        <!--<td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'" ><strong>{{item.plBalance}}</strong></td>-->
                         <td class="text-center"><strong>{{item.balance}}</strong></td>
                         <td class="text-center">
                             <p *ngIf="item.smCount > '0'" routerLink="/users/super-master/reference/{{item.id}}" class="super-master" title="Hyper">HY {{item.smCount}}</p>
@@ -111,8 +127,11 @@
                       <th class="text-center">System Name</th>
                       <th class="text-center">operatorId [System Key]</th>
                       <th class="text-center">Name [Username]</th>
+                      <th class="text-center">Credit Ref.</th>
+                        <th class="text-center">Exposure</th>
+                        <th class="text-center">Player Balance</th>
                       <th class="text-center">sharing (%)</th>
-                      <th class="text-center">sharing P&L</th>
+                      <!--<th class="text-center">sharing P&L</th>-->
                       <th class="text-center">Balance</th>
                       <th class="text-center">Reference</th>
                      
@@ -129,6 +148,17 @@
                       <td class="text-center">{{item.system_name}}</td>
                       <td class="text-center">{{item.systemid}} [{{item.system_key}}]</td>
                       <td class="text-center">{{item.name}} [{{item.username}}]</td>
+                      <td class="text-center cursor-pointer" *ngIf="item?.creditRef != ''" (click)="getFrmData(item)"
+                            data-toggle="modal" data-target="#clientref">
+                            {{item?.creditRef}} <i class="mdi mdi-lead-pencil"></i>
+                        </td>
+                        <td class="text-center cursor-pointer" *ngIf="item?.creditRef == ''" (click)="getFrmData(item)"
+                            data-toggle="modal" data-target="#clientref">
+                            {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
+                        </td>
+                        <td class="text-center" [ngClass]="'minus'">{{item?.exposer}}</td>
+                        <!--<td class="text-center"><strong>{{item?.avlBalance}}</strong></td>-->
+                        <td class="text-center"><strong>{{item?.playerBalance}}</strong></td>
                       <td class="text-center">{{item.pl}} %</td>
                       <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'" ><strong>{{item.plBalance}}</strong></td>
                       <td class="text-center"><strong>{{item.balance}}</strong></td>
@@ -188,5 +218,53 @@
 
     </div>
     <!-- end row -->
+</div>
+
+<div class="modal fade modal-s1 modal-one clear-settlement-admin" id="clientref" tabindex="-1"
+    aria-labelledby="clientref" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-dark">
+                <h4 class="modal-title text-light" id="myCenterModalLabel"> Credit <b>Reference Edit </b></h4>
+                <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="frm" (ngSubmit)="submitFormAdmin()">
+                    <div class="form-group mb-3">
+                        <label>Amount</label>
+                        <div class="input-group">
+                            <input type="number" required formControlName="amount" class="form-control"
+                                placeholder="Amount">
+                        </div>
+                        <!--<p class="form-refer-text"> <span class="show-error red"
+                                *ngIf="frmAmount.invalid && (frmAmount.dirty || frmAmount.touched)">Invalid Amount ! |
+                            </span> Amount | Ex 1000 </p>-->
+                        <!--<p *ngIf="isErrorShow" class="form-refer-text red">{{errorSummary}}</p>-->
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>password</label>
+                        <div class="input-group">
+                            <input type="password" required formControlName="remark" class="form-control"
+                                placeholder="password">
+                        </div>
+                        <!-- <p class="form-refer-text"> <span class="show-error red"
+                                *ngIf="frmRemark.invalid && (frmRemark.dirty || frmRemark.touched)">Remark Not Null! |
+                            </span> Remark | Ex xyz</p> -->
+                    </div>
+                    <div class="form-group text-center">
+                        <div class="button-list">
+                            <button  type="submit"
+                                class="btn btn-success btn-md">Submit</button>
+                            <button class="btn btn-danger btn-md" data-dismiss="modal" aria-hidden="true"
+                                id="close-settlement-admin">Close</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
 </div>
 <!-- container -->

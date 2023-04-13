@@ -55,7 +55,7 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
   SettleUser: string;
   SettleType: string;
   errorSummary: string;
-  userBalance:number = 0;
+  userBalance:string;
   isSummerySubmit: boolean = false;
   isBack: boolean = false;
   isCanSettle: boolean = false;
@@ -229,7 +229,7 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
 
   clearSettlement(item, typ) {
     console.log('Inside clearSettlement of settlement component value of item is:' + JSON.stringify(item));
-    this.frm.reset(); this.userBalance = 0;
+    this.frm.reset(); //this.userBalance = 0;
     this.isErrorShow = false; this.isCheckBox = false;
     if ( item.role === 'C' ) {
       this.isCheckBox = true;
@@ -347,12 +347,12 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
     const tt: any = this.frm.get('tempamount');
     if (val.value !== '') {
       // tslint:disable-next-line:radix
-      this.userBalance = parseInt(tt.value) - parseInt(val.value);
+      //this.userBalance = parseInt(tt.value) - parseInt(val.value);
     } else {
       // tslint:disable-next-line:radix
-      this.userBalance = parseInt(tt.value);
+     // this.userBalance = parseInt(tt.value);
     }
-    if ( this.userBalance < 0 ) { this.isErrorShow = true; } else { this.isErrorShow = false; }
+   // if ( this.userBalance < 0 ) { this.isErrorShow = true; } else { this.isErrorShow = false; }
     this.isSummerySubmit = false;
   }
 
@@ -367,6 +367,7 @@ onSuccessBanking(res) {
 
 
   // alert("hello")
+  this.userBalance= res.user_balance;
   this.bankingDetails = res.data;
  console.log('Inside onSuccessBanking value of this.bankingDetails:' + JSON.stringify(this.bankingDetails));
  this.spinner.hide();

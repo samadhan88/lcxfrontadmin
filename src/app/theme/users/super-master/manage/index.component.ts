@@ -326,6 +326,8 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
     console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
   }
   oncreditReff(res){
+    document.getElementById("close-settlement-admin").click();
+    location.reload();
     console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
   }
   loadScript() {

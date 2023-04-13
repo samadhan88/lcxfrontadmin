@@ -105,6 +105,10 @@ const routes: Routes = [
                 loadChildren: './settlement/index.module#SettlementModule'
             },
             {
+                path: 'settlement/:slug',
+                loadChildren: './settlement/index.module#SettlementModule'
+            },
+            {
                 path: 'sport-event-block',
                 loadChildren: './sport-list/index.module#SportListModule'
             },

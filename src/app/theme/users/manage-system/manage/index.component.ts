@@ -1,5 +1,5 @@
 import {Component, OnInit, AfterViewInit, OnDestroy, Injector} from '@angular/core';
-import {ActionService, SuperMasterService} from '../../../../_api/index';
+import {ActionService, SuperMasterService,SummaryService} from '../../../../_api/index';
 import {AuthIdentityService,HttpService} from '../../../../_services/index';
 import {BaseComponent} from '../../../../common/commonComponent';
 
@@ -15,6 +15,11 @@ interface User {
   system_key: string;
   system_name: string;
   systemid: any;
+  creditRef?: string;
+  avlcreditRef?: string;
+  exposer?: string;
+  avlBalance?: string;
+  playerBalance?: string;
   isBlock: {
     text: string;
     class1: string;
@@ -40,6 +45,11 @@ class UserObj implements User {
   system_key: string;
   system_name: string;
   systemid: any;
+  creditRef?: string;
+  avlcreditRef?: string;
+  exposer?: string;
+  avlBalance?: string;
+  playerBalance?: string;
   isBlock: {
     text: string;
     class1: string;
@@ -60,7 +70,7 @@ class UserObj implements User {
   selector: 'app-user',
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css'],
-  providers: [SuperMasterService, ActionService]
+  providers: [SuperMasterService, ActionService,SummaryService]
 })
 
 export class ManageComponent extends  BaseComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -69,6 +79,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
   user: any;
   aList: User[] = [];
   cItem: User;
+  uid = '';
   isEmpty = false;
   isLoading = false;
   dataTableId = 'DataTables_ms';
@@ -80,6 +91,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
   constructor(
       inj: Injector,
       private service: SuperMasterService,
+      private service1: SummaryService,
       private service2: ActionService,
       private http:HttpService
   ) {
@@ -97,6 +109,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
   ngOnInit() {
     this.spinner.show();
     this.applyFilters();
+    this.createForm();
   }
 
   ngAfterViewInit() {
@@ -117,6 +130,16 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
 
   applyFilters() {
     this.service.managesystem().subscribe((res) => this.onSuccess(res));
+  }
+  createForm() {
+    this.frm = this.formBuilder.group({
+      amount: [''],
+      remark: [''],
+      tempamount: [''],
+      type: [''],
+      uid: [''],
+      checkbox: [''],
+    });
   }
 
   onSuccess(res) {
@@ -144,6 +167,11 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
             cData.systemid = item.systemid;
             cData.smCount = item.smCount;
             cData.mCount = item.mCount;
+            cData.creditRef = item.cr_referance;
+            cData.avlcreditRef = item.avl_credit_ref;
+            cData.exposer = item.expose;
+            cData.avlBalance = item.avl_balance;
+            cData.playerBalance = item.player_balance;
             cData.cCount = item.cCount;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'User Unblock' : 'User Block',
@@ -195,6 +223,11 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
             cData.system_key = item.system_key;
             cData.systemid = item.systemid;
             cData.smCount = item.smCount;
+            cData.creditRef = item.cr_referance;
+            cData.avlcreditRef = item.avl_credit_ref;
+            cData.exposer = item.expose;
+            cData.avlBalance = item.avl_balance;
+            cData.playerBalance = item.player_balance;
             cData.mCount = item.mCount;
             cData.cCount = item.cCount;
             cData.isBlock = {
@@ -228,6 +261,16 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
     }
     this.spinner.hide();
   }
+  submitFormAdmin(){
+    const data= this.frm.value;
+    this.service1.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
+   // console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
+  }
+  oncreditReff(res){
+    document.getElementById("close-settlement-admin").click();
+    location.reload();
+    //console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
+  }
 
   doStatusUpdate(uid, typ) {
     swal.fire({
@@ -254,7 +297,9 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
       this.applyFilters();
     }
   }
-
+  getFrmData(data){
+    this.uid=data.id;
+  }
   setTitleOnClick(title) {
     window.localStorage.setItem('title', title);
   }

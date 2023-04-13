@@ -105,7 +105,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
           if (response.status === 1) {
             const data= this.http.stringDecryption(response.data);
             this.mainMenuList = data.list;
-           // console.log('Inside LeftSidebarComponent onSuccessMarket this.mainMenuList:' + JSON.stringify(this.mainMenuList));
+            console.log('Inside LeftSidebarComponent onSuccessMarket this.mainMenuList:' + JSON.stringify(this.mainMenuList));
             this.onLineClient = data.onLineClient;
            
           }
