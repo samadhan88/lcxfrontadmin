@@ -159,16 +159,9 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
                 $('#DataTables_client').dataTable().fnDestroy();
                 const data: User[] = [];
                 this.balance_data = res.user_transction;
-                // if (items.length === 0) {
-                //     this.notEmptyPost = false;
-                // } else {
-                //     this.notEmptyPost = true;
-                // }
                 if (res.data.length > 0) {
                     const items = this.http.stringDecryption(res.data);
                     this.aList = [];
-                    // this.loadCount = res.data.loadCount;
-                    // this.userCount = res.data.count;
                     for (const item of items) {
                         const cData: User = new UserObj();
 

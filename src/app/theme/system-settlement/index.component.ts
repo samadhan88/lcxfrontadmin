@@ -29,7 +29,7 @@ declare var $;
   selector: 'app-home',
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css'],
-  providers: [SummaryService,,ActionService]
+  providers: [SummaryService,ActionService]
 })
 
 export class SystemSettlementComponent extends BaseComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -45,7 +45,7 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
   aList1: userData[] = [];
   cItem: userData;
   isEmpty = false;
-  bankingDetails:any=[];
+  systembankingDetails:any=[];
   isLoading = false;
   cUserName: string;
   pUserId: string;
@@ -173,9 +173,9 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
   
   
     // alert("hello")
-    this.bankingDetails = res.data;
+    this.systembankingDetails = res.data;
     this.userBalance= res.user_balance;
-   console.log('Inside onSuccessBanking value of this.bankingDetails:' + JSON.stringify(this.bankingDetails));
+   console.log('Inside onSuccessBanking value of this.bankingDetails:' + JSON.stringify(this.systembankingDetails));
    this.spinner.hide();
   }
 
@@ -254,6 +254,8 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
   }
   oncreditReff(res){
     console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
+    document.getElementById("close-settlement-admin").click();
+    location.reload();
   }
 
   /*submitFormDeposit() {
@@ -274,7 +276,9 @@ export class SystemSettlementComponent extends BaseComponent implements OnInit, 
       this.errorSummary = res.error.message;
     }
   }
-
+  getFrmData(data){
+    this.uid=data.id;
+  }
   settlement(val) {
     // debugger;
     const tt: any = this.frm.get('tempamount');

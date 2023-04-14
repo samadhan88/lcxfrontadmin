@@ -4,6 +4,8 @@
     <div class="row justify-content-between">
 
 
+        
+
         <div class="col-12 py-1">
             <h4 class="page-title">
 
@@ -66,9 +68,6 @@
                     <tr *ngFor="let item of aList; let i = index;" class="text-dark">
                        
                         <td class="text-center cursor-pointer">
-
-                            <!--<span class="name1" routerLink="/users/super-master/reference/{{item.id}}">{{item.name}}
-                                [{{item.username}}]</span>-->
                                 <a *ngIf="item.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
                                 title="Free Chip In">{{item.name}}[{{item.username}}]</a>
                                 <a  *ngIf="item.role == 'CL'" target="_blank"  class="name1"

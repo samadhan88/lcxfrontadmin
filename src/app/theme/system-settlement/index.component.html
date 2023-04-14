@@ -24,49 +24,8 @@
         </div>
     </div>
 
-    <!-- <div class="row align-items-center pb-0">
-        <div class="col-md-12 py-1  d-inline">
-            <div class="page-title d-flex">
-                <a *ngIf="isBack" (click)="goToUserSummaryBack(pUserId)"
-                    class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
-                    <i class="mdi mdi-arrow-left"></i> Back
-                </a>
-                {{title}}
-     
-
-                <select class=" form-select py-1 px-3 bg-dark text-white text-center">
-                  
-                    <option selected value="1">Active</option>
-                    <option value="0">blocked</option>
-                    <option value="2">All</option>
-                </select>
-
-                <div class="pull-right new">
-                    <p class="header">your Balance</p>
-                    <p class="value">{{newTotalList?.balance}}</p>
-                </div>
-            </div>
-
-        </div>
-    </div> -->
-
-    <!-- <div class="row ">
-        <div class="col-12 d-inline-flex new">
-            <div class="col-3">
-                <p class="header">your Balance</p>
-                <p class="value">{{newTotalList?.balance}}</p>
-            </div>
-        
-
-
-
-        </div>
-
-    </div> -->
 
     <div class="col-12 text-center">
-
-        <!--<button type="button" class="btn btn-success ml-2" (click)="selectEventBystatus(placeId)" >Submit</button>-->
 
     </div>
     <!--back & create-->
@@ -93,32 +52,32 @@
             </thead>
             <tbody>
 
-                <tr class="text-dark" *ngFor="let bnkdata of bankingDetails">
+                <tr class="text-dark" *ngFor="let sbnkdata of systembankingDetails">
 
                     <td class="text-center cursor-pointer">
 
-                        <span class="name1">{{bnkdata.username}}
+                        <span class="name1">{{sbnkdata.username}}
                         </span>
 
                     </td>
-                    <td class="text-center"><strong>{{bnkdata.balance}}</strong></td>
-                    <td class="text-center"><a>{{bnkdata.avl_balance}}</a></td>
-                    <td class="text-center">{{bnkdata.expose}}</td>
+                    <td class="text-center"><strong>{{sbnkdata.balance}}</strong></td>
+                    <td class="text-center"><a>{{sbnkdata.avl_balance}}</a></td>
+                    <td class="text-center">{{sbnkdata.expose}}</td>
                     <td class="sm-buttons text-center " nowrap="nowrap"
-                        routerLink="/users/action/deposit/{{bnkdata.id}}"><a class="btn btn-xs btn-w"
+                        routerLink="/users/action/deposit/{{sbnkdata.id}}"><a class="btn btn-xs btn-w"
                             title="Free Chips in">D</a></td>
                     <td class="sm-buttons text-center" nowrap="nowrap"
-                        routerLink="/users/action/withdrawal/{{bnkdata.id}}"><a class="btn btn-xs btn-w"
+                        routerLink="/users/action/withdrawal/{{sbnkdata.id}}"><a class="btn btn-xs btn-w"
                             title="Free Chips out">W</a></td>
 
-                    <td class="text-center cursor-pointer" *ngIf="bnkdata.cr_referance != ''" data-toggle="modal" data-target="#clientref">
-                        {{bnkdata.cr_referance}} <i class="mdi mdi-lead-pencil" (click)="getFrmData(bnkdata)"></i>
+                    <td class="text-center cursor-pointer" *ngIf="sbnkdata.cr_referance != ''" data-toggle="modal" data-target="#clientref">
+                        {{sbnkdata.cr_referance}} <i class="mdi mdi-lead-pencil" (click)="getFrmData(sbnkdata)"></i>
                     </td>
-                    <td class="text-center cursor-pointer" *ngIf="bnkdata.cr_referance == ''" data-toggle="modal" data-target="#clientref">
-                        {{0}} <i class="mdi mdi-lead-pencil" (click)="getFrmData(bnkdata)"></i>
+                    <td class="text-center cursor-pointer" *ngIf="sbnkdata.cr_referance == ''" data-toggle="modal" data-target="#clientref">
+                        {{0}} <i class="mdi mdi-lead-pencil" (click)="getFrmData(sbnkdata)"></i>
                     </td>
-                    <td class="text-center" [ngClass]=" bnkdata.avl_credit_ref>=0 ? 'plus' : 'minus'">
-                        <strong>{{bnkdata.avl_credit_ref}}</strong>
+                    <td class="text-center" [ngClass]=" sbnkdata.avl_credit_ref>=0 ? 'plus' : 'minus'">
+                        <strong>{{sbnkdata.avl_credit_ref}}</strong>
                     </td>
 
 
@@ -131,64 +90,6 @@
 
         </table>
     </div>
-
-    <!-- <div class="row ctm-datables">
-
-
-        <div class="w-100">
-            <h2 class="m-0 align-middle">
-                <small> <b>{{cUserName}} Account
-                        <a *ngIf="isBack" (click)="goToUserSummaryBack(pUserId)"
-                            class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
-                            <i class="mdi mdi-arrow-left"></i> Back
-                        </a>
-                    </b></small>
-            </h2>
-
-            <div class="text-white table1">
-                <table class="table table-striped w-100">
-                    <thead class="settel-thead">
-                        <tr>
-                            <th scope="col" style="text-align: center;">Username (Role)</th>
-                            <th scope="col ">Dena</th>
-                            <th scope="col ">Lena</th>
-                            <th scope="col" style="text-align: center;">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody *ngIf="aList1">
-                        <tr *ngFor="let items of aList1">
-                            <th class="username1" (click)="goToUserSummary(items)">
-                                <b *ngIf="items.role != 'C'" class="text-dark">{{items.name}}</b>
-                                <b *ngIf="items.role == 'C'" class="text-dark">{{items.name}}</b>
-                                ( <span *ngIf="items.role == 'SM1' || items.role == 'SM2'">Hyper</span>
-                                <span *ngIf="items.role == 'M1' || items.role == 'M2'">Agent</span>
-                                <span *ngIf="items.role == 'C'">Client</span>)
-                            </th>
-                            <td class="dena">{{items.pl}}</td>
-                            <td class="lena">{{items.pl2}}</td>
-                            <td class="action1">
-                                <button *ngIf="isCanSettle && items.pl != 0 || items.pl2 != 0"
-                                    (click)="clearSettlement(items,'plus')" class="btn-settelment">Settle</button>
-                                <a routerLink="/reports/account-statement/{{items.id}}" class="btn-history"
-                                    target="_blank">History</a>
-                            </td>
-                        </tr>
-
-
-                    </tbody>
-                </table>
-
-            </div>
-
-        </div>
-
-
-
-
-
-    </div> -->
-
-
 </div>
 
 <div class="modal fade modal-s1 modal-one clear-settlement" tabindex="-1" role="dialog"
@@ -243,54 +144,6 @@
 
 
 
-<div class="modal fade modal-s1 modal-one clear-settlement-admin" tabindex="-1" role="dialog"
-    aria-labelledby="myCenterModalLabel" aria-hidden="true" style="display: none;">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header bg-dark">
-                <h4 class="modal-title text-light" id="myCenterModalLabel"> Settlement of <b>Admin</b></h4>
-                <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
-            </div>
-            <div class="modal-body">
-                <form [formGroup]="frm" (ngSubmit)="submitFormAdmin()">
-                    <div class="form-group mb-3">
-                        <label>Amount</label>
-                        <div class="input-group">
-                            <input type="number" required formControlName="amount"
-                                (input)="settlement(frm.get('amount'))" class="form-control" placeholder="Amount">
-                        </div>
-                        <p class="form-refer-text"> <span class="show-error red"
-                                *ngIf="frmAmount.invalid && (frmAmount.dirty || frmAmount.touched)">Invalid Amount ! |
-                            </span> Amount | Ex 1000 </p>
-                        <p *ngIf="isErrorShow" class="form-refer-text red">{{errorSummary}}</p>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label>Remark</label>
-                        <div class="input-group">
-                            <input type="text" required formControlName="remark" class="form-control"
-                                placeholder="Remark">
-                        </div>
-                        <p class="form-refer-text"> <span class="show-error red"
-                                *ngIf="frmRemark.invalid && (frmRemark.dirty || frmRemark.touched)">Remark Not Null! |
-                            </span> Remark | Ex xyz</p>
-                    </div>
-                    <div class="form-group text-center">
-                        <div class="button-list">
-                            <button [ngClass]="{'disabled': !frm.valid || isErrorShow }" type="submit"
-                                class="btn btn-success btn-md">Submit</button>
-                            <button class="btn btn-danger btn-md" data-dismiss="modal" aria-hidden="true"
-                                id="close-settlement-admin">Close</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-    </div>
-
-</div>
-
 <div class="modal fade modal-s1 modal-one clear-settlement-admin" id="clientref" tabindex="-1"
     aria-labelledby="clientref" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -300,7 +153,7 @@
                 <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
             </div>
             <div class="modal-body">
-                <form [formGroup]="frm" >
+                <form [formGroup]="frm"  (ngSubmit)="submitFormAdmin()">
                     <div class="form-group mb-3">
                         <label>Amount</label>
                         <div class="input-group">

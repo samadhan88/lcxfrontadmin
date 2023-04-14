@@ -131,64 +131,6 @@
 
         </table>
     </div>
-
-    <!-- <div class="row ctm-datables">
-
-
-        <div class="w-100">
-            <h2 class="m-0 align-middle">
-                <small> <b>{{cUserName}} Account
-                        <a *ngIf="isBack" (click)="goToUserSummaryBack(pUserId)"
-                            class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
-                            <i class="mdi mdi-arrow-left"></i> Back
-                        </a>
-                    </b></small>
-            </h2>
-
-            <div class="text-white table1">
-                <table class="table table-striped w-100">
-                    <thead class="settel-thead">
-                        <tr>
-                            <th scope="col" style="text-align: center;">Username (Role)</th>
-                            <th scope="col ">Dena</th>
-                            <th scope="col ">Lena</th>
-                            <th scope="col" style="text-align: center;">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody *ngIf="aList1">
-                        <tr *ngFor="let items of aList1">
-                            <th class="username1" (click)="goToUserSummary(items)">
-                                <b *ngIf="items.role != 'C'" class="text-dark">{{items.name}}</b>
-                                <b *ngIf="items.role == 'C'" class="text-dark">{{items.name}}</b>
-                                ( <span *ngIf="items.role == 'SM1' || items.role == 'SM2'">Hyper</span>
-                                <span *ngIf="items.role == 'M1' || items.role == 'M2'">Agent</span>
-                                <span *ngIf="items.role == 'C'">Client</span>)
-                            </th>
-                            <td class="dena">{{items.pl}}</td>
-                            <td class="lena">{{items.pl2}}</td>
-                            <td class="action1">
-                                <button *ngIf="isCanSettle && items.pl != 0 || items.pl2 != 0"
-                                    (click)="clearSettlement(items,'plus')" class="btn-settelment">Settle</button>
-                                <a routerLink="/reports/account-statement/{{items.id}}" class="btn-history"
-                                    target="_blank">History</a>
-                            </td>
-                        </tr>
-
-
-                    </tbody>
-                </table>
-
-            </div>
-
-        </div>
-
-
-
-
-
-    </div> -->
-
-
 </div>
 
 <div class="modal fade modal-s1 modal-one clear-settlement" tabindex="-1" role="dialog"
@@ -300,7 +242,7 @@
                 <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
             </div>
             <div class="modal-body">
-                <form [formGroup]="frm" >
+                <form [formGroup]="frm" (ngSubmit)="submitFormAdmin()">
                     <div class="form-group mb-3">
                         <label>Amount</label>
                         <div class="input-group">

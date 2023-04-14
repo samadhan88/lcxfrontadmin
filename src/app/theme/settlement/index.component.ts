@@ -314,6 +314,8 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
   }
   oncreditReff(res){
     console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
+    document.getElementById("close-settlement-admin").click();
+    location.reload();
   }
 
   submitFormDeposit() {
