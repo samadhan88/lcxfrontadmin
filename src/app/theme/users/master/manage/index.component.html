@@ -81,7 +81,7 @@
                             {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
                         <td class="text-center" *ngIf="item?.role != 'CL'"
-                            [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a>{{item.plBalance}}</a></td>
+                            [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a>{{item.balance}}</a></td>
                         <td class="text-center" *ngIf="item?.role == 'CL'"
                             [ngClass]=" item?.balance > 0 ? 'plus' : 'minus'"><a>{{item.balance}}</a></td>
                         <td class="text-center">{{item.exposer > 0? item.exposer : "-" }}</td>
@@ -94,7 +94,7 @@
                             {{"0"}}
                         </td>
                         <td class="text-center"><strong [ngClass]="item.isBlock.class1">{{item.isBlock.text
-                                ==="Unblock"?"Active":"Deactive"}}</strong></td>
+                                ==="User Unblock"?"Active":"Deactive"}}</strong></td>
 
                         <td class="sm-buttons" nowrap="nowrap">
                             <div>
