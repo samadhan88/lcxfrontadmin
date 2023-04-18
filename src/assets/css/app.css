@@ -32,6 +32,14 @@ input[type="date"].date-input--has-value::-webkit-datetime-edit-year-field {
 
 }
 
+.newview a {
+    display: block !important;
+}
+
+/* .ctm-datables {
+    overflow-x: scroll;
+} */
+
 a:focus,
 button:focus,
 b:focus,

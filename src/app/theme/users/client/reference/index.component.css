@@ -56,8 +56,8 @@
     border-bottom: 1px solid #7e97a7;
     margin-bottom: 15px;
     display: flex;
-    width: 100%;
-    overflow-x: scroll;
+    display: flex;
+    width: unset;
 }
 
 .total_box .total_dl {
