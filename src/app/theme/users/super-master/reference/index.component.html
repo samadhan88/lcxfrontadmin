@@ -161,7 +161,7 @@
                             {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
 
-                        <td class="text-center"><a (click)="clearSettlement(item)">{{item.balance}}</a></td>
+                        <td class="text-center"><a >{{item.balance}}</a></td>
                         <td class="text-center" [ngClass]="'minus'">{{item.exposer}}</td>
                         <td class="text-center"><strong>{{item.avlBalance}}</strong></td>
                         <td class="text-center"><strong>{{item.playerBalance}}</strong></td>
@@ -206,7 +206,7 @@
                                     <b> ...</b>
                                 </button>
                                 <div class="dropdown-menu bg-light newview" aria-labelledby="dropdownMenuButton">
-                                    <a (click)="doStatusDelete(item.id)"
+                                    <a 
                                         class="btn btn-xs text-light border-0 bg-danger" title="Delete">
                                         <i class="mdi mdi-delete"></i>Delete
                                     </a>
