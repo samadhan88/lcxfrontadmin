@@ -80,7 +80,7 @@ export class CreateComponent implements OnInit, AfterViewInit {
         Validators.maxLength(20),
         this.validatePassword
       ]],
-      pl: ['', [Validators.required]],
+     // pl: ['', [Validators.required]],
     //  pl2: ['', [Validators.required]],
       balance: ['', [Validators.required,
         Validators.min(0)]],

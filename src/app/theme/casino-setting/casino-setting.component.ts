@@ -81,7 +81,7 @@ export class CasinoSettingComponent implements OnInit, AfterViewInit, OnDestroy 
           this.aList = [];
           for (const item of items) {
             const cData: CasinoSetting = new CasinoSettingObj();
-            cData.id = item._id;
+            cData.id = item.id;
             cData.game_id = item.game_id;
             cData.desciption = item.product + ' -> ' + item.name;
             cData.max_stack = item.max_stack;
@@ -107,10 +107,10 @@ export class CasinoSettingComponent implements OnInit, AfterViewInit, OnDestroy 
     $('body').removeClass('modal-open');
 
     this.keyName = item.desciption;
-
+console.log('Inside updateSetting value of item:' + JSON.stringify(item));
     this.frm.patchValue({
       maxstack: item.max_stack,
-      id: item.id.$oid
+      id: item.id
     });
 
   }
