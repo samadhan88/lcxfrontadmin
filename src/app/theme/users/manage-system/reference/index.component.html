@@ -33,7 +33,8 @@
 
                     <tr *ngFor="let item of aList; let i = index;" class="text-dark">
                         <td>{{ i + page.start }}</td>
-                        <td>{{item.name}} [{{item.username}}]</td>
+                        <!--<td>{{item.name}} [{{item.username}}]</td>-->
+                        <td>{{item.username}}</td>
                         <td>{{item.pName}}</td>
                         <td>{{item.pl}}</td>
                         <td [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'" ><strong>{{item.plBalance}}</strong></td>

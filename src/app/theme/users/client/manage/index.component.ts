@@ -139,14 +139,6 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
          }
       }
 
-    // onScroll() {
-    //     if (this.notEmptyPost && this.isLoadMore && this.notscrolly) {
-    //         this.notscrolly = false;
-    //         this.pageNo++;
-    //         this.applyFilters();
-    //     }
-    // }
-
     applyFilters() {
         // const data = {page: this.pageNo};
         this.service.manage().subscribe((res) => this.onSuccess(res));
@@ -201,7 +193,6 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
                 }
 
                 this.aList = data;
-                console.log('Inside onSuccess of client manage component value of this.aList:' + JSON.stringify(this.aList));
                 this.page.end = this.page.end + res.data.length - 1;
                 this.initDataTables('DataTables_client');
                 // this.notscrolly = true;
@@ -312,7 +303,6 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
           submitForm1() {
             if (this.frm1.valid && this.isSummerySubmit === false && !this.isErrorShow ) {
               const data = this.frm1.value; this.isSummerySubmit = true;
-              console.log('Inside submitForm of settlement component value of data:' + JSON.stringify(data));
               var encrypted= this.http.stringEncryption(data);
            const data1= {data2:encrypted};
               this.service1.doSettlement(this.uid, data1).subscribe((res) => this.onSubmit(res));
@@ -331,10 +321,9 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
           submitFormAdmin(){
             const data= this.frm.value;
             this.service1.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
-            console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
           }
           oncreditReff(res){
-            console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
+
           }
 
     doStatusUpdate(uid, typ) {

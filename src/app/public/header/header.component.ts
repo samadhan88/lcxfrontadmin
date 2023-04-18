@@ -105,7 +105,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
           if (response.status === 1) {
             const data= this.http.stringDecryption(response.data);
             this.mainMenuList = data.list;
-            console.log('Inside LeftSidebarComponent onSuccessMarket this.mainMenuList:' + JSON.stringify(this.mainMenuList));
             this.onLineClient = data.onLineClient;
            
           }
@@ -114,10 +113,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
       }
     getBalance() {
         this.isLoading = true;
-        // this.isUserBalance = true;
-        // if (this.isUserBalance) {
-        //     const xhm5000 = setTimeout(() => { clearTimeout(xhm5000); this.isUserBalance = false; }, 5000);
-        // }
+        
         this.service.getUserBalance().subscribe((data) => this.onSuccessGetBalance(data));
     }
 
@@ -304,7 +300,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
         $('.topnav-menu').click();
       }
       itemurl(res) {
-        console.log('Inside itemurl value res is:' + res);
      }
      closenav(){
         $('.topnav-menu').click();

@@ -68,8 +68,10 @@
 
                         <td class="text-center cursor-pointer">
 
-                            <a routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
-                                title="Free Chip In">{{item.name}}[{{item.username}}]</a>
+                            <!--<a routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
+                                title="Free Chip In">{{item.name}}[{{item.username}}]</a>-->
+                                <a routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
+                                title="Free Chip In">{{item.username}}</a>
 
                         </td>
                         <td class="text-center cursor-pointer" *ngIf="item.creditRef != ''" (click)="getFrmData(item)"

@@ -68,10 +68,10 @@
                     <tr *ngFor="let item of aList; let i = index;" class="text-dark">
                        
                         <td class="text-center cursor-pointer">
-                                <a *ngIf="item.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
-                                title="Free Chip In">{{item.name}}[{{item.username}}]</a>
+                                <!--<a *ngIf="item.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
+                                title="Free Chip In">{{item.name}}[{{item.username}}]</a>-->
                                 <a  *ngIf="item.role == 'CL'" target="_blank"  class="name1"
-                                title="Free Chip In">{{item.name}}[{{item.username}}]</a>
+                                title="Free Chip In">{{item.username}}</a>
                         </td>
                         <td class="text-center cursor-pointer" *ngIf="item.creditRef != ''" (click)="getFrmData(item)" data-toggle="modal" data-target="#clientref">
                             {{item.creditRef}} <i class="mdi mdi-lead-pencil"></i>
