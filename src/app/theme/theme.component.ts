@@ -53,7 +53,7 @@ export class ThemeComponent implements OnInit, AfterViewInit {
         setTimeout(() => {
             this.commentaryData = window.localStorage.getItem('commentary');
             this.lastcommData = window.localStorage.getItem('lastcomm');
-            console.log('Inside ngAfterViewInit of theme component value of this.commentaryData:' + JSON.stringify(this.lastcommData));
+            //console.log('Inside ngAfterViewInit of theme component value of this.commentaryData:' + JSON.stringify(this.lastcommData));
         }, 1000);
 
 

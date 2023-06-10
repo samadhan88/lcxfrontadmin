@@ -395,12 +395,12 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
     }
 
     onSuccessDataList(response) {
-        console.log('Inside onSuccessDataList of eventdetail component');
+  //      console.log('Inside onSuccessDataList of eventdetail component');
         if (response.status !== undefined) {
             if (response.status === 1) {
                 this.isEmpty = true;
                 const data= this.http.stringDecryption(response.data);
-                console.log('Inside onSuccessDataList of eventdetail component' + JSON.stringify(data));
+//                console.log('Inside onSuccessDataList of eventdetail component' + JSON.stringify(data));
                 if (data.items !== undefined) {
                     this.eventData = data.items;
                     this.cUserData = data.userData;

@@ -131,6 +131,7 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
     if ( fType != null ) {
       this.spinner.show();
       const data = this.frm.value; data.ftype = fType;
+      console.log('Inside casino profile loss value data is:' + JSON.stringify(data));
       var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted}
       this.service.casinoProfitLoss(data1).subscribe((res) => this.onSearch(res));

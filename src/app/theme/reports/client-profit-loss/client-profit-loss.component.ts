@@ -105,6 +105,7 @@ export class ClientProfitLossComponent extends BaseComponent implements OnInit, 
   applyFilters() {
     this.isDefault = false;
     const data = this.frm.value; data.ftype = 'today';
+    console.log('Inside applyFilters value of data:' + JSON.stringify(data));
     this.service.clientProfitLoss(this.uid, data).subscribe((res) => this.onSuccess(res));
   }
 
@@ -233,7 +234,7 @@ export class ClientProfitLossComponent extends BaseComponent implements OnInit, 
 
   submitForm( fType = null ) {
     this.isDefault = false;
-    console.log('Inside If statement of submitform value of fType is:' + JSON.stringify(fType));
+    //console.log('Inside If statement of submitform value of fType is:' + JSON.stringify(fType));
     if ( fType != null ) {
       this.spinner.show();
       const data = this.frm.value; data.ftype = fType;
@@ -255,16 +256,17 @@ export class ClientProfitLossComponent extends BaseComponent implements OnInit, 
       }
       
  //     console.log(data);
- console.log('Inside If statement of submitform value of data is:' + data);
  var encrypted= this.http.stringEncryption(data1);
       const data3= {data2:encrypted};
       var Id = this.http.stringEncryption(this.uid);
+      console.log('Inside If statement of submitform value of data1 is:' + JSON.stringify(data1));
+      console.log('Inside If statement of submitform value of this.uid is:' + this.uid);
       this.service.clientProfitLoss(Id, data3).subscribe((res) => this.onSearch(res));
     } else {
       if (this.frm.valid) {
         this.spinner.show();
         const data = this.frm.value;
-        console.log('Inside else statement of submitform value of data is:' + data);
+        console.log('Inside If statement of submitform value of data is:' + JSON.stringify(data));
         const data1=({
           start:data.start+'T09:00',
           //end:data.end+'T08:59',

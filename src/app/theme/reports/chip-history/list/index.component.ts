@@ -137,11 +137,13 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
       if (fType === 'wl') {
         this.frm.reset();
         const data = this.frm.value; data.ftype = fType;
+        console.log('Inside submitForm value of data:' + JSON.stringify(data));
         var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted}
         this.service.chips(this.uid, data1).subscribe((res) => this.onSearch(res));
       } else {
         const data = this.frm.value; data.ftype = fType;
+        console.log('Inside submitForm value of data:' + JSON.stringify(data));
         var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted}
         this.service.chips(this.uid, data1).subscribe((res) => this.onSearch(res));
@@ -149,6 +151,7 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
     } else {
       if (this.frm.valid) {
         const data = this.frm.value;
+        console.log('Inside submitForm value of data:' + JSON.stringify(data));
         var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted}
         this.service.chips(this.uid, data1).subscribe((res) => this.onSearch(res));

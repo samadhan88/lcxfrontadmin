@@ -38,6 +38,7 @@ export class SportListComponent extends BaseComponent implements OnInit {
 }
 
 onSuccess(res) {
+  console.log('Inside onSuccess value of sport list component');
   this.spinner.hide();
   if (res.status !== undefined && res.status === 1) {
       $('#DataTables_1').dataTable().fnDestroy();

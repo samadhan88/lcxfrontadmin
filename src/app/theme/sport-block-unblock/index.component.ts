@@ -79,6 +79,7 @@ export class SportBlockUnblockComponent extends BaseComponent implements OnInit,
                 } else {
                     this.isEmpty = true;
                 }
+                console.log('Inside onSuccess SportBlockUnblockComponent value of this.aList:' + JSON.stringify(this.aList));
                 this.loadScript();
             }
         }

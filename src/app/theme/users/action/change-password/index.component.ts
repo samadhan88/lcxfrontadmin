@@ -119,6 +119,7 @@ export class ChangePasswordComponent implements OnInit, AfterViewInit, OnDestroy
 
   submitForm2() {
     const data = this.frm2.value;
+    console.log('Inside submitForm2 value of data:' + JSON.stringify(data));
     if (this.frm2.valid) {
       // this.frm2.reset();
       this.service.resetActivityPassword(data).subscribe((res) => this.onSuccess2(res));

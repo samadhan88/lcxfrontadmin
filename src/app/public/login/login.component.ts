@@ -5,7 +5,7 @@ import {AuthIdentityService, ToastrService, HttpService} from './../../_services
 
 declare var $;
 
-@Component({
+    @Component({
     selector: 'app-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.css'],
@@ -67,8 +67,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
             });
     }
 
-    async checkSiteMode() {
-        await this.auth.siteMode(this.systemId, null).subscribe(
+     checkSiteMode() {
+         this.auth.siteMode(this.systemId, null).subscribe(
             // tslint:disable-next-line:no-shadowed-variable
             (data) => {
                 this.onSuccessCheckSiteMode(data);
@@ -93,12 +93,13 @@ export class LoginComponent implements OnInit, AfterViewInit {
                 this.apkDownloadTag = response.data.apkName;
             }
         }
-        this.apklink.nativeElement.setAttribute('href', this.apkUrl);
-        this.apklink.nativeElement.setAttribute('download', this.apkDownloadTag);
+        //this.apklink.nativeElement.setAttribute('href', this.apkUrl);
+        //this.apklink.nativeElement.setAttribute('download', this.apkDownloadTag);
     }
 
     doLogin() {
         this.disableLogin = true;
+        console.log('Inside doLogin of login component value of this.model:' + JSON.stringify(this.model));
         setTimeout(() => {
             const data = {
                 username: this.model.username,
@@ -106,7 +107,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
                 systemId: this.systemId,
                 recaptcha: this.captcha
             };
-
+console.log('Inside doLogin of login component value of data:' + JSON.stringify(data));
             if (data.username && data.password && data.recaptcha) {
                 var encrypted= this.http.stringEncryption(data);
                 const data1= {id:encrypted};

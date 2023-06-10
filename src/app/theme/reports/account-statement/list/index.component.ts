@@ -125,6 +125,7 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
     data.page = this.pageNo;
     var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted}
+   console.log('Inside applyFilters of account component value of data1:' + JSON.stringify(data));
     this.service.accountStatement(this.uid, data1).subscribe((res) => this.onSuccess(res));
   }
 

@@ -109,6 +109,7 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
 
         if (res.data.length > 0) {
           const items = this.http.stringDecryption(res.data);
+          console.log('Inside onSuccess value of items:' + JSON.stringify(items));
           this.aList = [];
           for (const item of items) {
             const cData: listData = new listDataObj();
@@ -155,6 +156,8 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
       const data = this.frm.value; data.ftype = fType;
       var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted}
+   console.log('Inside submitForm of list detail component value of data:' + JSON.stringify(data));
+   console.log('Inside submitForm of list detail component value of this.uid:' + this.uid);
       this.service.profitLossEvent(this.uid, data1).subscribe((res) => this.onSearch(res));
     } else {
       if (this.frm.valid) {

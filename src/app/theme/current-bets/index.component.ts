@@ -283,6 +283,7 @@ export class CurrentBetsComponent extends BaseComponent implements OnInit, After
     filters(search: string) {
         this.fType = search;
         this.filter.isFirst = 0;
+        console.log('Inside filters of current bets component');
         switch (search) {
             case 'today':
                 this.filter.start_date = moment().format('YYYY-MM-DD');
@@ -314,6 +315,7 @@ export class CurrentBetsComponent extends BaseComponent implements OnInit, After
 
     setInputDate(sDate: Date, eDate: Date) {
         const data = { 'start': sDate, 'end': eDate }
+        console.log('Inside setInputDate of current bets component' + JSON.stringify(data));
         this.frm.patchValue(data);
         this.submitForm(this.fType);
     }

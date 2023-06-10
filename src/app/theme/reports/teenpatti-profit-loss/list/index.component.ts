@@ -101,6 +101,7 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
 
         if (res.data.length > 0) {
           const items = this.http.stringDecryption(res.data);
+          console.log('Inside submitForm value of data:' + JSON.stringify(items));
           this.aList = [];
           for (const item of items) {
             const cData: listData = new listDataObj();
@@ -144,6 +145,7 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
       const data = this.frm.value; data.ftype = fType;
       // if ( fType !== 'sysId' ) { data.ftype = fType; }
       var encrypted= this.http.stringEncryption(data);
+      console.log('Inside submitForm value of data:' + JSON.stringify(data));
    const data1= {data2:encrypted}
       this.service.teenpattiProfitLoss(data1).subscribe((res) => this.onSearch(res));
     } else {

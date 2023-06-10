@@ -76,7 +76,7 @@ export class LeftSidebarComponent implements OnInit, AfterViewInit {
     await this.service.getList().subscribe(
       // tslint:disable-next-line:no-shadowed-variable
       (data) => {
-  console.log('Inside LeftSidebarComponent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
+  //console.log('Inside LeftSidebarComponent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
         this.onSuccess(data);
       },
       error => {
@@ -105,7 +105,7 @@ export class LeftSidebarComponent implements OnInit, AfterViewInit {
         this.onLineClient = data.onLineClient;
        
       }
-       console.log('Inside LeftSidebarComponent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
+       //console.log('Inside LeftSidebarComponent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
     }
   }
  gotoRoute(slug){
@@ -136,7 +136,7 @@ export class LeftSidebarComponent implements OnInit, AfterViewInit {
               const data= this.http.stringDecryption(response.data);
                 this.userData = data;
             
-                console.log('Inside getuserData of left sidebar component' + JSON.stringify(this.userData));
+                //console.log('Inside getuserData of left sidebar component' + JSON.stringify(this.userData));
                 
                 window.localStorage.setItem('commentary', data.commentary);
                 window.localStorage.setItem('lastcomm', data.lastcomm);
