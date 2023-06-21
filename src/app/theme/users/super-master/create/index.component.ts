@@ -4,6 +4,7 @@ import {AbstractControl, FormBuilder, FormGroup, Validators} from '@angular/form
 import {ActivatedRoute, Router} from '@angular/router';
 import {Location} from '@angular/common';
 import { AuthIdentityService } from 'src/app/_services';
+ 
 
 @Component({
   selector: 'app-user',
@@ -21,6 +22,7 @@ export class CreateComponent implements OnInit, AfterViewInit {
   userError: string;
   parentUser: string;
   plError: number;
+  userRoleName:any;
 //  plError2: number;
   tmpplError: number;
  // tmpplError2: number;
@@ -106,7 +108,9 @@ export class CreateComponent implements OnInit, AfterViewInit {
 
   checkUserData() {
     this.service.checkUserData().subscribe((res) => {
+      
       this.intCheckUser(res);
+     
     });
   }
 
@@ -119,6 +123,9 @@ export class CreateComponent implements OnInit, AfterViewInit {
         this.plError = this.tmpplError = res.data.pl;
    //     this.plError2 = this.tmpplError2 = res.data.pl;
         this.parentUser = res.data.username;
+         this.userRoleName = res.data.userRole;
+
+      
       }
     }
     if (res.status === 0) {

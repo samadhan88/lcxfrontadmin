@@ -80,6 +80,7 @@ export class DepositComponent implements OnInit, AfterViewInit, OnDestroy {
 
   checkUserData() {
     this.service.checkUserDataBoth(this.uid).subscribe((res) => {
+      
       this.intCheckUser(res);
     });
   }
