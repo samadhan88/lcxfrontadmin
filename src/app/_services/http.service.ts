@@ -268,7 +268,7 @@ export class HttpService {
           apkdownloadLink: '/download/lcx247.apk',
           downloadTag: 'Royalhub',
           rightUrl:
-            'All rights reserved by lCX247. Underage gambling is an offence.',
+            'All rights reserved by 7wickets. Underage gambling is an offence.',
         };
         break;
 
