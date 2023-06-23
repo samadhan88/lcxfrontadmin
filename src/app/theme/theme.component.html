@@ -1,4 +1,4 @@
-<div  id="wrapper">
+<div id="wrapper">
   <app-header></app-header>
   <app-left-sidebar></app-left-sidebar>
   <div class="content-page back-change">
@@ -7,9 +7,11 @@
       <div class="container-fluid marquee-bg ">
         <div class="row">
           <div class="col-12">
-            <em> <marquee class="marquee-text" onmouseout="start()" onmouseover="stop()">
-              {{commentaryData}}
-            </marquee> </em>
+            <em>
+              <marquee class="marquee-text" onmouseout="start()" onmouseover="stop()">
+                {{commentaryData}}
+              </marquee>
+            </em>
             <!-- <button type="button" class="btn-cmtry" data-toggle="modal" data-target="#AdminComm">
               <i class="fa fa-bullhorn"></i>
             </button> -->
@@ -39,4 +41,7 @@
   <app-footer></app-footer>
 </div>
 
-<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="{{loaderColor}}" type="square-jelly-box" fullScreen="true"><p style="color: white" > Loading... </p></ngx-spinner>
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="{{loaderColor}}" type="square-jelly-box"
+  fullScreen="true">
+  <p style="color: white"> Loading... </p>
+</ngx-spinner>
