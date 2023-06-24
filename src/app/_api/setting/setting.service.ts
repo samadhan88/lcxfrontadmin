@@ -36,6 +36,20 @@ export class SettingService {
 
     return this.http.init(httpRequestModel, processDisplay);
   }
+  createNews(data): Observable<JSON> {
+    const httpRequestModel = new HttpRequestModel();
+    httpRequestModel.url = 'fancy/add-news'; // users controller/
+    httpRequestModel.method = 'POST';
+    httpRequestModel.body = data;
+    httpRequestModel.header = 'Auth';
+
+    const processDisplay = new HttpRequestProcessDisplay();
+    processDisplay.loader = true;
+    processDisplay.loaderMessage = 'Loading Data!';
+    processDisplay.responseMessage = true;
+
+    return this.http.init(httpRequestModel, processDisplay);
+  }
 
   update(data): Observable<JSON> {
     const httpRequestModel = new HttpRequestModel();

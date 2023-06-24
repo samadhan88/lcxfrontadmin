@@ -10,6 +10,7 @@ import {AuthGuard, AuthGuardChild} from './../_guards/auth.guard';
 import {AuthIdentityService} from './../_services/auth-identity.service';
 import {NgxSpinnerModule, NgxSpinnerService} from 'ngx-spinner';
 import {ExcelService} from '../common/excel.service';
+//import { NewssettingComponent } from './newssetting/newssetting.component';
 //import { SportListComponent } from './sport-list/sport-list.component';
 
 const routes: Routes = [
@@ -111,6 +112,10 @@ const routes: Routes = [
             {
                 path: 'sport-event-block',
                 loadChildren: './sport-list/index.module#SportListModule'
+            },
+            {
+                path: 'newslist',
+                loadChildren: './newssetting/index.module#newssettingModule'
             },
             {
                 path: 'system-settlement',
