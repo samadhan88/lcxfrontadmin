@@ -195,7 +195,7 @@ UserLogout() {
   }
 
 itemurl(res) {
-     console.log('Inside itemurl value res is:' + res);
+     //console.log('Inside itemurl value res is:' + res);
   }
 
 
@@ -363,6 +363,7 @@ async getCricketDataList(type) {
           this.dataListFirst = data;
         }
       }
+      //console.log('Inside onSuccessDataList value of this.dataListFirst:' + JSON.stringify(this.dataListFirst));
     }
   }
   onSuccessDataList(response,type) {

@@ -13,8 +13,8 @@
                       <span class=" text-capitalize">My Market </span>
                   </a>
               </li>
-              <li class="dashmenu rounded"  *ngFor="let item of dataListFirst" (click)="gotoRoute(item.slug)" >
-                <a>
+              <li class="dashmenu rounded"  *ngFor="let item of dataListFirst" >
+                <a *ngIf="item?.slug != 'election' && item?.slug != 'kabaddi'" (click)="gotoRoute(item.slug)">
                   <i><img class="dash-icon " src='{{ "assets/img/" + item.slug + ".png" }}'></i>
                     <span class="text-capitalize">{{ item.slug}} </span>
                 </a>

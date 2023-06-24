@@ -95,7 +95,7 @@
               <li *ngFor="let item2 of item.child;" class="{{item.class}} dropdown-menu dropdown-menu-center header-drop">
                 <a routerLink="{{item2.url}}"  class="dropdown-item notify-item">
                     <i class="{{item2.icon}}"></i>
-                    <span>{{item2.title}}</span>
+                    <span>{{item2.title}}</span>-
                     
                     
                 </a>
@@ -106,7 +106,7 @@
 
             <div class="dropdown-menu dropdown-menu-center header-drop" *ngIf="item.child != '0'" aria-expanded="false">
                 <div *ngFor="let item2 of item.child;" class=" d-inline  {{item.class}}">
-                    <a class="dropdown-item notify-item" routerLink="{{item2.url}}">
+                    <a *ngIf="item2?.title!= 'p&l live game' && item2?.title!= 'p&l live game 2'" class="dropdown-item notify-item" routerLink="{{item2.url}}">
                         <i class="mdi mdi-account"></i>
                         <span>{{item2.title}}</span>
                     </a>

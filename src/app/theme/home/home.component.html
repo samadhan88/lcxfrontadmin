@@ -465,7 +465,7 @@
     </li>
     <li  *ngFor="let item of dataListFirst" (click)="isActiveTabs = item.slug;" (click)="getDataList( item.slug )">
         
-        <a href="#{{item.slug}}" data-toggle="collapse" (click)="closenav()">
+        <a *ngIf="item?.slug != 'election' && item?.slug != 'kabaddi'" href="#{{item.slug}}" data-toggle="collapse" (click)="closenav()">
             <p class="sport-name">
             <img class="dash-icon ml-3" src='{{ "assets/img/" + item.slug + ".png" }}'>
             <span> {{item.name}} </span>
