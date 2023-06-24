@@ -331,8 +331,10 @@
                         <td class="text-center">{{ i + page.start }}</td>
                         <td class="text-center cursor-pointer">
 
-                            <span class="name1" routerLink="/users/super-master/reference/{{item.id}}">{{item.name}}
-                                [{{item.username}}]</span>
+                            <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
+                            title="Free Chip In">{{item.name}}[{{item.username}}]</a>
+                        <a *ngIf="item?.role == 'CL'"  target="_blank" class="name1"
+                            title="Free Chip In">{{item.username}}</a>
 
                         </td>
 
@@ -431,9 +433,10 @@
                     <tr *ngFor="let item of aList; let i = index;" class="text-dark">
 
                         <td class="text-center cursor-pointer">
-
-                            <span class="name1" routerLink="/users/super-master/reference/{{item.id}}">
-                                {{item.username}}</span>
+                            <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
+                            title="Free Chip In">{{item.name}}[{{item.username}}]</a>
+                        <a *ngIf="item?.role == 'CL'"  target="_blank" class="name1"
+                            title="Free Chip In">{{item.username}}</a>
 
                         </td>
                         <td class="text-center cursor-pointer" *ngIf="item.creditRef != ''" (click)="getFrmData(item)"
