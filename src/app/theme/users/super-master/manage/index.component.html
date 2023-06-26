@@ -4,16 +4,21 @@
     <div class="row justify-content-between">
 
         <!--back & create-->
-        <div class="col-7 py-1">
+        <div class="col-4 py-1">
             <h4 class="page-title">
 
                 {{balance_data?.role_name}}
             </h4>
 
         </div>
+        <div class="col-4 text-center py-1 ">
+
+            <a routerLink="/settlement"
+                class="btn btn-xs btn-create font-weight-bold text-uppercase create-btn px-0 mx-1">Banking</a>
+        </div>
 
 
-        <div class="col-5 text-right py-1">
+        <div class="col-4 text-right py-1">
 
             <a routerLink="{{createUrl}}"
                 class="btn btn-xs btn-create font-weight-bold text-uppercase create-btn">Create New</a>
@@ -331,15 +336,15 @@
                         <td class="text-center">{{ i + page.start }}</td>
                         <td class="text-center cursor-pointer">
 
-                            <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
-                            title="Free Chip In">{{item.name}}[{{item.username}}]</a>
-                        <a *ngIf="item?.role == 'CL'"  target="_blank" class="name1"
-                            title="Free Chip In">{{item.username}}</a>
+                            <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}"
+                                target="_blank" class="name1" title="Free Chip In">{{item.name}}[{{item.username}}]</a>
+                            <a *ngIf="item?.role == 'CL'" target="_blank" class="name1"
+                                title="Free Chip In">{{item.username}}</a>
 
                         </td>
 
                         <td class="text-center sm-buttons">{{item.pl}} %
-                            <a  type="button" class="btn btn-xs btn-pl">
+                            <a type="button" class="btn btn-xs btn-pl">
                                 <i class="mdi mdi-lead-pencil"></i>
                             </a>
                         </td>
@@ -433,10 +438,10 @@
                     <tr *ngFor="let item of aList; let i = index;" class="text-dark">
 
                         <td class="text-center cursor-pointer">
-                            <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
-                            title="Free Chip In">{{item.name}}[{{item.username}}]</a>
-                        <a *ngIf="item?.role == 'CL'"  target="_blank" class="name1"
-                            title="Free Chip In">{{item.username}}</a>
+                            <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}"
+                                target="_blank" class="name1" title="Free Chip In">{{item.name}}[{{item.username}}]</a>
+                            <a *ngIf="item?.role == 'CL'" target="_blank" class="name1"
+                                title="Free Chip In">{{item.username}}</a>
 
                         </td>
                         <td class="text-center cursor-pointer" *ngIf="item.creditRef != ''" (click)="getFrmData(item)"
