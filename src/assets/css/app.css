@@ -4412,6 +4412,10 @@ a.logout-menu:hover {
 /*}*/
 
 @media (max-width:767.98px) {
+    .create-btn {
+        width: 28vw;
+    }
+
     small.dash-timer {
         bottom: -18px;
         margin-left: 0;

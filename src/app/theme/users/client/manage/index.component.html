@@ -3,13 +3,18 @@
     <div class="row justify-content-between">
 
 
-        <div class="col-7 py-1">
+        <div class="col-4 py-1">
             <h4 class="page-title">
 
                 {{title}}
             </h4>
         </div>
-        <div class="col-5 text-right py-1">
+        <div class="col-4 text-center py-1 ">
+
+            <a routerLink="/settlement"
+                class="btn btn-xs btn-create font-weight-bold text-uppercase create-btn px-0 mx-1">Banking</a>
+        </div>
+        <div class="col-4 text-right py-1">
             <a routerLink="{{createUrl}}"
                 class="btn btn-xs btn-create font-weight-bold text-uppercase create-btn">Create New</a>
         </div>
@@ -83,7 +88,8 @@
                             {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
                         <td class="text-center" [ngClass]=" item?.balance > 0 ? 'plus' : 'minus'">
-                            <a>{{item.balance}}</a></td>
+                            <a>{{item.balance}}</a>
+                        </td>
                         <td class="text-center">{{item.expose > 0? item.expose : "-" }}</td>
                         <td class="text-center"><strong>{{item.avl_balance > 0?item.avl_balance:"-"}}</strong></td>
                         <td class="text-center"><strong>{{item.play_balance > 0?item.play_balance:"-"}}</strong></td>
@@ -157,7 +163,8 @@
                             {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
                         <td class="text-center" [ngClass]=" item?.balance > 0 ? 'plus' : 'minus'">
-                            <a>{{item.balance}}</a></td>
+                            <a>{{item.balance}}</a>
+                        </td>
                         <td class="text-center">{{item.expose > 0? item.expose : "-" }}</td>
                         <td class="text-center"><strong>{{item.avl_balance > 0?item.avl_balance:"-"}}</strong></td>
                         <td class="text-center"><strong>{{item.play_balance > 0?item.play_balance:"-"}}</strong></td>
