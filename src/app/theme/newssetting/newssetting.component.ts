@@ -56,6 +56,9 @@ export class NewssettingComponent implements OnInit {
   }
   ngAfterViewInit() {
   }
+  onCancel() {
+    this._location.back();
+  }
 
   get frmKey() { return this.frm.get('newsdate'); }
   get frmValue() { return this.frm.get('news'); }
