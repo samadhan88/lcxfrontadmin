@@ -68,9 +68,9 @@
                     <tr *ngFor="let item of aList; let i = index;" class="text-dark">
 
                         <td class="text-center cursor-pointer">
-                            <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
-                                title="Free Chip In">{{item.name}}[{{item.username}}]</a>
-                            <a *ngIf="item?.role == 'CL'"  target="_blank" class="name1"
+                            <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}"
+                                target="_blank" class="name1" title="Free Chip In">{{item.name}}[{{item.username}}]</a>
+                            <a *ngIf="item?.role == 'CL'" target="_blank" class="name1"
                                 title="Free Chip In">{{item.username}}</a>
                         </td>
                         <td class="text-center cursor-pointer" *ngIf="item.creditRef != ''" (click)="getFrmData(item)"
@@ -87,7 +87,8 @@
                         <td class="text-center">{{item.exposer > 0? item.exposer : "-" }}</td>
                         <td class="text-center"><strong>{{item.avlBalance > 0?item.avlBalance:"-"}}</strong></td>
                         <td class="text-center"><strong>{{item.playerBalance > 0?item.playerBalance:"-"}}</strong></td>
-                        <td class="text-center" *ngIf="item.avlcreditRef != 0">
+                        <td class="text-center" *ngIf="item.avlcreditRef != 0"
+                            [ngClass]=" item.creditRef > item.balance ? 'minus' : ''">
                             {{item.avlcreditRef}}
                         </td>
                         <td class="text-center" *ngIf="item.avlcreditRef == 0">
@@ -148,9 +149,9 @@
 
                         <td class="text-center cursor-pointer">
 
-                            <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}" target="_blank" class="name1"
-                                title="Free Chip In">{{item.name}}[{{item.username}}]</a>
-                            <a *ngIf="item?.role == 'CL'"  target="_blank" class="name1"
+                            <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}"
+                                target="_blank" class="name1" title="Free Chip In">{{item.name}}[{{item.username}}]</a>
+                            <a *ngIf="item?.role == 'CL'" target="_blank" class="name1"
                                 title="Free Chip In">{{item.username}}</a>
 
                         </td>
@@ -163,17 +164,19 @@
                             {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
 
-                        <td class="text-center"><a >{{item.balance}}</a></td>
+                        <td class="text-center"><a>{{item.balance}}</a></td>
                         <td class="text-center" [ngClass]="'minus'">{{item.exposer}}</td>
                         <td class="text-center"><strong>{{item.avlBalance}}</strong></td>
                         <td class="text-center"><strong>{{item.playerBalance}}</strong></td>
-                        <td class="text-center" *ngIf="item.avlcreditRef != 0">
+                        <td class="text-center" *ngIf="item.avlcreditRef != 0"
+                            [ngClass]=" item.creditRef > item.balance ? 'minus' : ''">
                             {{item.avlcreditRef}}
                         </td>
                         <td class="text-center" *ngIf="item.avlcreditRef == 0">
                             {{"0"}}
                         </td>
-                        <td class="text-center"><strong [ngClass]="item.isBlock.class1">{{item.isBlock.text ==="Unblock"?"Active":"Deactive"}}</strong></td>
+                        <td class="text-center"><strong [ngClass]="item.isBlock.class1">{{item.isBlock.text
+                                ==="Unblock"?"Active":"Deactive"}}</strong></td>
                         <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
                             <a (click)="doStatusUpdate(item.id, 1)"
                                 class="btn btn-xs text-light border-0 bg-{{item.isLock.class1}}"
@@ -200,8 +203,7 @@
                                     <b> ...</b>
                                 </button>
                                 <div class="dropdown-menu bg-light newview" aria-labelledby="dropdownMenuButton">
-                                    <a 
-                                        class="btn btn-xs text-light border-0 bg-danger" title="Delete">
+                                    <a class="btn btn-xs text-light border-0 bg-danger" title="Delete">
                                         <i class="mdi mdi-delete"></i>Delete
                                     </a>
                                     <a routerLink="/users/action/reset-password/{{item.id}}" class="btn btn-xs btn-rp"

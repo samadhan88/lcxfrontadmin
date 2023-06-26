@@ -2846,14 +2846,14 @@ p.remarks {
 }
 
 .ctm-datables td.sm-buttons .btn-w {
-    background: transparent linear-gradient(180deg, #EC8B2B 0%, #764616 100%) 0% 0% no-repeat padding-box;
+    background: transparent linear-gradient(180deg, #F3474D 0%, #A42E31 100%) 0% 0% no-repeat padding-box;
     color: #fff !important;
     font-weight: 700;
     /* padding: 8px 8px; */
 }
 
 .ctm-datables td.sm-buttons .btn-d {
-    background: transparent linear-gradient(180deg, #F3474D 0%, #A42E31 100%) 0% 0% no-repeat padding-box;
+    background: transparent linear-gradient(180deg, #1ba12f 0%, #0d4b2f 100%) 0% 0% no-repeat padding-box;
     color: #fff !important;
     font-weight: 700;
 }
@@ -4983,8 +4983,10 @@ span.pro-user-name {
 }
 
 .marquee-bg {
-    background-image: #000E1E;
+    /* background-image: #000E1E; */
     /* margin-top: 20px; */
+    background: linear-gradient(180deg, #2a3a43 27%, #1c282d 83%);
+    border: 1px solid #fff;
 }
 
 
@@ -5008,8 +5010,8 @@ span.pro-user-name {
     width: 100%;
     border-radius: 0;
     line-height: 1;
-    font-weight: 900;
-    font-size: 14px;
+    font-weight: 700;
+    font-size: 12px;
     text-transform: uppercase;
     vertical-align: middle;
     background: transparent;
