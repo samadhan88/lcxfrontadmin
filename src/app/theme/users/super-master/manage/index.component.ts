@@ -186,7 +186,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'USer Bet Unlock' : 'User Bet Lock',
-              class1: item.isLock === 1 ? 'success' : 'danger',
+              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
 
@@ -199,6 +199,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
         }
 
         this.aList = data;
+        console.log('Inside onSuccess value of this.aList:' + JSON.stringify(this.aList));
         this.page.end = this.page.end + res.data.length - 1;
         // this.loadJs.load('script' , 'assets/js/datatables.init.js');
         this.loadScript();
@@ -236,12 +237,12 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
             cData.cCount = item.cCount;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'User Unblock' : 'User Block',
-              class1: item.isBlock === 1 ? 'success' : 'danger',
+              class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
               class2: item.isBlock === 1 ? 'mdi-check' : 'mdi-close'
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'USer Bet Unlock' : 'User Bet Lock',
-              class1: item.isLock === 1 ? 'success' : 'danger',
+              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
             if(Number(statusId) === item.isBlock){
@@ -258,6 +259,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
         }
 
         this.aList = data1;
+        console.log('Inside onSuccessAccordingstatus value of this.aList:' + JSON.stringify(this.aList));
         this.page.end = this.page.end + items.length - 1;
         // this.loadJs.load('script' , 'assets/js/datatables.init.js');
         this.loadScript();

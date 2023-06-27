@@ -174,7 +174,7 @@ onSuccessGetBalance(response) {
         this.isEmpty = true;
         this.eventList = this.marketList = this.dataList = [];
         const data= this.http.stringDecryption(response.data);
-        console.log('Inside onSuccessDataList value of data:' + JSON.stringify(response));
+        //console.log('Inside onSuccessDataList value of data:' + JSON.stringify(response));
         if (data.length > 0) {
           this.dataList = data;
         }

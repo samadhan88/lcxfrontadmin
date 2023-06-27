@@ -173,12 +173,12 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
             cData.cCount = item.cCount;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'User Unblock' : 'User Block',
-              class1: item.isBlock === 1 ? 'success' : 'danger',
+              class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
               class2: item.isBlock === 1 ? 'mdi-check' : 'mdi-close'
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'User Bet Unlock' : 'User Bet Lock',
-              class1: item.isLock === 1 ? 'success' : 'danger',
+              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
 
@@ -228,12 +228,12 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
             cData.cCount = item.cCount;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'User Unblock' : 'User Block',
-              class1: item.isBlock === 1 ? 'success' : 'danger',
+              class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
               class2: item.isBlock === 1 ? 'mdi-check' : 'mdi-close'
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'User Bet Unlock' : 'User Bet Lock',
-              class1: item.isLock === 1 ? 'success' : 'danger',
+              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
 

@@ -99,7 +99,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
             cData.username = item.username;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'Unblock' : 'Block',
-              class1: item.isBlock === 1 ? 'success' : 'danger',
+              class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
               class2: item.isBlock === 1 ? 'mdi-check' : 'mdi-close'
             };
 
@@ -108,7 +108,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
         } else {
           this.isEmpty = true;
         }
-
+ console.log('Inside onSuccess value of this.aList:' + JSON.stringify(this.aList));
         this.aList = data;
         this.page.end = this.page.end + items.length - 1;
         this.initDataTables('DataTables_sa');

@@ -188,12 +188,12 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.cCount = item.cCount;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'Unblock' : 'Block',
-              class1: item.isBlock === 1 ? 'success' : 'danger',
+              class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
               class2: item.isBlock === 1 ? 'mdi-check' : 'mdi-close'
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'Bet Unlock' : 'Bet Lock',
-              class1: item.isLock === 1 ? 'success' : 'danger',
+              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
 
@@ -227,12 +227,12 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.cCount = item.cCount;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'Unblock' : 'Block',
-              class1: item.isBlock === 1 ? 'success' : 'danger',
+              class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
               class2: item.isBlock === 1 ? 'mdi-check' : 'mdi-close'
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'Bet Unlock' : 'Bet Lock',
-              class1: item.isLock === 1 ? 'success' : 'danger',
+              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
 
@@ -264,12 +264,12 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             cData.cCount = item.cCount;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'Unblock' : 'Block',
-              class1: item.isBlock === 1 ? 'success' : 'danger',
+              class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
               class2: item.isBlock === 1 ? 'mdi-check' : 'mdi-close'
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'Bet Unlock' : 'Bet Lock',
-              class1: item.isLock === 1 ? 'success' : 'danger',
+              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
 

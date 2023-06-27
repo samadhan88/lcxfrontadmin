@@ -111,7 +111,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
             cData.username = item.username;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'User Unblock' : 'User Block',
-              class1: item.isBlock === 1 ? 'success' : 'danger',
+              class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
               class2: item.isBlock === 1 ? 'mdi-check' : 'mdi-close'
             };
 
@@ -148,7 +148,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
             cData.username = item.username;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'User Unblock' : 'User Block',
-              class1: item.isBlock === 1 ? 'success' : 'danger',
+              class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
               class2: item.isBlock === 1 ? 'mdi-check' : 'mdi-close'
             };
               if(Number(statusId) === item.isBlock){
