@@ -71,12 +71,15 @@
 }
 
 .theme-04 .custom-select:focus,
-.theme-04 .marquee-bg .marquee-text,
+
 /* .theme-04 .option>ul>li>a,
 .theme-04 .option>ul>li>a i, */
 .theme-04 span.eyes,
 .theme-04 .balance-text {
     color: #fec107;
+}
+.theme-04 .marquee-bg .marquee-text{
+    color: #6ac2ff;
 }
 
 .theme-04 .giris-yap-buton,

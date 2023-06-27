@@ -105,16 +105,18 @@
                     <td class="text-center"><a>{{bnkdata.avl_balance}}</a></td>
                     <td class="text-center">{{bnkdata.expose}}</td>
                     <td class="sm-buttons text-center " nowrap="nowrap"
-                        routerLink="/users/action/deposit/{{bnkdata.id}}"><a class="btn btn-xs btn-w"
+                        routerLink="/users/action/deposit/{{bnkdata.id}}"><a class="btn btn-xs btn-d"
                             title="Free Chips in">D</a></td>
                     <td class="sm-buttons text-center" nowrap="nowrap"
                         routerLink="/users/action/withdrawal/{{bnkdata.id}}"><a class="btn btn-xs btn-w"
                             title="Free Chips out">W</a></td>
 
-                    <td class="text-center cursor-pointer" *ngIf="bnkdata.cr_referance != ''" data-toggle="modal" data-target="#clientref">
+                    <td class="text-center cursor-pointer" *ngIf="bnkdata.cr_referance != ''" data-toggle="modal"
+                        data-target="#clientref">
                         {{bnkdata.cr_referance}} <i class="mdi mdi-lead-pencil" (click)="getFrmData(bnkdata)"></i>
                     </td>
-                    <td class="text-center cursor-pointer" *ngIf="bnkdata.cr_referance == ''" data-toggle="modal" data-target="#clientref">
+                    <td class="text-center cursor-pointer" *ngIf="bnkdata.cr_referance == ''" data-toggle="modal"
+                        data-target="#clientref">
                         {{0}} <i class="mdi mdi-lead-pencil" (click)="getFrmData(bnkdata)"></i>
                     </td>
                     <td class="text-center" [ngClass]=" bnkdata.avl_credit_ref>=0 ? 'plus' : 'minus'">

@@ -93,7 +93,8 @@
                         <td class="text-center">{{item.expose > 0? item.expose : "-" }}</td>
                         <td class="text-center"><strong>{{item.avl_balance > 0?item.avl_balance:"-"}}</strong></td>
                         <td class="text-center"><strong>{{item.play_balance > 0?item.play_balance:"-"}}</strong></td>
-                        <td class="text-center" *ngIf="item.avlcreditRef != 0">
+                        <td class="text-center" *ngIf="item.avlcreditRef != 0"
+                            [ngClass]=" item.creditRef > item.balance ? 'minus' : ''">
                             {{item.avlcreditRef}}
                         </td>
                         <td class="text-center" *ngIf="item.avlcreditRef == 0">
@@ -168,7 +169,8 @@
                         <td class="text-center">{{item.expose > 0? item.expose : "-" }}</td>
                         <td class="text-center"><strong>{{item.avl_balance > 0?item.avl_balance:"-"}}</strong></td>
                         <td class="text-center"><strong>{{item.play_balance > 0?item.play_balance:"-"}}</strong></td>
-                        <td class="text-center" *ngIf="item.avlcreditRef != 0">
+                        <td class="text-center" *ngIf="item.avlcreditRef != 0"
+                            [ngClass]=" item.creditRef > item.balance ? 'minus' : ''">
                             {{item.avlcreditRef}}
                         </td>
                         <td class="text-center" *ngIf="item.avlcreditRef == 0">
