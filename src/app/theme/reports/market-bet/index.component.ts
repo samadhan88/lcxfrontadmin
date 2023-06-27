@@ -94,9 +94,10 @@ export class MarketBetComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   applyFilters() {
-    const data = { mid: this.mid, uid: this.uid };
+    const data = { mid: this.mid, uid: this.uid,mtype:'casino' };
     var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted};
+ console.log('Inside applyFilters of market bet component value of data:' + JSON.stringify(data));
     this.service.marketBets(data1).subscribe((res) => this.onSuccess(res));
   }
 

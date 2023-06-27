@@ -53,8 +53,8 @@ class listDataObj implements listData {
 })
 
 export class CurrentBetsComponent extends BaseComponent implements OnInit, AfterViewInit, OnDestroy {
-    title = 'Current Bets';
-    breadcrumb: any = [{ title: 'Current Bets', url: '/' }];
+    title = 'bets list for';
+    breadcrumb: any = [{ title: 'bets list for', url: '/' }];
     page = { start: 1, end: 5 };
     uid = '';
     aList: listData[] = [];
@@ -94,7 +94,7 @@ export class CurrentBetsComponent extends BaseComponent implements OnInit, After
         this.uid = this.activatedRoute.snapshot.params.uid;
         // tslint:disable-next-line:triple-equals
         if (window.localStorage.getItem('title') != null && window.localStorage.getItem('title') != undefined) {
-            this.title = 'Current Bets for ' + window.localStorage.getItem('title');
+            this.title = 'bets list for ' + window.localStorage.getItem('title');
         }
     }
 
@@ -128,7 +128,7 @@ export class CurrentBetsComponent extends BaseComponent implements OnInit, After
         if (res.status !== undefined && res.status === 1) {
             $('#DataTables_current_bet').dataTable().fnDestroy();
             if (res.userName !== undefined) {
-                this.title = 'Current Bets for ' + res.userName;
+                this.title = 'bets list for ' + res.userName;
             }
             if (res.error) {
                 this.toster.error(res.error.message);
@@ -209,13 +209,15 @@ export class CurrentBetsComponent extends BaseComponent implements OnInit, After
             this.spinner.show();
             const data = this.frm.value;
             data.ftype = fType;
-            data.page = this.pageNo;
+            //data.page = '';
+            console.log('Inside submitForm value of data:' + JSON.stringify(data));
             this.service.bets(this.uid, data).subscribe((res) => this.onSearch(res));
         } else {
             if (this.frm.valid) {
                 this.spinner.show();
                 const data = this.frm.value;
                 data.page = this.pageNo;
+                console.log('Inside submitForm value of data:' + JSON.stringify(data));
                 this.service.bets(this.uid, data).subscribe((res) => this.onSearch(res));
             }
         }
