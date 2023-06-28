@@ -22,6 +22,14 @@ const routes: Routes = [
         children: [
             {
                 path: '',
+                loadChildren: './users/index.module#UsersModule'
+            },
+            {
+                path: 'users',
+                loadChildren: './users/index.module#UsersModule'
+            },
+            {
+                path: 'home',
                 loadChildren: './home/index.module#HomeModule'
             },
             {
@@ -64,10 +72,6 @@ const routes: Routes = [
             {
                 path: 'rules',
                 loadChildren: './rules/index.module#RulesModule'
-            },
-            {
-                path: 'users',
-                loadChildren: './users/index.module#UsersModule'
             },
             {
                 path: 'current-bets',

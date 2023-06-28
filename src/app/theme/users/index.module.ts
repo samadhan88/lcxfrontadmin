@@ -16,6 +16,10 @@ const routes: Routes = [
         loadChildren: './supervisor/index.module#SupervisorModule'
       },
       {
+        path: '',
+        loadChildren: './super-master/index.module#SuperMasterModule'
+      },
+      {
         path: 'super-master',
         loadChildren: './super-master/index.module#SuperMasterModule'
       },
