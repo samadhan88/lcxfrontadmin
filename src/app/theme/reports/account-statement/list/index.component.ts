@@ -15,6 +15,7 @@ interface listData {
   time: string;
   remark: string;
   type: string;
+  mtype: string;
   status: string;
   mid: string;
 }
@@ -28,6 +29,7 @@ class listDataObj implements listData {
   time: string;
   remark: string;
   type: string;
+  mtype: string;
   status: string;
   mid: string;
 }
@@ -172,11 +174,13 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
             cData.time = item.updated_on;
             cData.remark = item.remark;
             cData.type = item.type;
+            cData.mtype = item.mtype;
             cData.status = item.status;
             cData.mid = item.mid;
             // data.push(cData);
             this.aList.push(cData);
           }
+          console.log('Inside submitForm account statement value of this.aList is:'+ JSON.stringify(this.aList));
         } else {
           this.isEmpty = true;
         }

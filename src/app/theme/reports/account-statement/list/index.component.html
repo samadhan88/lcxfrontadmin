@@ -110,9 +110,9 @@
               <td class="text-center">{{item.time}}</td>
               <td>{{item.remark}}</td>
               <td>
-                <a *ngIf="item.mid && uid == null" routerLink="/reports/market-bet/{{item.mid}}" target="_blank"
+                <a *ngIf="item.mid && uid == null" routerLink="/reports/market-bet/{{item.mid}}/{{item.mtype}}" target="_blank"
                   class="btn btn-success btn-xs text-capitalize text-white vdw-btn">view bets</a>
-                <a *ngIf="item.mid && uid != null" routerLink="/reports/market-bet/{{item.mid}}/{{uid}}" target="_blank"
+                <a *ngIf="item.mid && uid != null" routerLink="/reports/market-bet/{{item.mid}}/{{uid}}/{{item.mtype}}" target="_blank"
                   class="btn btn-success btn-xs text-capitalize text-white vdw-btn">view bets</a>
               </td>
             </tr>

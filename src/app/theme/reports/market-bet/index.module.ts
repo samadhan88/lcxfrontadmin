@@ -11,7 +11,11 @@ const routes: Routes = [
     component: MarketBetComponent,
   },
   {
-    path: ':mid/:uid',
+    path: ':mid/:mtype',
+    component: MarketBetComponent,
+  },
+  {
+    path: ':mid/:uid/:mtype',
     component: MarketBetComponent,
   }
 ];
