@@ -52,7 +52,7 @@ export class CasinoSettingComponent implements OnInit, AfterViewInit, OnDestroy 
   ngOnInit() {
     this.spinner.show();
     this.createForm();
-     console.log('Inside ngOnInit of casino-setting component');
+     //console.log('Inside ngOnInit of casino-setting component');
     this.applyFilters();
   }
 
@@ -71,7 +71,7 @@ export class CasinoSettingComponent implements OnInit, AfterViewInit, OnDestroy 
   onSuccess(res) {
     if (res.status !== undefined && res.status === 1) {
       const data= this.http.stringDecryption(res.data);
-      console.log('Inside ngOnInit of casino-setting component this.aList:' + JSON.stringify(data));
+      //console.log('Inside ngOnInit of casino-setting component this.aList:' + JSON.stringify(data));
       if (data !== undefined && data !== undefined) {
         $('#DataTables_setting_casino').dataTable().fnDestroy();
         const items = data;
@@ -107,7 +107,7 @@ export class CasinoSettingComponent implements OnInit, AfterViewInit, OnDestroy 
     $('body').removeClass('modal-open');
 
     this.keyName = item.desciption;
-console.log('Inside updateSetting value of item:' + JSON.stringify(item));
+//console.log('Inside updateSetting value of item:' + JSON.stringify(item));
     this.frm.patchValue({
       maxstack: item.max_stack,
       id: item.id

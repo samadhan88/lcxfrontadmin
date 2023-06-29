@@ -99,7 +99,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
     doLogin() {
         this.disableLogin = true;
-        console.log('Inside doLogin of login component value of this.model:' + JSON.stringify(this.model));
+        //console.log('Inside doLogin of login component value of this.model:' + JSON.stringify(this.model));
         setTimeout(() => {
             const data = {
                 username: this.model.username,
@@ -107,7 +107,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
                 systemId: this.systemId,
                 recaptcha: this.captcha
             };
-console.log('Inside doLogin of login component value of data:' + JSON.stringify(data));
+//console.log('Inside doLogin of login component value of data:' + JSON.stringify(data));
             if (data.username && data.password && data.recaptcha) {
                 var encrypted= this.http.stringEncryption(data);
                 const data1= {id:encrypted};

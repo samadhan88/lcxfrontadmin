@@ -93,14 +93,14 @@ getMainMenuData() {
   }
 
 onSuccessDataList(response) {
-    console.log('Inside  addEventComponent onSuccessDataListsss eventList is: response:' +  JSON.stringify(response));
+    //console.log('Inside  addEventComponent onSuccessDataListsss eventList is: response:' +  JSON.stringify(response));
     if (response.status !== undefined) {
       if (response.status === 1) {
         this.isEmpty = true;
         this.eventList  = this.dataList = [];
         if (response.event.data) {
           this.dataList = response.event.data;
-          console.log('Inside dataList if statement CurrentBetsComponent response event dataList is:' +  JSON.stringify(this.dataList[0].sportId));
+      //    console.log('Inside dataList if statement CurrentBetsComponent response event dataList is:' +  JSON.stringify(this.dataList[0].sportId));
         }
         if (response.slider) {
           sessionStorage.setItem('dash-slider', JSON.stringify(response.slider));

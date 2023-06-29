@@ -210,14 +210,14 @@ export class CurrentBetsComponent extends BaseComponent implements OnInit, After
             const data = this.frm.value;
             data.ftype = fType;
             //data.page = '';
-            console.log('Inside submitForm value of data:' + JSON.stringify(data));
+            //console.log('Inside submitForm value of data:' + JSON.stringify(data));
             this.service.bets(this.uid, data).subscribe((res) => this.onSearch(res));
         } else {
             if (this.frm.valid) {
                 this.spinner.show();
                 const data = this.frm.value;
                 data.page = this.pageNo;
-                console.log('Inside submitForm value of data:' + JSON.stringify(data));
+              //  console.log('Inside submitForm value of data:' + JSON.stringify(data));
                 this.service.bets(this.uid, data).subscribe((res) => this.onSearch(res));
             }
         }
@@ -285,7 +285,7 @@ export class CurrentBetsComponent extends BaseComponent implements OnInit, After
     filters(search: string) {
         this.fType = search;
         this.filter.isFirst = 0;
-        console.log('Inside filters of current bets component');
+        //console.log('Inside filters of current bets component');
         switch (search) {
             case 'today':
                 this.filter.start_date = moment().format('YYYY-MM-DD');
@@ -317,7 +317,7 @@ export class CurrentBetsComponent extends BaseComponent implements OnInit, After
 
     setInputDate(sDate: Date, eDate: Date) {
         const data = { 'start': sDate, 'end': eDate }
-        console.log('Inside setInputDate of current bets component' + JSON.stringify(data));
+        //console.log('Inside setInputDate of current bets component' + JSON.stringify(data));
         this.frm.patchValue(data);
         this.submitForm(this.fType);
     }

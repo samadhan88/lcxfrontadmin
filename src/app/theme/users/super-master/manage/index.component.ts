@@ -1,7 +1,8 @@
 import {Component, OnInit, AfterViewInit, OnDestroy, Injector} from '@angular/core';
-import {ActionService, SuperMasterService,SummaryService} from '../../../../_api/index';
+import {ActionService, SuperMasterService,UserDataService,SummaryService} from '../../../../_api/index';
 import {AuthIdentityService,HttpService} from '../../../../_services/index';
 import {BaseComponent} from '../../../../common/commonComponent';
+import {Router} from '@angular/router';
 import { Validators} from '@angular/forms';
 
 declare var $, swal;
@@ -65,7 +66,7 @@ class UserObj implements User {
   selector: 'app-user',
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css'],
-  providers: [SuperMasterService, ActionService,SummaryService]
+  providers: [SuperMasterService, ActionService,SummaryService,UserDataService]
 })
 
 export class ManageComponent extends  BaseComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -73,6 +74,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
   page = { start: 1, end: 5 };
   user: any;
   aList: User[] = [];
+  userData: any;
   cItem: User;
   placeId:any;
   uid = '';
@@ -94,6 +96,8 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
   constructor(
       inj: Injector,
       private service: SuperMasterService,
+      private userdata:UserDataService,
+      private route: Router,
       private service1: SummaryService,
       private service2: ActionService,
       private http: HttpService,
@@ -104,20 +108,35 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
 
     if (auth.isLoggedIn()) {
       this.user = auth.getIdentity();
+      console.log('Inside constructor of super value of this.user:' + this.user.role);
       // tslint:disable-next-line:triple-equals
       if ( this.user.role == 'M1' && this.user.role == 'SV' ) {
         this.back();
       }
+      else if(this.user.role == 'SM6'){
+        console.log('Inside else if condition of super master component');
+        this.route.navigate(['/users/master']);
+      }
+      else if(this.user.role == 'M1'){
+        console.log('Inside else if condition of super master component');
+        this.route.navigate(['/users/client']);
+      }
+      else{
+  
+      }
     }
+    
     this.createForm();
   }
 
   ngOnInit() {
     this.spinner.show();
-    this.applyFilters();
+    //this.getUserData();
+    
   }
 
   ngAfterViewInit() {
+    this.applyFilters();
   }
 
   ngOnDestroy() {
@@ -132,6 +151,28 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
       this.service.manage().subscribe((res) => this.onSuccessAccordingstatus(res,type));
      }
   }
+
+  async getUserData() {
+    await this.userdata.getUserData().subscribe(
+        // tslint:disable-next-line:no-shadowed-variable
+        (data) => {
+            this.onSuccessUserData(data);
+        },
+        error => {
+            // this.toaster.error('Error in Get User Data Api !!', 'Something want wrong..!');
+        });
+}
+
+onSuccessUserData(response) {
+  if (response.status !== undefined) {
+      if (response.status === 1) {
+          const data= this.http.stringDecryption(response.data);
+          this.userData = data;
+      
+          console.log('Inside super component value of this.userData:' + JSON.stringify(this.userData));
+      }
+  }
+}
 
   createForm() {
     this.frm = this.formBuilder.group({
@@ -186,7 +227,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'USer Bet Unlock' : 'User Bet Lock',
-              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
+              class1: item.isLock === 1 ? 'success' : 'danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
 
@@ -199,7 +240,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
         }
 
         this.aList = data;
-        console.log('Inside onSuccess value of this.aList:' + JSON.stringify(this.aList));
+        //console.log('Inside onSuccess value of this.aList:' + JSON.stringify(this.aList));
         this.page.end = this.page.end + res.data.length - 1;
         // this.loadJs.load('script' , 'assets/js/datatables.init.js');
         this.loadScript();
@@ -242,7 +283,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'USer Bet Unlock' : 'User Bet Lock',
-              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
+              class1: item.isLock === 1 ? 'success' : 'danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
             if(Number(statusId) === item.isBlock){

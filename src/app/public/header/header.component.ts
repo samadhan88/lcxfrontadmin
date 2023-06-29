@@ -90,7 +90,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
             
                 //console.log('Inside heder component value of this.userData:' + JSON.stringify(this.userData));
                 
-                window.localStorage.setItem('commentary', data.commentary);
+                window.localStorage.setItem('commsentary', data.commentary);
                 window.localStorage.setItem('lastcomm', data.lastcomm);
                 window.localStorage.setItem('api_call_timing', JSON.stringify(data.api_call_timing));
 
@@ -256,7 +256,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
         }
     }
     onSuccessMarket(response) {
-        console.log('Inside LeftSidebarComponent onSuccessMarket this.mainMenuList:' + JSON.stringify(response));
+        //console.log('Inside LeftSidebarComponent onSuccessMarket this.mainMenuList:' + JSON.stringify(response));
       }
       onSuccess(response) {
         if (response.status !== undefined) {
