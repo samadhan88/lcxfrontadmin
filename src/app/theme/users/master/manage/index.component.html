@@ -64,7 +64,8 @@
                         <th class="text-center">Player Balance</th>
                         <th class="text-center">Ref. P/L</th>
                         <th class="text-center">Status</th>
-
+                        <th >u</th>
+                        <th >b</th>
                         <th>Action</th>
                     </tr>
                 </thead>
@@ -103,6 +104,21 @@
                         </td>
                         <td class="text-center"><strong [ngClass]="item.isBlock.class1">{{item.isBlock.text
                                 ==="User Unblock"?"Active":"Deactive"}}</strong></td>
+
+                    <td  class="sm-buttons text-center" nowrap="nowrap">
+                                    <a (click)="doStatusUpdate(item.id, 1)"
+                                        class="btn btn-xs text-light border-0 bg-{{item.isLock.class1}}"
+                                        title="{{item.isBlock.text}}">
+                                        <i class="mdi {{item.isBlock.class2}}"></i>
+                    </a>
+                   </td>
+                  <td  class="sm-buttons text-center" nowrap="nowrap">
+                                    <a (click)="doStatusUpdate(item.id, 2)"
+                                        class="btn btn-xs text-light border-0 bg-{{item.isLock.class1}}"
+                                        title="{{item.isLock.text}}">
+                                        <i class="mdi {{item.isLock.class2}}"></i>
+                                    </a>
+                   </td>
 
                         <td class="sm-buttons" nowrap="nowrap">
                             <div>
@@ -140,7 +156,8 @@
                         <th class="text-center">Player Balance</th>
                         <th class="text-center">Ref. P/L</th>
                         <th class="text-center">Status</th>
-
+                        <th >u</th>
+                        <th >b</th>
                         <th>Action</th>
                     </tr>
                 </thead>
@@ -179,6 +196,21 @@
                         </td>
                         <td class="text-center"><strong [ngClass]="item.isBlock.class1">{{item.isBlock.text
                                 ==="User Unblock"?"Active":"Deactive"}}</strong></td>
+
+                                <td  class="sm-buttons text-center" nowrap="nowrap">
+                                    <a (click)="doStatusUpdate(item.id, 1)"
+                                        class="btn btn-xs text-light border-0 bg-{{item.isLock.class1}}"
+                                        title="{{item.isBlock.text}}">
+                                        <i class="mdi {{item.isBlock.class2}}"></i>
+                    </a>
+                   </td>
+                  <td  class="sm-buttons text-center" nowrap="nowrap">
+                                    <a (click)="doStatusUpdate(item.id, 2)"
+                                        class="btn btn-xs text-light border-0 bg-{{item.isLock.class1}}"
+                                        title="{{item.isLock.text}}">
+                                        <i class="mdi {{item.isLock.class2}}"></i>
+                                    </a>
+                   </td>
 
                         <!-- <td class="sm-buttons" nowrap="nowrap">
                             <div>

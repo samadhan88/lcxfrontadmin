@@ -143,7 +143,7 @@
 
           <ul *ngIf="item.child != '0'" class="nav-second-level list-unstyled" aria-expanded="false">
             <li *ngFor="let item2 of item.child;" class="{{item.class}}">
-              <a routerLink="{{item2.url}}" id="{{item2.id}}" (click)="changeSubClass(item2.id);itemurl(item2.url)">
+              <a routerLink="{{item2.url}}" *ngIf="item2?.title!= 'p&l live game' && item2?.title!= 'p&l live game 2'" id="{{item2.id}}" (click)="changeSubClass(item2.id);itemurl(item2.url)">
                 <i class="{{item2.icon}}"></i>
                 {{item2.title}}</a>
             </li>
