@@ -105,7 +105,7 @@ export class LeftSidebarComponent implements OnInit, AfterViewInit {
         this.onLineClient = data.onLineClient;
        
       }
-       console.log('Inside LeftSidebarComponent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
+       //console.log('Inside LeftSidebarComponent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
     }
   }
  gotoRoute(slug){

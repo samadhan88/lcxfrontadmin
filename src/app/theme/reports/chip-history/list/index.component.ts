@@ -115,6 +115,7 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
         }
 
         this.aList = data;
+        console.log('Inside onSuccess of chip History component this.aList:' + JSON.stringify(this.aList));
         this.page.end = this.page.end + res.data.length - 1;
         // this.loadJs.load('script' , 'assets/js/datatables.init.js');
         this.initDataTables('DataTables_chip');
