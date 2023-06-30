@@ -193,7 +193,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'Bet Unlock' : 'Bet Lock',
-              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
+              class1: item.isLock === 1 ? 'success' : 'danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
 
@@ -232,7 +232,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'Bet Unlock' : 'Bet Lock',
-              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
+              class1: item.isLock === 1 ? 'success' : 'danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
 
@@ -269,7 +269,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
             };
             cData.isLock = {
               text: item.isLock === 1 ? 'Bet Unlock' : 'Bet Lock',
-              class1: item.isLock === 1 ? 'text-success' : 'text-danger',
+              class1: item.isLock === 1 ? 'success' : 'danger',
               class2: item.isLock === 1 ? 'mdi-toggle-switch' : 'mdi-toggle-switch-off'
             };
 
