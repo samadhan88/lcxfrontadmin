@@ -312,7 +312,7 @@
                 <thead class="bg-danger">
                     <tr class="text-white">
                         <th data-toggle="true" class="text-center">S.No</th>
-                        <th class="text-center">Name [username]</th>
+                        <th class="text-center">Name</th>
 
                         <th class="text-center">sharing (%)</th>
                         <th class="text-center">sharing P&L</th>
@@ -337,7 +337,7 @@
                         <td class="text-center cursor-pointer">
 
                             <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}"
-                                target="_blank" class="name1" title="Free Chip In">{{item.name}}[{{item.username}}]</a>
+                                target="_blank" class="name1" title="Free Chip In">{{item.name}}</a>
                             <a *ngIf="item?.role == 'CL'" target="_blank" class="name1"
                                 title="Free Chip In">{{item.username}}</a>
 
@@ -439,7 +439,7 @@
 
                         <td class="text-center cursor-pointer">
                             <a *ngIf="item?.role != 'CL'" routerLink="/users/super-master/reference/{{item.id}}"
-                                target="_blank" class="name1" title="Free Chip In">{{item.name}}[{{item.username}}]</a>
+                                target="_blank" class="name1" title="Free Chip In">{{item.name}}</a>
                             <a *ngIf="item?.role == 'CL'" target="_blank" class="name1"
                                 title="Free Chip In">{{item.username}}</a>
 
