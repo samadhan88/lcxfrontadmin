@@ -144,7 +144,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
   }
 
   onSuccess(res) {
-
+console.log('Inside onSuccess of master component');
     if (res.status !== undefined && res.status === 1) {
       if (res.data !== undefined && res.data !== undefined) {
         $('#DataTables_master').dataTable().fnDestroy();
@@ -264,6 +264,8 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
     console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(data));
   }
   oncreditReff(res){
+    document.getElementById("close-settlement-admin").click();
+    location.reload();
     console.log('Inside submitFormAdmin value of data is:' + JSON.stringify(res));
   }
 

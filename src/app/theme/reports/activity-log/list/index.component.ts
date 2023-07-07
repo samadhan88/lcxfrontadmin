@@ -12,6 +12,8 @@ interface listData {
   description: string;
   time: string;
   ip: string;
+  browser: string;
+  location: string;
 }
 
 // tslint:disable-next-line:class-name
@@ -21,6 +23,8 @@ class listDataObj implements listData {
   description: string;
   time: string;
   ip: string;
+  browser: string;
+  location: string;
 }
 
 @Component({
@@ -82,6 +86,8 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
             cData.description = item.description;
             cData.time = item.created_on;
             cData.ip = item.ip_address;
+            cData.browser = item.browser;
+            cData.location = item.location;
             data.push(cData);
           }
         } else {

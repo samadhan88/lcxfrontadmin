@@ -101,6 +101,7 @@ export class CurrentBetsComponent extends BaseComponent implements OnInit, After
     ngOnInit() {
         this.spinner.show();
         this.createForm();
+        this.loadScript();
         this.applyFilters();
     }
 
@@ -187,7 +188,8 @@ export class CurrentBetsComponent extends BaseComponent implements OnInit, After
                     this.isEmpty = true;
                 }
                 this.aList = data ;
-                this.page.end = this.page.end + items.length - 1;
+                console.log('Inside onSuccess of currentbet component value of this.aList:' + JSON.stringify(this.aList));
+                this.page.end = this.page.end + data.length - 1;
                 this.initDataTables('DataTables_current_bet');
             }
         }

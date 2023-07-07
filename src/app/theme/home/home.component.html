@@ -416,7 +416,8 @@
                         </b>
                                     </div>
                                     <div *ngFor="let item2 of item?.event" class="row mx-0 text-capitalize py-lg-1">
-                                        <div routerLink="dashboard/event-details/{{item?.slug}}/{{item2?.eventId}}/{{item2?.match_id}}" class="col-md-5 align-self-center">
+                                        <!--<div routerLink="dashboard/event-details/{{item?.slug}}/{{item2?.eventId}}/{{item2?.match_id}}" class="col-md-5 align-self-center">-->
+                                            <div routerLink="/event-details/{{item?.slug}}/{{item2?.eventId}}/{{item2?.match_id}}" class="col-md-5 align-self-center">
                                             <div class="eventlist-name">
                                                 <p>
                                                      <span>{{item2?.name}}</span>
@@ -443,9 +444,9 @@
           item2?.oddsData?.odds[1]?.backPrice1 || '-'}}</button>
                                     <button type="button" class="d-red-area">{{item2?.oddsData?.odds &&
           item2?.oddsData?.odds[1]?.layPrice1 || '-'}}</button>
-                                            <!-- <ul *ngIf="item2?.runners?.length > 0" class="dash-ul">
+                                            <ul *ngIf="item2?.runners?.length > 0" class="dash-ul">
                                                 <li *ngFor="let runner of item2?.runners"> {{runner?.runnerName}} <span [ngClass]="{'dash-profit': runner?.profitLoss >= 0 , 'dash-loss': runner?.profitLoss < 0}" class="">>( {{runner?.profitLoss}} )</span> </li>
-                                            </ul> -->
+                                            </ul> 
                                         </div>
                                     </div>
                                    
@@ -501,7 +502,8 @@
                                 </span>
                             </div>
                            
-                      <div  class="col-md-10 col-8 px-0" routerLink="dashboard/event-details/{{item?.slug}}/{{event?.eventId}}/{{event?.match_id}}">
+                      <!--<div  class="col-md-10 col-8 px-0" routerLink="dashboard/event-details/{{item?.slug}}/{{event?.eventId}}/{{event?.match_id}}">-->
+                        <div  class="col-md-10 col-8 px-0" routerLink="/event-details/{{item?.slug}}/{{event?.eventId}}/{{event?.match_id}}">
 
                       
                                 <span>

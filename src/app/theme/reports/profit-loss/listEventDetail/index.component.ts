@@ -94,7 +94,7 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   onSuccess(res) {
-
+ console.log('Inside onSuccess of list event detail');
     if (res.status !== undefined && res.status === 1) {
       $('#DataTables_profit_loss_event').dataTable().fnDestroy();
       if ( res.userName !== undefined ) {
