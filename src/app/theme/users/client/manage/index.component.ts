@@ -319,12 +319,13 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
           }
 
           submitFormAdmin(){
-            const data= this.frm.value;
+            const data= this.frm1.value;
+            const data1={uid:this.uid,amount:data.amount,password:data.remark}
             this.service1.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
           }
           oncreditReff(res){
-            document.getElementById("close-settlement-admin").click();
-           location.reload();
+            //document.getElementById("close-settlement-admin").click();
+           //location.reload();
           }
 
     doStatusUpdate(uid, typ) {

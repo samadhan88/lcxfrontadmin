@@ -150,6 +150,7 @@ console.log('Inside onSuccess of master component');
         $('#DataTables_master').dataTable().fnDestroy();
         const data: User[] = [];
         this.balance_data = res.user_transction;
+        console.log('Inside onSuccess of agent component value of this.balance_data:' + JSON.stringify(this.balance_data));
         if (res.data.length > 0) {
           const items = this.http.stringDecryption(res.data);
           console.log('Inside onSuccess of agent component value of items:' + JSON.stringify(items));
