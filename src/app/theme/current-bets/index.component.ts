@@ -19,6 +19,7 @@ interface listData {
     pl: string;
     result: string;
     type: string;
+    mtype: string;
     ip: string;
     master: string;
     time: string;
@@ -38,6 +39,7 @@ class listDataObj implements listData {
     pl: string;
     result: string;
     type: string;
+    mtype: string;
     ip: string;
     master: string;
     time: string;
@@ -170,6 +172,7 @@ export class CurrentBetsComponent extends BaseComponent implements OnInit, After
                             cData.pl = '-';
                         }
                         cData.type = item.bType;
+                        cData.mtype = item.mType;
                         cData.ip = item.ip_address;
                         cData.master = item.master;
                         cData.time = item.updated_on;

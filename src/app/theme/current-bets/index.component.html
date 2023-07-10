@@ -106,7 +106,8 @@
           <td class="text-center">{{item.rate}}</td>
           <td class="text-center">{{item.stake}}</td>
           <td>{{item.type}}</td>
-          <td>{{item.pl}}</td>
+          <td *ngIf="item?.mtype == 'casino'">{{item.stake}}</td>
+          <td *ngIf="item?.mtype != 'casino'">{{item.pl}}</td>
           <td>{{item.result}}</td>
           <!-- <td>{{item.ip}}</td> -->
           <td>{{item.master}}</td>
