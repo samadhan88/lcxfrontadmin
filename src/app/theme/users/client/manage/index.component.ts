@@ -324,8 +324,8 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
             this.service1.plusCreditReff(data,this.uid).subscribe((res) => this.oncreditReff(res));
           }
           oncreditReff(res){
-            //document.getElementById("close-settlement-admin").click();
-           //location.reload();
+            document.getElementById("close-settlement-admin").click();
+           location.reload();
           }
 
     doStatusUpdate(uid, typ) {
