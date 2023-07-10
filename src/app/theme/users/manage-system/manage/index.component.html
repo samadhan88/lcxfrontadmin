@@ -88,6 +88,7 @@
                         <!--<td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'" ><strong>{{item.plBalance}}</strong></td>-->
                         <td class="text-center"><strong>{{item.balance}}</strong></td>
                         <td class="text-center">
+                            <strong>{{item.avlcreditRef}}</strong>
                             <p *ngIf="item.smCount > '0'" routerLink="/users/super-master/reference/{{item.id}}"
                                 class="super-master" title="Hyper">HY {{item.smCount}}</p>
                             <p *ngIf="item.mCount > '0'" routerLink="/users/master/reference/{{item.id}}" class="master"
@@ -186,17 +187,17 @@
                         <!--<td class="text-center"><strong>{{item?.avlBalance}}</strong></td>-->
                         <td class="text-center"><strong>{{item?.playerBalance}}</strong></td>
                         <td class="text-center">{{item.pl}} %</td>
-                        <td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'">
-                            <strong>{{item.plBalance}}</strong></td>
-                        <td class="text-center"><strong>{{item.balance}}</strong></td>
-                        <td class="text-center">
+                        <td class="text-center" >
+                            <strong>{{item.balance}}</strong></td>
+                        <td class="text-center"><strong>{{item.avlcreditRef}}</strong></td>
+                        <!--<td class="text-center">
                             <p *ngIf="item.smCount > '0'" routerLink="/users/super-master/reference/{{item.id}}"
                                 class="super-master" title="Hyper">HY {{item.smCount}}</p>
                             <p *ngIf="item.mCount > '0'" routerLink="/users/master/reference/{{item.id}}" class="master"
                                 title="Agent">AG {{item.mCount}}</p>
                             <p *ngIf="item.cCount > '0'" routerLink="/users/client/reference/{{item.id}}" class="client"
                                 title="Client">CL {{item.cCount}}</p>
-                        </td>
+                        </td>-->
 
 
                         <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">

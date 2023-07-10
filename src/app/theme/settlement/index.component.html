@@ -119,7 +119,7 @@
                         data-target="#clientref">
                         {{0}} <i class="mdi mdi-lead-pencil" (click)="getFrmData(bnkdata)"></i>
                     </td>
-                    <td class="text-center" [ngClass]=" bnkdata.avl_credit_ref>=0 ? 'plus' : 'minus'">
+                    <td class="text-center" [ngClass]=" bnkdata.avl_credit_ref>=0 ? '' : 'minus'">
                         <strong>{{bnkdata.avl_credit_ref}}</strong>
                     </td>
 
