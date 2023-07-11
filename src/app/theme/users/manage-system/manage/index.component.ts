@@ -17,6 +17,7 @@ interface User {
   systemid: any;
   creditRef?: string;
   avlcreditRef?: string;
+  avl_cr_flag?: string;
   exposer?: string;
   avlBalance?: string;
   playerBalance?: string;
@@ -47,6 +48,7 @@ class UserObj implements User {
   systemid: any;
   creditRef?: string;
   avlcreditRef?: string;
+  avl_cr_flag?: string;
   exposer?: string;
   avlBalance?: string;
   playerBalance?: string;
@@ -169,6 +171,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
             cData.mCount = item.mCount;
             cData.creditRef = item.cr_referance;
             cData.avlcreditRef = item.avl_credit_ref;
+            cData.avl_cr_flag = item.avl_cr_flag;
             cData.exposer = item.expose;
             cData.avlBalance = item.avl_balance;
             cData.playerBalance = item.player_balance;
@@ -225,6 +228,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
             cData.smCount = item.smCount;
             cData.creditRef = item.cr_referance;
             cData.avlcreditRef = item.avl_credit_ref;
+            cData.avl_cr_flag = item.avl_cr_flag;
             cData.exposer = item.expose;
             cData.avlBalance = item.avl_balance;
             cData.playerBalance = item.player_balance;

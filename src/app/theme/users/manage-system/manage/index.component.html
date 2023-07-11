@@ -87,7 +87,7 @@
                         <td class="text-center">{{item.pl}} %</td>
                         <!--<td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'" ><strong>{{item.plBalance}}</strong></td>-->
                         <td class="text-center"><strong>{{item.balance}}</strong></td>
-                        <td class="text-center">
+                        <td class="text-center" [ngClass]=" item?.avl_cr_flag!='0' ? 'minus' : ''">
                             <strong>{{item.avlcreditRef}}</strong>
                             <p *ngIf="item.smCount > '0'" routerLink="/users/super-master/reference/{{item.id}}"
                                 class="super-master" title="Hyper">HY {{item.smCount}}</p>
@@ -189,7 +189,7 @@
                         <td class="text-center">{{item.pl}} %</td>
                         <td class="text-center" >
                             <strong>{{item.balance}}</strong></td>
-                        <td class="text-center"><strong>{{item.avlcreditRef}}</strong></td>
+                        <td class="text-center minus" [ngClass]=" item?.avl_cr_flag!='0' ? 'minus' : ''"><strong>{{item.avlcreditRef}}</strong></td>
                         <!--<td class="text-center">
                             <p *ngIf="item.smCount > '0'" routerLink="/users/super-master/reference/{{item.id}}"
                                 class="super-master" title="Hyper">HY {{item.smCount}}</p>
