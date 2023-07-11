@@ -172,6 +172,7 @@ console.log('Inside onSuccess of master component');
             cData.pName = item.pName;
             cData.mCount = item.mCount;
             cData.cCount = item.cCount;
+            cData.exposer=item.expose;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'User Unblock' : 'User Block',
               class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
@@ -227,6 +228,7 @@ console.log('Inside onSuccess of master component');
             cData.pName = item.pName;
             cData.mCount = item.mCount;
             cData.cCount = item.cCount;
+            cData.exposer=item.expose;
             cData.isBlock = {
               text: item.isBlock === 1 ? 'User Unblock' : 'User Block',
               class1: item.isBlock === 1 ? 'text-success' : 'text-danger',
