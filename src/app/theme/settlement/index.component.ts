@@ -93,8 +93,22 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
   ngOnDestroy() {
   }
 
+  selectEventBystatus(type){
+    if(Number(type)===1)
+     {
+      this.service.bankingDetails().subscribe((res) => this.onSuccess(res));
+     }
+     else{
+      this.service.bankingDetails().subscribe((res) => this.onSuccessAccordingstatus(res,type));
+     }
+  }
+
   applyFilters() {
     this.service.plusUsers(this.uid).subscribe((res) => this.onSuccessPlus(res));
+  }
+
+  onSuccessAccordingstatus(res,type){
+
   }
 
   onSuccessPlus(res) {
@@ -358,7 +372,7 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
     this.isSummerySubmit = false;
   }
 
-//lokehs
+
 
 bnkingdata() {
   
