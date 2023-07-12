@@ -89,10 +89,10 @@
                             {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
                         <td class="text-center" *ngIf="item?.role != 'CL'"
-                            [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a>{{item.balance}}</a></td>
+                            ><a>{{item.balance}}</a></td>
                         <td class="text-center" *ngIf="item?.role == 'CL'"
-                            [ngClass]=" item?.balance > 0 ? 'plus' : 'minus'"><a>{{item.balance}}</a></td>
-                        <td class="text-center">{{item.exposer > 0? item.exposer : "-" }}</td>
+                            ><a>{{item.balance}}</a></td>
+                        <td class="text-center" [ngClass]="'minus'">{{item.exposer > 0? item.exposer : "-" }}</td>
                         <td class="text-center"><strong>{{item.avl_balance > 0?item.avl_balance:"-"}}</strong></td>
                         <td class="text-center"><strong>{{item.play_balance > 0?item.play_balance:"-"}}</strong></td>
                         <td class="text-center" *ngIf="item.avlcreditRef != 0"
@@ -181,10 +181,10 @@
                             {{"0.00"}} <i class="mdi mdi-lead-pencil"></i>
                         </td>
                         <td class="text-center" *ngIf="item?.role != 'CL'"
-                            [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'"><a>{{item.balance}}</a></td>
+                            ><a>{{item.balance}}</a></td>
                         <td class="text-center" *ngIf="item?.role == 'CL'"
-                            [ngClass]=" item?.balance > 0 ? 'plus' : 'minus'"><a>{{item.balance}}</a></td>
-                        <td class="text-center">{{item.exposer > 0? item.exposer : "-" }}</td>
+                            ><a>{{item.balance}}</a></td>
+                        <td class="text-center" [ngClass]="'minus'">{{item.exposer > 0? item.exposer : "-" }}</td>
                         <td class="text-center"><strong>{{item.avl_balance > 0?item.avl_balance:"-"}}</strong></td>
                         <td class="text-center"><strong>{{item.play_balance > 0?item.play_balance:"-"}}</strong></td>
                         <td class="text-center" *ngIf="item.avlcreditRef != 0"
