@@ -96,17 +96,17 @@ export class HttpService {
    //  operatorId = 10018;            //mega247 theme-02
 
   // For production
-   baseUrl = 'https://adminapi.lcx247.live/api/';
-   base1Url = 'https://adminapi.lcx247.live/api/';
-   base2Url = 'https://api.lcx247.live/api/';
-   nodeUrl = 'https://fglliveodds8443.lcx247.live/m/';
-   base4Url = 'http://51.195.159.115:3000/master';
+   //baseUrl = 'https://adminapi.lcx247.live/api/';
+   //base1Url = 'https://adminapi.lcx247.live/api/';
+   //base2Url = 'https://api.lcx247.live/api/';
+   //nodeUrl = 'https://fglliveodds8443.lcx247.live/m/';
+   //base4Url = 'http://51.195.159.115:3000/master';
 
-   // baseUrl = 'https://stagingadminapi.7wickets.io/api/';
-    //base1Url = 'https://gameapi.lcx247.live/api/';
-   //base2Url = 'https://gameapi.lcx247.live/api/';
-  //base4Url= 'http://51.195.159.115:3000/master';
-  //nodeUrl= ' https://7wickets.io:8443/m/';
+    baseUrl = 'https://stagingadminapi.7wickets.io/api/';
+    base1Url = 'https://gameapi.lcx247.live/api/';
+   base2Url = 'https://gameapi.lcx247.live/api/';
+  base4Url= 'http://51.195.159.115:3000/master';
+  nodeUrl= ' https://7wickets.io:8443/m/';
 
   /* Live URL */
   // build command

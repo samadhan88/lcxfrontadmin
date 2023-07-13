@@ -89,7 +89,7 @@ export class CreateComponent implements OnInit, AfterViewInit {
       ]],
       balance: ['', [Validators.required,
         Validators.min(0)]],
-        is_comm: ['', [Validators.required]],
+        //is_comm: ['', [Validators.required]],
       remark: ['']
     });
   }
@@ -158,7 +158,7 @@ export class CreateComponent implements OnInit, AfterViewInit {
   get frmUsername() { return this.frm.get('username'); }
   get frmPassword() { return this.frm.get('password'); }
   get frmBalance() { return this.frm.get('balance'); }
-  get frmProfitLoss2() { return this.frm.get('is_comm'); }
+  //get frmProfitLoss2() { return this.frm.get('is_comm'); }
   // get frmMc() { return this.frm.get('mc'); }
   get frmRemark() { return this.frm.get('remark'); }
 

@@ -119,7 +119,7 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
           this.bankingDetails.push(item);  
          }
          else if(Number(type) === 2){
-
+          this.bankingDetails.push(item);  
          }
          else{
 
