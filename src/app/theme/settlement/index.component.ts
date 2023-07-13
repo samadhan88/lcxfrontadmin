@@ -62,6 +62,7 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
   isCheckBox: boolean = false;
   isErrorShow: boolean = false;
   bankingDetails:any=[];
+  bankingDetailSort:any=[];
 
   // tslint:disable-next-line:max-line-length
   constructor(
@@ -94,13 +95,15 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
   }
 
   selectEventBystatus(type){
-    if(Number(type)===1)
-     {
-      this.service.bankingDetails().subscribe((res) => this.onSuccess(res));
-     }
-     else{
+    console.log('Inside selectEventBystatus of of settlement component' + type);
+    this.spinner.show();
+    //if(Number(type)===1)
+     //{
       this.service.bankingDetails().subscribe((res) => this.onSuccessAccordingstatus(res,type));
-     }
+     //}
+     //else{
+      //this.service.bankingDetails().subscribe((res) => this.onSuccessAccordingstatus(res,type));
+     //}
   }
 
   applyFilters() {
@@ -108,6 +111,21 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
   }
 
   onSuccessAccordingstatus(res,type){
+    this.userBalance= res.user_balance;
+    this.bankingDetails=[];  
+    this.bankingDetailSort=res.data;
+    for (const item of this.bankingDetailSort) {
+         if(item.isBlock==type){
+          this.bankingDetails.push(item);  
+         }
+         else if(Number(type) === 2){
+
+         }
+         else{
+
+         }
+    }
+    this.spinner.hide();
 
   }
 
