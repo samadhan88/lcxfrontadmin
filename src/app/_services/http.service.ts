@@ -83,17 +83,14 @@ export class HttpService {
 
   /* Operator Id */
 
-  operatorId = 1;
+  operatorId = 10001;
 
-  //  operatorId = 1;            // lcx247 theme-04
-  //  operatorId = 10011;            //baji365 theme-01
-  //  operatorId = 10012;            //betway247 theme-01
-  //  operatorId = 10013;            //Winbuzz theme-04
-  //  operatorId = 10014;            //7wickets theme-04
-  //  operatorId = 10015;            //baji9 theme-01
-  //  operatorId = 10016;            //9sports theme-02
-  //  operatorId = 10017;            //7sports theme-01
-   //  operatorId = 10018;            //mega247 theme-02
+  //  operatorId = 1;            // 7wickets theme-04
+  //  operatorId = 10001;            // baji365 theme-01
+  //  operatorId = 10002;            // agunbet theme-04
+  //  operatorId = 10003;            // 9wickets theme-04
+  //  operatorId = 10004;            // velki7 theme-04
+ 
 
   // For production
    baseUrl = 'https://adminapi.lcx247.live/api/';
@@ -272,180 +269,94 @@ export class HttpService {
         };
         break;
 
-      case 10011:
-        return {
-          assetsUrl: 'assets/images/',
-          uploadsUrl: '',
-          operatorId: '10011',
-          system_key: 'qAQtkeE5t5sh',
-          logo: 'assets/images/new-logos/Baji365Logo.png',
-          logo_small: 'assets/images/new-logos/Baji365favicon.ico',
-          favIcon: 'assets/images/new-logos/Baji365favicon.ico',
-          theme_id: '1',
-          systemname: 'Welcome Admin',
-          isActiveSYS: -1,
-          systemInActiveMsg: '',
-          primaryColor: '#059796',
-          themeClass: 'operator-id-1',
-          apkdownloadLink: '/download/Baji365Logo.apk',
-          downloadTag: 'Baji365favicon',
-          rightUrl:
-            'All rights reserved by Baji365. Underage gambling is an offence.',
-        };
-        break;
-
-      case 10012:
-        return {
-          assetsUrl: 'assets/images/',
-          uploadsUrl: '',
-          operatorId: '10012',
-          system_key: 'irD3rTiVL8ke',
-          logo: 'assets/images/new-logos/Betway247.png',
-          logo_small: 'assets/images/new-logos/Betwayfavicon.ico',
-          favIcon: 'assets/images/new-logos/Betwayfavicon.ico',
-          theme_id: '1',
-          systemname: 'Welcome Admin',
-          isActiveSYS: -1,
-          systemInActiveMsg: '',
-          primaryColor: '#059796',
-          themeClass: 'operator-id-1',
-          apkdownloadLink: '/download/Betway247.apk',
-          downloadTag: 'Betway247',
-          rightUrl:
-            'All rights reserved by Betway247. Underage gambling is an offence.',
-        };
-        break;
-
-      case 10013:
-        return {
-          assetsUrl: 'assets/images/',
-          uploadsUrl: '',
-          operatorId: '10013',
-          system_key: '9BvPqooXI6mD',
-          logo: 'assets/images/new-logos/Winbuzz.png',
-          logo_small: 'assets/images/new-logos/Winbuzzfavicon.ico',
-          favIcon: 'assets/images/new-logos/Winbuzzfavicon.ico',
-          theme_id: '1',
-          systemname: 'Welcome Admin',
-          isActiveSYS: -1,
-          systemInActiveMsg: '',
-          primaryColor: '#059796',
-          themeClass: 'operator-id-1',
-          apkdownloadLink: '/download/Betway247.apk',
-          downloadTag: 'Betway247',
-          rightUrl:
-            'All rights reserved by Winbuzz. Underage gambling is an offence.',
-        };
-        break;
-
-      case 10014:
-        return {
-          assetsUrl: 'assets/images/',
-          uploadsUrl: '',
-          operatorId: '10014',
-          system_key: 'WfRpjeUIYIpJ',
-          logo: 'assets/images/new-logos/7Wickets.png',
-          logo_small: 'assets/images/new-logos/7Wicketsfavicon.ico',
-          favIcon: 'assets/images/new-logos/7Wicketsfavicon.ico',
-          theme_id: '1',
-          systemname: 'Welcome Admin',
-          isActiveSYS: -1,
-          systemInActiveMsg: '',
-          primaryColor: '#059796',
-          themeClass: 'operator-id-1',
-          apkdownloadLink: '/download/7Wickets.apk',
-          downloadTag: '7Wickets',
-          rightUrl:
-            'All rights reserved by 7Wickets. Underage gambling is an offence.',
-        };
-        break;
-
-      case 10015:
-        return {
-          assetsUrl: 'assets/images/',
-          uploadsUrl: '',
-          operatorId: '10015',
-          system_key: 'mwGDbtga7NA4',
-          logo: 'assets/images/new-logos/baji9logo.png',
-          logo_small: 'assets/images/new-logos/Baji9favicon.ico',
-          favIcon: 'assets/images/new-logos/Baji9favicon.ico',
-          theme_id: '1',
-          systemname: 'Welcome Admin',
-          isActiveSYS: -1,
-          systemInActiveMsg: '',
-          primaryColor: '#059796',
-          themeClass: 'operator-id-1',
-          apkdownloadLink: '/download/baji9.apk',
-          downloadTag: 'baji9',
-          rightUrl:
-            'All rights reserved by baji9. Underage gambling is an offence.',
-        };
-        break;
-
-      case 10016:
-        return {
-          assetsUrl: 'assets/images/',
-          uploadsUrl: '',
-          operatorId: '10016',
-          system_key: 'Atz5woCQD0AGNFb',
-          logo: 'assets/images/new-logos/9sportslogo.png',
-          logo_small: 'assets/images/new-logos/9SportsFevicon.ico',
-          favIcon: 'assets/images/new-logos/9SportsFevicon.ico',
-          theme_id: '1',
-          systemname: 'Welcome Admin',
-          isActiveSYS: -1,
-          systemInActiveMsg: '',
-          primaryColor: '#059796',
-          themeClass: 'operator-id-1',
-          apkdownloadLink: '/download/9 Sports.apk',
-          downloadTag: 'baji9',
-          rightUrl:
-            'All rights reserved by 9 Sports. Underage gambling is an offence.',
-        };
-        break;
-
-        case 10017:
+        case 10001:
           return {
             assetsUrl: 'assets/images/',
             uploadsUrl: '',
-            operatorId: '10017',
-            system_key: 'FTX9hxKQzq6hRrb',
-            logo: 'assets/images/new-logos/7Sportslogo.png',
-            logo_small: 'assets/images/new-logos/7sportsfevicon.ico',
-            favIcon: 'assets/images/new-logos/7sportsfevicon.ico',
+            operatorId: '10001',
+            system_key: 'RlMdtP1B37gP',
+            logo: 'assets/images/new-logos/Baji365logo.png',
+            logo_small: 'assets/images/new-logos/Bajiicon.ico',
+            favIcon: 'assets/images/new-logos/Bajiicon.ico',
             theme_id: '1',
             systemname: 'Welcome Admin',
             isActiveSYS: -1,
             systemInActiveMsg: '',
             primaryColor: '#059796',
             themeClass: 'operator-id-1',
-            apkdownloadLink: '/download/7 Sports.apk',
-            downloadTag: 'baji9',
+            apkdownloadLink: '/download/lcx247.apk',
+            downloadTag: 'Royalhub',
             rightUrl:
-              'All rights reserved by 7 Sports. Underage gambling is an offence.',
+              'All rights reserved by Baji365. Underage gambling is an offence.',
           };
           break;
-          case 10018:
+
+          case 10002:
             return {
               assetsUrl: 'assets/images/',
               uploadsUrl: '',
-              operatorId: '10018',
-              system_key: 'Zs4U4EQefzI92X5',
-              logo: 'assets/images/new-logos/mega247logo.png',
-              logo_small: 'assets/images/new-logos/mega247favi.ico',
-              favIcon: 'assets/images/new-logos/mega247favi.ico',
+              operatorId: '10002',
+              system_key: 'CG1qM3Sn77HQ',
+              logo: 'assets/images/new-logos/agunbetlogo.png',
+              logo_small: 'assets/images/new-logos/agunbeticon.ico',
+              favIcon: 'assets/images/new-logos/agunbeticon.ico',
               theme_id: '1',
               systemname: 'Welcome Admin',
               isActiveSYS: -1,
               systemInActiveMsg: '',
               primaryColor: '#059796',
               themeClass: 'operator-id-1',
-              apkdownloadLink: '/download/mega247.apk',
-              downloadTag: 'baji9',
+              apkdownloadLink: '/download/lcx247.apk',
+              downloadTag: 'Royalhub',
               rightUrl:
-                'All rights reserved by Mega247. Underage gambling is an offence.',
+                'All rights reserved by AGUNBET. Underage gambling is an offence.',
             };
             break;
+
+            case 10003:
+            return {
+              assetsUrl: 'assets/images/',
+              uploadsUrl: '',
+              operatorId: '10003',
+              system_key: 'HS8JZFLfqzml',
+              logo: 'assets/images/new-logos/9wicketslogo.png',
+              logo_small: 'assets/images/new-logos/9wickketsicon.ico',
+              favIcon: 'assets/images/new-logos/9wickketsicon.ico',
+              theme_id: '1',
+              systemname: 'Welcome Admin',
+              isActiveSYS: -1,
+              systemInActiveMsg: '',
+              primaryColor: '#059796',
+              themeClass: 'operator-id-1',
+              apkdownloadLink: '/download/lcx247.apk',
+              downloadTag: 'Royalhub',
+              rightUrl:
+                'All rights reserved by 9wickets. Underage gambling is an offence.',
+            };
+            break;
+
+            case 10004:
+            return {
+              assetsUrl: 'assets/images/',
+              uploadsUrl: '',
+              operatorId: '10004',
+              system_key: 'DgyZmeArRWM3',
+              logo: 'assets/images/new-logos/velki-logo.png',
+              logo_small: 'assets/images/new-logos/Velki.ico',
+              favIcon: 'assets/images/new-logos/Velki.ico',
+              theme_id: '1',
+              systemname: 'Welcome Admin',
+              isActiveSYS: -1,
+              systemInActiveMsg: '',
+              primaryColor: '#059796',
+              themeClass: 'operator-id-1',
+              apkdownloadLink: '/download/lcx247.apk',
+              downloadTag: 'Royalhub',
+              rightUrl:
+                'All rights reserved by Velki7. Underage gambling is an offence.',
+            };
+            break;
+      
     }
   }
 
