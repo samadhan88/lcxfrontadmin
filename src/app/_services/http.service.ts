@@ -364,7 +364,7 @@ export class HttpService {
                 uploadsUrl: '',
                 operatorId: '10005',
                 system_key: 'D9BCzxlvKgAA',
-                logo: 'assets/images/new-logos/maza247logo.png',
+                logo: 'assets/images/new-logos/Maza247.png',
                 logo_small: 'assets/images/new-logos/maza247icon.ico',
                 favIcon: 'assets/images/new-logos/maza247icon.ico',
                 theme_id: '1',
