@@ -83,13 +83,14 @@ export class HttpService {
 
   /* Operator Id */
 
-  operatorId = 10001;
+  operatorId = 10005;
 
   //  operatorId = 1;            // 7wickets theme-04
   //  operatorId = 10001;            // baji365 theme-01
-  //  operatorId = 10002;            // agunbet theme-04
+  //  operatorId = 10002;            // agunbet theme-01
   //  operatorId = 10003;            // 9wickets theme-04
   //  operatorId = 10004;            // velki7 theme-04
+  //  operatorId = 10005;            // maza247 theme-01
  
 
   // For production
@@ -356,6 +357,28 @@ export class HttpService {
                 'All rights reserved by Velki7. Underage gambling is an offence.',
             };
             break;
+
+            case 10005:
+              return {
+                assetsUrl: 'assets/images/',
+                uploadsUrl: '',
+                operatorId: '10005',
+                system_key: 'D9BCzxlvKgAA',
+                logo: 'assets/images/new-logos/maza247logo.png',
+                logo_small: 'assets/images/new-logos/maza247icon.ico',
+                favIcon: 'assets/images/new-logos/maza247icon.ico',
+                theme_id: '1',
+                systemname: 'Welcome Admin',
+                isActiveSYS: -1,
+                systemInActiveMsg: '',
+                primaryColor: '#059796',
+                themeClass: 'operator-id-1',
+                apkdownloadLink: '/download/lcx247.apk',
+                downloadTag: 'Royalhub',
+                rightUrl:
+                  'All rights reserved by Maza247icon. Underage gambling is an offence.',
+              };
+              break;
       
     }
   }
