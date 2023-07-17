@@ -83,14 +83,14 @@ export class HttpService {
 
   /* Operator Id */
 
-  operatorId = 10001;
+  operatorId = 1;
 
   //  operatorId = 1;            // 7wickets theme-04
   //  operatorId = 10001;            // baji365 theme-01
-  //  operatorId = 10002;            // agunbet theme-04
+  //  operatorId = 10002;            // agunbet theme-01
   //  operatorId = 10003;            // 9wickets theme-04
   //  operatorId = 10004;            // velki7 theme-04
- 
+ m
 
   // For production
    baseUrl = 'https://adminapi.lcx247.live/api/';
@@ -275,7 +275,7 @@ export class HttpService {
             uploadsUrl: '',
             operatorId: '10001',
             system_key: 'RlMdtP1B37gP',
-            logo: 'assets/images/new-logos/Baji365logo.png',
+            logo: 'assets/images/new-logos/Baji365Logo.png',
             logo_small: 'assets/images/new-logos/Bajiicon.ico',
             favIcon: 'assets/images/new-logos/Bajiicon.ico',
             theme_id: '1',
