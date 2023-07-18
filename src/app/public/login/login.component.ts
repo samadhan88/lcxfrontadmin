@@ -26,6 +26,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
     systemId: number;
     apkUrl: string;
     logoUrl: string;
+    popupbgimage:string;
+    popupbgimageurl:string;
     rightUrl: string;
     apkDownloadTag: string;
     authId: string;
@@ -44,6 +46,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
     ) {
            this.logoUrl = this.http.themeDefaultSetting(this.http.operatorId).logo;
            this.rightUrl = this.http.themeDefaultSetting(this.http.operatorId).rightUrl;
+           this.popupbgimage = this.http.themeDefaultSetting(this.http.operatorId).popupbgimage;
     }
 
     ngOnInit() {

@@ -5296,7 +5296,11 @@ span.pro-user-name {
     display: block
 }
 
+
+
 @media (max-width:767.98px) {
+
+
     .right-bar .right-bar-toggle {
         top: 4%;
     }
