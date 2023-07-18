@@ -87,8 +87,9 @@ export class CreateComponent implements OnInit, AfterViewInit {
         Validators.maxLength(20),
         this.validatePassword
       ]],
-      balance: ['', [Validators.required,
-        Validators.min(0)]],
+      balance: ['', [Validators.required]],
+        //balance: ['', [Validators.required,
+          //Validators.min(0)]],6
         //is_comm: ['', [Validators.required]],
       remark: ['']
     });
@@ -137,9 +138,9 @@ export class CreateComponent implements OnInit, AfterViewInit {
     }
   }
 
-  checkBalance(balance: any) {
+  /*checkBalance(balance: any) {
     this.belance = this.tmpbelance - Number(balance.value);
-  }
+  }*/
 
   checkProfitLoss2(pl: any) {
     this.plError2 = this.tmpplError2 - Number(pl.value);
