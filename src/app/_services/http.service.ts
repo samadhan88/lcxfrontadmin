@@ -265,6 +265,7 @@ export class HttpService {
           themeClass: 'operator-id-1',
           apkdownloadLink: '/download/lcx247.apk',
           downloadTag: 'Royalhub',
+          popupbgimage:'assets/images/KV-pic-skyEX.png',
           rightUrl:
             'All rights reserved by 7wickets. Underage gambling is an offence.',
         };
@@ -276,7 +277,7 @@ export class HttpService {
             uploadsUrl: '',
             operatorId: '10001',
             system_key: 'RlMdtP1B37gP',
-            logo: 'assets/images/new-logos/Baji365Logo.png',
+            logo: 'assets/images/new-logos/Baji365logo.png',
             logo_small: 'assets/images/new-logos/Bajiicon.ico',
             favIcon: 'assets/images/new-logos/Bajiicon.ico',
             theme_id: '1',
@@ -287,6 +288,7 @@ export class HttpService {
             themeClass: 'operator-id-1',
             apkdownloadLink: '/download/lcx247.apk',
             downloadTag: 'Royalhub',
+            popupbgimage:'assets/images/KV-pic-baji.png',
             rightUrl:
               'All rights reserved by Baji365. Underage gambling is an offence.',
           };
@@ -309,6 +311,7 @@ export class HttpService {
               themeClass: 'operator-id-1',
               apkdownloadLink: '/download/lcx247.apk',
               downloadTag: 'Royalhub',
+              popupbgimage:'assets/images/KV-pic-agunbet.png',
               rightUrl:
                 'All rights reserved by AGUNBET. Underage gambling is an offence.',
             };
@@ -331,6 +334,7 @@ export class HttpService {
               themeClass: 'operator-id-1',
               apkdownloadLink: '/download/lcx247.apk',
               downloadTag: 'Royalhub',
+              popupbgimage:'assets/images/KV-pic-skyEX.png',
               rightUrl:
                 'All rights reserved by 9wickets. Underage gambling is an offence.',
             };
@@ -353,6 +357,7 @@ export class HttpService {
               themeClass: 'operator-id-1',
               apkdownloadLink: '/download/lcx247.apk',
               downloadTag: 'Royalhub',
+              popupbgimage:'assets/images/KV-pic-skyEX.png',
               rightUrl:
                 'All rights reserved by Velki7. Underage gambling is an offence.',
             };
@@ -364,7 +369,7 @@ export class HttpService {
                 uploadsUrl: '',
                 operatorId: '10005',
                 system_key: 'D9BCzxlvKgAA',
-                logo: 'assets/images/new-logos/Maza247.png',
+                logo: 'assets/images/new-logos/maza247logo.png',
                 logo_small: 'assets/images/new-logos/maza247icon.ico',
                 favIcon: 'assets/images/new-logos/maza247icon.ico',
                 theme_id: '1',
@@ -375,6 +380,7 @@ export class HttpService {
                 themeClass: 'operator-id-1',
                 apkdownloadLink: '/download/lcx247.apk',
                 downloadTag: 'Royalhub',
+                popupbgimage:'assets/images/KV-pic-agunbet.png',
                 rightUrl:
                   'All rights reserved by Maza247icon. Underage gambling is an offence.',
               };
