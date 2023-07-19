@@ -85,12 +85,12 @@ export class HttpService {
 
   operatorId = 10005;
 
-  //  operatorId = 1;            // 7wickets theme-04
-  //  operatorId = 10001;            // baji365 theme-01
-  //  operatorId = 10002;            // agunbet theme-01
-  //  operatorId = 10003;            // 9wickets theme-04
-  //  operatorId = 10004;            // velki7 theme-04
-  //  operatorId = 10005;            // maza247 theme-01
+  //  operatorId = 1;            // 7wickets theme-01
+  //  operatorId = 10001;            // baji365 theme-02
+  //  operatorId = 10002;            // agunbet theme-03
+  //  operatorId = 10003;            // 9wickets theme-01
+  //  operatorId = 10004;            // velki7 theme-01
+  //  operatorId = 10005;            // maza247 theme-04
  
 
   // For production

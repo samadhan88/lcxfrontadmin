@@ -232,7 +232,7 @@
     }
 
     .login_form input::placeholder {
-        color: #1e1e1e;
+        color: #666;
     }
 
     .caution {
