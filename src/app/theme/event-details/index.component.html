@@ -190,7 +190,7 @@
                                         <p class="m-0 gd-event-title">
                                             <i class="mdi mdi-chart-bar"></i>
                                             <small>{{runner?.runnerName}}</small>
-                                            <b *ngIf="cUserData?.role != 'SV'" [ngClass]="{'green': runner?.profit_loss >= 0 , 'red': runner?.profit_loss < 0}">{{runner?.profit_loss}}</b>-->
+                                            <b *ngIf="cUserData?.role != 'SV'" [ngClass]="{'green': runner?.profit_loss >= 0 , 'red': runner?.profit_loss < 0}">{{runner?.profit_loss}}</b>
                                         </p>
                                     </div>
                                     <div *ngIf="marketOdds?.match_odd" class="col-xl-6 col-5 text-right mb-1">

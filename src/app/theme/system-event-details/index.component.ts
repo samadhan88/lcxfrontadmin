@@ -232,6 +232,7 @@ export class SystemEventDetailsComponent implements OnInit , OnDestroy {
             if (response.status === 1) {
                 this.isEmpty = true;
                 const data= this.http.stringDecryption(response.data);
+                console.log('Inside onSuccessDataList value of data:' + JSON.stringify(data));
                 if (data.items !== undefined) {
 
                     this.eventData = data.items;
