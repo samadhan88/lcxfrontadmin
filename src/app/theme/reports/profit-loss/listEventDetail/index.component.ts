@@ -78,7 +78,8 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
   ngOnInit() {
     // this.spinner.show();
     this.createForm();
-    // this.applyFilters();
+     //this.applyFilters();
+     this.filters('today');
   }
 
   ngAfterViewInit() {
@@ -90,6 +91,7 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
 
   applyFilters() {
     const data = {sid: this.sid}; this.isDefault = false;
+    console.log('Inside applyFilters of list event detail data:'+ JSON.stringify(data));
     this.service.profitLossEvent(this.uid, data).subscribe((res) => this.onSuccess(res));
   }
 
@@ -106,7 +108,7 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
       }
       if (res.data !== undefined) {
         const data: listData[] = [];
-
+        console.log('Inside applyFilters of list event detail data:'+ JSON.stringify(data));
         if (res.data.length > 0) {
           const items = this.http.stringDecryption(res.data);
           console.log('Inside onSuccess value of items:' + JSON.stringify(items));

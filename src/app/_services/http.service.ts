@@ -83,7 +83,7 @@ export class HttpService {
 
   /* Operator Id */
 
-  operatorId = 1001;
+  operatorId = 1;
 
   //  operatorId = 1;            // 7wickets theme-01
   //  operatorId = 10001;            // baji365 theme-02
@@ -105,8 +105,8 @@ export class HttpService {
    base2Url = 'https://api.lcx247.live/api/';
    nodeUrl = 'https://fglliveodds8443.lcx247.live/m/';
    base4Url = 'http://51.195.159.115:3000/master';
-
-   // baseUrl = 'https://stagingadminapi.7wickets.io/api/';
+  
+    //baseUrl = 'https://stagingadminapi.7wickets.io/api/';
     //base1Url = 'https://gameapi.lcx247.live/api/';
    //base2Url = 'https://gameapi.lcx247.live/api/';
   //base4Url= 'http://51.195.159.115:3000/master';
