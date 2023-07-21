@@ -79,7 +79,7 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
     // this.spinner.show();
     this.createForm();
      //this.applyFilters();
-     this.filters('today');
+     this.filters('week');
   }
 
   ngAfterViewInit() {
@@ -251,6 +251,11 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
         this.filter.start_date = moment().subtract(7, 'd').format('YYYY-MM-DD');
         this.setInputDate(this.filter.start_date, this.filter.end_date);
         break;
+        case 'week1' :
+        this.filter.end_date = moment().format('YYYY-MM-DD');
+        this.filter.start_date = moment().subtract(7, 'd').format('YYYY-MM-DD');
+        this.setInputDate(this.filter.start_date, this.filter.end_date);
+        break;
       case 'month' :
         this.filter.end_date = moment().format('YYYY-MM-DD');
         this.filter.start_date = moment().subtract(30, 'd').format('YYYY-MM-DD');
@@ -266,6 +271,8 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   setInputDate(sDate: Date, eDate: Date) {
+    console.log('Inside setInputDate value of sDate:' + JSON.stringify(sDate));
+    console.log('Inside setInputDate value of eDate:' + JSON.stringify(eDate));
       const data={'start': sDate ,'end' : eDate}
       this.frm.patchValue(data);
       this.submitForm(this.fType);

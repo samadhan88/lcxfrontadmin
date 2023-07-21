@@ -60,9 +60,26 @@
                 </div>
                 <p class="form-refer-text"> Password | Ex xyz123ABC | min 6 | max 25</p>
               </div>
-
               <div class="form-group mb-3">
-                <!-- <label>Balance</label> -->
+                <!-- <label>Password</label> -->
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                      <span class="input-group-text">
+                          <i class="fas fa-key"></i>
+                      </span>
+                  </div>
+                  <input type="password" minlength="6" maxlength="50" required formControlName="confpassword" class="form-control" placeholder="confirm password" aria-label="" aria-describedby="" (input)="SearchCPass($event.target)">
+                  <!-- <em class="show-error" *ngIf="frmPassword.invalid && (frmPassword.dirty || frmPassword.touched)">Password Invalid !</em> -->
+                  <!--<em class="show-error" *ngIf="frmconfPassword.invalid && (frmconfPassword.dirty || frmconfPassword.touched) && frmconfPassword?.errors?.required">Password Invalid !</em>
+                  <em class="show-error" *ngIf="frmconfPassword.invalid && (frmconfPassword.dirty || frmconfPassword.touched) && frmconfPassword?.errors?.passwordInvalid  && !frmconfPassword?.errors?.required">Password minimum 6 characters,1 letter, 1 digits </em>
+                  <em class="show-error" *ngIf="frmconfPassword.invalid && (frmconfPassword.dirty || frmconfPassword.touched) && !frmconfPassword?.errors?.maxlength && !frmconfPassword?.errors?.passwordInvalid  && !frmconfPassword?.errors?.required">Password minimum 6 characters </em>-->
+                  <em class="show-error" *ngIf="isconfirm">password and confirm password must be same </em>
+                </div>
+                <p class="form-refer-text"> Password | Ex xyz123ABC | min 6 | max 25</p>
+              </div>
+
+              <!--<div class="form-group mb-3">
+                 <label>Balance</label> 
                 <div class="input-group">
                   <div class="input-group-prepend">
                       <span class="input-group-text">
@@ -70,10 +87,23 @@
                       </span>
                   </div>
                   <input type="number"   required formControlName="balance" class="form-control" placeholder="Balance" aria-label="" aria-describedby="">
-                  <!--<em class="show-error" *ngIf="frmBalance.invalid && (frmBalance.dirty || frmBalance.touched)">Balance Invalid !</em>-->
+                  <em class="show-error" *ngIf="frmBalance.invalid && (frmBalance.dirty || frmBalance.touched)">Balance Invalid !</em>
                 </div>
-                <!--<p class="form-refer-text">Balance | Ex 5000 | <span style="font-weight: 700; font-size: 13px;" [ngClass]="{'green': belance >= 0,'red': belance < 0 }">{{parentUser}} balance is {{belance}}</span></p>-->
-              </div>
+                <p class="form-refer-text">Balance | Ex 5000 | <span style="font-weight: 700; font-size: 13px;" [ngClass]="{'green': belance >= 0,'red': belance < 0 }">{{parentUser}} balance is {{belance}}</span></p>
+              </div>-->
+              <!--<div class="form-group mb-3">
+                <label>Balance</label> 
+               <div class="input-group">
+                 <div class="input-group-prepend">
+                     <span class="input-group-text">
+                         <i class="fas fa-money"></i>
+                     </span>
+                 </div>
+                 <input type="number"   required formControlName="phoneNum" class="form-control" placeholder="phone Number" aria-label="" aria-describedby="">
+                 <em class="show-error" *ngIf="frmphoneNum.invalid && (frmphoneNum.dirty || frmphoneNum.touched)">Phone Number Invalid !</em>
+               </div>
+               <p class="form-refer-text">Phone Number | Ex 5000 | <span style="font-weight: 700; font-size: 13px;" [ngClass]="{'green': belance >= 0,'red': belance < 0 }">{{parentUser}} balance is {{belance}}</span></p>
+             </div>-->
 
 <!--              <div class="form-group mb-3">-->
 <!--                <label>M/C %</label>-->
@@ -103,8 +133,8 @@
 
 </div>-->
 
-              <div class="form-group mb-3">
-                <!-- <label>Remark</label> -->
+              <!--<div class="form-group mb-3">
+                 <label>Remark</label> 
                 <div class="input-group">
                   <div class="input-group-prepend">
                       <span class="input-group-text">
@@ -115,7 +145,7 @@
                   <em class="show-error" *ngIf="frmRemark.invalid && (frmRemark.dirty || frmRemark.touched)">frmRemark Invalid !</em>
                 </div>
                 <p class="form-refer-text">Remark | Ex xyz</p>
-              </div>
+              </div>-->
 
               <div class="form-group text-center">
                 <div class="button-list">

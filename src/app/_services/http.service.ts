@@ -100,17 +100,17 @@ export class HttpService {
  
 
   // For production
-   baseUrl = 'https://adminapi.lcx247.live/api/';
-   base1Url = 'https://adminapi.lcx247.live/api/';
-   base2Url = 'https://api.lcx247.live/api/';
-   nodeUrl = 'https://fglliveodds8443.lcx247.live/m/';
-   base4Url = 'http://51.195.159.115:3000/master';
-  
-    //baseUrl = 'https://stagingadminapi.7wickets.io/api/';
-    //base1Url = 'https://gameapi.lcx247.live/api/';
-   //base2Url = 'https://gameapi.lcx247.live/api/';
-  //base4Url= 'http://51.195.159.115:3000/master';
-  //nodeUrl= ' https://7wickets.io:8443/m/';
+   //baseUrl = 'https://adminapi.lcx247.live/api/';
+   //base1Url = 'https://adminapi.lcx247.live/api/';
+   //base2Url = 'https://api.lcx247.live/api/';
+   //nodeUrl = 'https://fglliveodds8443.lcx247.live/m/';
+   //base4Url = 'http://51.195.159.115:3000/master';
+
+    baseUrl = 'https://stagingadminapi.7wickets.io/api/';
+    base1Url = 'https://gameapi.lcx247.live/api/';
+   base2Url = 'https://gameapi.lcx247.live/api/';
+  base4Url= 'http://51.195.159.115:3000/master';
+  nodeUrl= ' https://7wickets.io:8443/m/';
 
   /* Live URL */
   // build command
@@ -283,7 +283,7 @@ export class HttpService {
             uploadsUrl: '',
             operatorId: '10001',
             system_key: 'RlMdtP1B37gP',
-            logo: 'assets/images/new-logos/Baji365logo.png',
+            logo: 'assets/images/new-logos/Baji365Logo.png',
             logo_small: 'assets/images/new-logos/Bajiicon.ico',
             favIcon: 'assets/images/new-logos/Bajiicon.ico',
             theme_id: '1',

@@ -99,8 +99,8 @@
             <td>{{item.description}}</td>
             <td><strong *ngIf="item.pl < 0" style="color: red">{{item.pl}}</strong><strong *ngIf="item.pl >= 0" style="color: green">{{item.pl}}</strong></td>
             <td>
-              <a *ngIf="uid == null" routerLink="/reports/market-bet/{{item.marketId}}" target="_blank" class="btn btn-success btn-xs text-capitalize text-white vdw-btn">view bets</a>
-              <a *ngIf="uid != null" routerLink="/reports/market-bet/{{item.marketId}}/{{uid}}" target="_blank" class="btn btn-success btn-xs text-capitalize text-white vdw-btn">view bets</a>
+              <a *ngIf="uid == null" routerLink="/reports/market-bet/{{item.marketId}}/{{item.mtype}}" target="_blank" class="btn btn-success btn-xs text-capitalize text-white vdw-btn">view bets</a>
+              <a *ngIf="uid != null" routerLink="/reports/market-bet/{{item.marketId}}/{{uid}}/{{item.mtype}}" target="_blank" class="btn btn-success btn-xs text-capitalize text-white vdw-btn">view bets</a>
             </td>
           </tr>
         </tbody>
