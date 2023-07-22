@@ -14,7 +14,7 @@ export const environment = {
   nodeUrl: 'https://fglliveodds8443.lcx247.live/m/',
   
             // For production
-          // baseUrl: 'https://stagingadminapi.7wickets.io/api/',
+           //baseUrl: 'https://stagingadminapi.7wickets.io/api/',
           //base1Url:'https://gameapi.lcx247.live/api/',   
            //base2Url:'https://gameapi.lcx247.live/api/',
           //base4Url: 'http://51.195.159.115:3000/master',

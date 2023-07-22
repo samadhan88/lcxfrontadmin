@@ -92,6 +92,7 @@ export class HttpService {
   //  operatorId = 10004;            // velki7 theme-01
   //  operatorId = 10005;            // maza247 theme-04
   //  operatorId = 10006;            // magic365 theme-05
+  //  operatorId = 1011;            // agunbet theme-03
 
 
 
@@ -106,7 +107,7 @@ export class HttpService {
   nodeUrl = 'https://fglliveodds8443.lcx247.live/m/';
   base4Url = 'http://51.195.159.115:3000/master';
 
-  // baseUrl = 'https://stagingadminapi.7wickets.io/api/';
+   //baseUrl = 'https://stagingadminapi.7wickets.io/api/';
   //base1Url = 'https://gameapi.lcx247.live/api/';
   //base2Url = 'https://gameapi.lcx247.live/api/';
   //base4Url= 'http://51.195.159.115:3000/master';
@@ -421,9 +422,31 @@ export class HttpService {
           uploadsUrl: '',
           operatorId: '1001',
           system_key: 'GxiM3gZQt4m7',
-          logo: 'assets/images/new-logos/happy.png',
-          logo_small: 'assets/images/new-logos/happy.ico',
-          favIcon: 'assets/images/new-logos/happy.ico',
+          logo: 'assets/images/new-logos/agunbetlogo.png',
+          logo_small: 'assets/images/new-logos/agunbeticon.ico',
+          favIcon: 'assets/images/new-logos/agunbeticon.ico',
+          theme_id: '1',
+          systemname: 'Welcome Admin',
+          isActiveSYS: -1,
+          systemInActiveMsg: '',
+          primaryColor: '#059796',
+          themeClass: 'operator-id-1',
+          apkdownloadLink: '/download/lcx247.apk',
+          downloadTag: 'Royalhub',
+          popupbgimage: 'assets/images/KV-pic-agunbet.png',
+          rightUrl:
+            'All rights reserved by HappyExch. Underage gambling is an offence.',
+        };
+        break;
+        case 1011:
+        return {
+          assetsUrl: 'assets/images/',
+          uploadsUrl: '',
+          operatorId: '1011',
+          system_key: 'CumEl8nWY61f',
+          logo: 'assets/images/new-logos/agunbetlogo.png',
+          logo_small: 'assets/images/new-logos/agunbeticon.ico',
+          favIcon: 'assets/images/new-logos/agunbeticon.ico',
           theme_id: '1',
           systemname: 'Welcome Admin',
           isActiveSYS: -1,
