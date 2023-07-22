@@ -65,6 +65,7 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
   ngOnInit() {
     // this.spinner.show();
     this.createForm();
+    this.filters('week');
     // this.applyFilters();
   }
 
