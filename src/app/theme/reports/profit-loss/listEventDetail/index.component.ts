@@ -78,7 +78,8 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
   ngOnInit() {
     // this.spinner.show();
     this.createForm();
-    // this.applyFilters();
+     //this.applyFilters();
+     this.filters('week');
   }
 
   ngAfterViewInit() {
@@ -90,6 +91,7 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
 
   applyFilters() {
     const data = {sid: this.sid}; this.isDefault = false;
+    console.log('Inside applyFilters of list event detail data:'+ JSON.stringify(data));
     this.service.profitLossEvent(this.uid, data).subscribe((res) => this.onSuccess(res));
   }
 
@@ -106,7 +108,7 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
       }
       if (res.data !== undefined) {
         const data: listData[] = [];
-
+        console.log('Inside applyFilters of list event detail data:'+ JSON.stringify(data));
         if (res.data.length > 0) {
           const items = this.http.stringDecryption(res.data);
           console.log('Inside onSuccess value of items:' + JSON.stringify(items));
@@ -249,6 +251,11 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
         this.filter.start_date = moment().subtract(7, 'd').format('YYYY-MM-DD');
         this.setInputDate(this.filter.start_date, this.filter.end_date);
         break;
+        case 'week1' :
+        this.filter.end_date = moment().format('YYYY-MM-DD');
+        this.filter.start_date = moment().subtract(7, 'd').format('YYYY-MM-DD');
+        this.setInputDate(this.filter.start_date, this.filter.end_date);
+        break;
       case 'month' :
         this.filter.end_date = moment().format('YYYY-MM-DD');
         this.filter.start_date = moment().subtract(30, 'd').format('YYYY-MM-DD');
@@ -264,6 +271,8 @@ export class ListEventDetailComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   setInputDate(sDate: Date, eDate: Date) {
+    console.log('Inside setInputDate value of sDate:' + JSON.stringify(sDate));
+    console.log('Inside setInputDate value of eDate:' + JSON.stringify(eDate));
       const data={'start': sDate ,'end' : eDate}
       this.frm.patchValue(data);
       this.submitForm(this.fType);

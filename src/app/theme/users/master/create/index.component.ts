@@ -89,15 +89,18 @@ export class CreateComponent implements OnInit, AfterViewInit {
       ]],
       //pl: ['', [Validators.required]],
       //pl2: ['', [Validators.required]],
-      balance: ['', [Validators.required ,
-        Validators.min(0)]],
+      //balance: ['', [Validators.required ,
+        //Validators.min(0)]],
      //   is_comm: ['', [Validators.required]],
-      remark: [''],
+      //remark: [''],
     });
   }
 
   submitForm() {
     const data = this.getFormData();
+    data.balance=0;
+    data.remark=null;
+    console.log('Inside submitForm value of data is:' + JSON.stringify(data));
     if (this.frm.valid) {
       var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted}
@@ -163,8 +166,8 @@ export class CreateComponent implements OnInit, AfterViewInit {
   get frmPassword() { return this.frm.get('password'); }
   get frmProfitLoss() { return this.frm.get('pl'); }
   //get frmProfitLoss2() { return this.frm.get('is_comm'); }
-  get frmBalance() { return this.frm.get('balance'); }
-  get frmRemark() { return this.frm.get('remark'); }
+  //get frmBalance() { return this.frm.get('balance'); }
+  //get frmRemark() { return this.frm.get('remark'); }
 
 }
 

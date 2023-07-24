@@ -83,7 +83,7 @@ export class HttpService {
 
   /* Operator Id */
 
-  operatorId = 1001;
+  operatorId = 1;
 
   //  operatorId = 1;            // 7wickets theme-01
   //  operatorId = 10001;            // baji365 theme-02
@@ -91,24 +91,25 @@ export class HttpService {
   //  operatorId = 10003;            // 9wickets theme-01
   //  operatorId = 10004;            // velki7 theme-01
   //  operatorId = 10005;            // maza247 theme-04
-    //  operatorId = 10006;            // magic365 theme-05
+  //  operatorId = 10006;            // magic365 theme-05
+  //  operatorId = 1011;            // agunbet theme-03
 
 
 
-    // developement
-      //  operatorId = 1001;            // magic365 theme-03
- 
+  // developement
+  //  operatorId = 1001;            // magic365 theme-03
+
 
   // For production
-   baseUrl = 'https://adminapi.lcx247.live/api/';
-   base1Url = 'https://adminapi.lcx247.live/api/';
-   base2Url = 'https://api.lcx247.live/api/';
-   nodeUrl = 'https://fglliveodds8443.lcx247.live/m/';
-   base4Url = 'http://51.195.159.115:3000/master';
+  baseUrl = 'https://adminapi.lcx247.live/api/';
+  base1Url = 'https://adminapi.lcx247.live/api/';
+  base2Url = 'https://api.lcx247.live/api/';
+  nodeUrl = 'https://fglliveodds8443.lcx247.live/m/';
+  base4Url = 'http://51.195.159.115:3000/master';
 
-   // baseUrl = 'https://stagingadminapi.7wickets.io/api/';
-    //base1Url = 'https://gameapi.lcx247.live/api/';
-   //base2Url = 'https://gameapi.lcx247.live/api/';
+   //baseUrl = 'https://stagingadminapi.7wickets.io/api/';
+  //base1Url = 'https://gameapi.lcx247.live/api/';
+  //base2Url = 'https://gameapi.lcx247.live/api/';
   //base4Url= 'http://51.195.159.115:3000/master';
   //nodeUrl= ' https://7wickets.io:8443/m/';
 
@@ -181,7 +182,7 @@ export class HttpService {
           auth.logOut(this.router);
           // this._toastr.error('Your Session has been expired, please login again.', 'Logout');
         }
-      } catch (e) {}
+      } catch (e) { }
     } else {
     }
 
@@ -271,173 +272,195 @@ export class HttpService {
           themeClass: 'operator-id-1',
           apkdownloadLink: '/download/lcx247.apk',
           downloadTag: 'Royalhub',
-          popupbgimage:'assets/images/KV-pic-skyEX.png',
+          popupbgimage: 'assets/images/KV-pic-skyEX.png',
           rightUrl:
             'All rights reserved by 7wickets. Underage gambling is an offence.',
         };
         break;
 
-        case 10001:
-          return {
-            assetsUrl: 'assets/images/',
-            uploadsUrl: '',
-            operatorId: '10001',
-            system_key: 'RlMdtP1B37gP',
-            logo: 'assets/images/new-logos/Baji365logo.png',
-            logo_small: 'assets/images/new-logos/Bajiicon.ico',
-            favIcon: 'assets/images/new-logos/Bajiicon.ico',
-            theme_id: '1',
-            systemname: 'Welcome Admin',
-            isActiveSYS: -1,
-            systemInActiveMsg: '',
-            primaryColor: '#059796',
-            themeClass: 'operator-id-1',
-            apkdownloadLink: '/download/lcx247.apk',
-            downloadTag: 'Royalhub',
-            popupbgimage:'assets/images/KV-pic-baji.png',
-            rightUrl:
-              'All rights reserved by Baji365. Underage gambling is an offence.',
-          };
-          break;
+      case 10001:
+        return {
+          assetsUrl: 'assets/images/',
+          uploadsUrl: '',
+          operatorId: '10001',
+          system_key: 'RlMdtP1B37gP',
+          logo: 'assets/images/new-logos/Baji365Logo.png',
+          logo_small: 'assets/images/new-logos/Bajiicon.ico',
+          favIcon: 'assets/images/new-logos/Bajiicon.ico',
+          theme_id: '1',
+          systemname: 'Welcome Admin',
+          isActiveSYS: -1,
+          systemInActiveMsg: '',
+          primaryColor: '#059796',
+          themeClass: 'operator-id-1',
+          apkdownloadLink: '/download/lcx247.apk',
+          downloadTag: 'Royalhub',
+          popupbgimage: 'assets/images/KV-pic-baji.png',
+          rightUrl:
+            'All rights reserved by Baji365. Underage gambling is an offence.',
+        };
+        break;
 
-          case 10002:
-            return {
-              assetsUrl: 'assets/images/',
-              uploadsUrl: '',
-              operatorId: '10002',
-              system_key: 'CG1qM3Sn77HQ',
-              logo: 'assets/images/new-logos/agunbetlogo.png',
-              logo_small: 'assets/images/new-logos/agunbeticon.ico',
-              favIcon: 'assets/images/new-logos/agunbeticon.ico',
-              theme_id: '1',
-              systemname: 'Welcome Admin',
-              isActiveSYS: -1,
-              systemInActiveMsg: '',
-              primaryColor: '#059796',
-              themeClass: 'operator-id-1',
-              apkdownloadLink: '/download/lcx247.apk',
-              downloadTag: 'Royalhub',
-              popupbgimage:'assets/images/KV-pic-agunbet.png',
-              rightUrl:
-                'All rights reserved by AGUNBET. Underage gambling is an offence.',
-            };
-            break;
+      case 10002:
+        return {
+          assetsUrl: 'assets/images/',
+          uploadsUrl: '',
+          operatorId: '10002',
+          system_key: 'CG1qM3Sn77HQ',
+          logo: 'assets/images/new-logos/agunbetlogo.png',
+          logo_small: 'assets/images/new-logos/agunbeticon.ico',
+          favIcon: 'assets/images/new-logos/agunbeticon.ico',
+          theme_id: '1',
+          systemname: 'Welcome Admin',
+          isActiveSYS: -1,
+          systemInActiveMsg: '',
+          primaryColor: '#059796',
+          themeClass: 'operator-id-1',
+          apkdownloadLink: '/download/lcx247.apk',
+          downloadTag: 'Royalhub',
+          popupbgimage: 'assets/images/KV-pic-agunbet.png',
+          rightUrl:
+            'All rights reserved by AGUNBET. Underage gambling is an offence.',
+        };
+        break;
 
-            case 10003:
-            return {
-              assetsUrl: 'assets/images/',
-              uploadsUrl: '',
-              operatorId: '10003',
-              system_key: 'HS8JZFLfqzml',
-              logo: 'assets/images/new-logos/9wicketslogo.png',
-              logo_small: 'assets/images/new-logos/9wickketsicon.ico',
-              favIcon: 'assets/images/new-logos/9wickketsicon.ico',
-              theme_id: '1',
-              systemname: 'Welcome Admin',
-              isActiveSYS: -1,
-              systemInActiveMsg: '',
-              primaryColor: '#059796',
-              themeClass: 'operator-id-1',
-              apkdownloadLink: '/download/lcx247.apk',
-              downloadTag: 'Royalhub',
-              popupbgimage:'assets/images/KV-pic-skyEX.png',
-              rightUrl:
-                'All rights reserved by 9wickets. Underage gambling is an offence.',
-            };
-            break;
+      case 10003:
+        return {
+          assetsUrl: 'assets/images/',
+          uploadsUrl: '',
+          operatorId: '10003',
+          system_key: 'HS8JZFLfqzml',
+          logo: 'assets/images/new-logos/9wicketslogo.png',
+          logo_small: 'assets/images/new-logos/9wickketsicon.ico',
+          favIcon: 'assets/images/new-logos/9wickketsicon.ico',
+          theme_id: '1',
+          systemname: 'Welcome Admin',
+          isActiveSYS: -1,
+          systemInActiveMsg: '',
+          primaryColor: '#059796',
+          themeClass: 'operator-id-1',
+          apkdownloadLink: '/download/lcx247.apk',
+          downloadTag: 'Royalhub',
+          popupbgimage: 'assets/images/KV-pic-skyEX.png',
+          rightUrl:
+            'All rights reserved by 9wickets. Underage gambling is an offence.',
+        };
+        break;
 
-            case 10004:
-            return {
-              assetsUrl: 'assets/images/',
-              uploadsUrl: '',
-              operatorId: '10004',
-              system_key: 'DgyZmeArRWM3',
-              logo: 'assets/images/new-logos/velki-logo.png',
-              logo_small: 'assets/images/new-logos/Velki.ico',
-              favIcon: 'assets/images/new-logos/Velki.ico',
-              theme_id: '1',
-              systemname: 'Welcome Admin',
-              isActiveSYS: -1,
-              systemInActiveMsg: '',
-              primaryColor: '#059796',
-              themeClass: 'operator-id-1',
-              apkdownloadLink: '/download/lcx247.apk',
-              downloadTag: 'Royalhub',
-              popupbgimage:'assets/images/KV-pic-skyEX.png',
-              rightUrl:
-                'All rights reserved by Velki7. Underage gambling is an offence.',
-            };
-            break;
+      case 10004:
+        return {
+          assetsUrl: 'assets/images/',
+          uploadsUrl: '',
+          operatorId: '10004',
+          system_key: 'DgyZmeArRWM3',
+          logo: 'assets/images/new-logos/velki-logo.png',
+          logo_small: 'assets/images/new-logos/Velki.ico',
+          favIcon: 'assets/images/new-logos/Velki.ico',
+          theme_id: '1',
+          systemname: 'Welcome Admin',
+          isActiveSYS: -1,
+          systemInActiveMsg: '',
+          primaryColor: '#059796',
+          themeClass: 'operator-id-1',
+          apkdownloadLink: '/download/lcx247.apk',
+          downloadTag: 'Royalhub',
+          popupbgimage: 'assets/images/KV-pic-skyEX.png',
+          rightUrl:
+            'All rights reserved by Velki7. Underage gambling is an offence.',
+        };
+        break;
 
-            case 10005:
-              return {
-                assetsUrl: 'assets/images/',
-                uploadsUrl: '',
-                operatorId: '10005',
-                system_key: 'D9BCzxlvKgAA',
-                logo: 'assets/images/new-logos/maza247logo.png',
-                logo_small: 'assets/images/new-logos/maza247icon.ico',
-                favIcon: 'assets/images/new-logos/maza247icon.ico',
-                theme_id: '1',
-                systemname: 'Welcome Admin',
-                isActiveSYS: -1,
-                systemInActiveMsg: '',
-                primaryColor: '#059796',
-                themeClass: 'operator-id-1',
-                apkdownloadLink: '/download/lcx247.apk',
-                downloadTag: 'Royalhub',
-                popupbgimage:'assets/images/KV-pic-agunbet.png',
-                rightUrl:
-                  'All rights reserved by Maza247. Underage gambling is an offence.',
-              };
-              break;
+      case 10005:
+        return {
+          assetsUrl: 'assets/images/',
+          uploadsUrl: '',
+          operatorId: '10005',
+          system_key: 'D9BCzxlvKgAA',
+          logo: 'assets/images/new-logos/maza247logo.png',
+          logo_small: 'assets/images/new-logos/maza247icon.ico',
+          favIcon: 'assets/images/new-logos/maza247icon.ico',
+          theme_id: '1',
+          systemname: 'Welcome Admin',
+          isActiveSYS: -1,
+          systemInActiveMsg: '',
+          primaryColor: '#059796',
+          themeClass: 'operator-id-1',
+          apkdownloadLink: '/download/lcx247.apk',
+          downloadTag: 'Royalhub',
+          popupbgimage: 'assets/images/KV-pic-agunbet.png',
+          rightUrl:
+            'All rights reserved by Maza247. Underage gambling is an offence.',
+        };
+        break;
 
-              case 10006:
-              return {
-                assetsUrl: 'assets/images/',
-                uploadsUrl: '',
-                operatorId: '10006',
-                system_key: 'CCn2hbB1C0VQ',
-                logo: 'assets/images/new-logos/magic365logo.png',
-                logo_small: 'assets/images/new-logos/Magic365Fevicon.ico',
-                favIcon: 'assets/images/new-logos/Magic365Fevicon.ico',
-                theme_id: '1',
-                systemname: 'Welcome Admin',
-                isActiveSYS: -1,
-                systemInActiveMsg: '',
-                primaryColor: '#059796',
-                themeClass: 'operator-id-1',
-                apkdownloadLink: '/download/lcx247.apk',
-                downloadTag: 'Royalhub',
-                popupbgimage:'assets/images/KV-pic-agunbet.png',
-                rightUrl:
-                  'All rights reserved by Magic365. Underage gambling is an offence.',
-              };
-              break;
+      case 10006:
+        return {
+          assetsUrl: 'assets/images/',
+          uploadsUrl: '',
+          operatorId: '10006',
+          system_key: 'CCn2hbB1C0VQ',
+          logo: 'assets/images/new-logos/magic365logo.png',
+          logo_small: 'assets/images/new-logos/Magic365Fevicon.ico',
+          favIcon: 'assets/images/new-logos/Magic365Fevicon.ico',
+          theme_id: '1',
+          systemname: 'Welcome Admin',
+          isActiveSYS: -1,
+          systemInActiveMsg: '',
+          primaryColor: '#059796',
+          themeClass: 'operator-id-1',
+          apkdownloadLink: '/download/lcx247.apk',
+          downloadTag: 'Royalhub',
+          popupbgimage: 'assets/images/KV-pic-agunbet.png',
+          rightUrl:
+            'All rights reserved by Magic365. Underage gambling is an offence.',
+        };
+        break;
 
-              case 1001:
-                return {
-                  assetsUrl: 'assets/images/',
-                  uploadsUrl: '',
-                  operatorId: '1001',
-                  system_key: 'GxiM3gZQt4m7',
-                  logo: 'assets/images/new-logos/happy.png',
-                  logo_small: 'assets/images/new-logos/happy.ico',
-                  favIcon: 'assets/images/new-logos/happy.ico',
-                  theme_id: '1',
-                  systemname: 'Welcome Admin',
-                  isActiveSYS: -1,
-                  systemInActiveMsg: '',
-                  primaryColor: '#059796',
-                  themeClass: 'operator-id-1',
-                  apkdownloadLink: '/download/lcx247.apk',
-                  downloadTag: 'Royalhub',
-                  popupbgimage:'assets/images/KV-pic-agunbet.png',
-                  rightUrl:
-                    'All rights reserved by HappyExch. Underage gambling is an offence.',
-                };
-                break;
-      
+      case 1001:
+        return {
+          assetsUrl: 'assets/images/',
+          uploadsUrl: '',
+          operatorId: '1001',
+          system_key: 'GxiM3gZQt4m7',
+          logo: 'assets/images/new-logos/agunbetlogo.png',
+          logo_small: 'assets/images/new-logos/agunbeticon.ico',
+          favIcon: 'assets/images/new-logos/agunbeticon.ico',
+          theme_id: '1',
+          systemname: 'Welcome Admin',
+          isActiveSYS: -1,
+          systemInActiveMsg: '',
+          primaryColor: '#059796',
+          themeClass: 'operator-id-1',
+          apkdownloadLink: '/download/lcx247.apk',
+          downloadTag: 'Royalhub',
+          popupbgimage: 'assets/images/KV-pic-agunbet.png',
+          rightUrl:
+            'All rights reserved by HappyExch. Underage gambling is an offence.',
+        };
+        break;
+        case 1011:
+        return {
+          assetsUrl: 'assets/images/',
+          uploadsUrl: '',
+          operatorId: '1011',
+          system_key: 'CumEl8nWY61f',
+          logo: 'assets/images/new-logos/agunbetlogo.png',
+          logo_small: 'assets/images/new-logos/agunbeticon.ico',
+          favIcon: 'assets/images/new-logos/agunbeticon.ico',
+          theme_id: '1',
+          systemname: 'Welcome Admin',
+          isActiveSYS: -1,
+          systemInActiveMsg: '',
+          primaryColor: '#059796',
+          themeClass: 'operator-id-1',
+          apkdownloadLink: '/download/lcx247.apk',
+          downloadTag: 'Royalhub',
+          popupbgimage: 'assets/images/KV-pic-agunbet.png',
+          rightUrl:
+            'All rights reserved by HappyExch. Underage gambling is an offence.',
+        };
+        break;
+
     }
   }
 

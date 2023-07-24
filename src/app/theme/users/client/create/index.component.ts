@@ -19,6 +19,7 @@ export class CreateComponent implements OnInit, AfterViewInit {
   user: any;
   frm: FormGroup;
   userError: string;
+  isconfirm: boolean = false;
   parentUser: string;
   plError: number;
   plError2: number;
@@ -87,21 +88,33 @@ export class CreateComponent implements OnInit, AfterViewInit {
         Validators.maxLength(20),
         this.validatePassword
       ]],
-      balance: ['', [Validators.required]],
+      confpassword: ['', [Validators.required,
+        Validators.minLength(6),
+        Validators.maxLength(20),
+        this.validatePassword
+      ]],
+      //balance: ['', [Validators.required]],
+      phoneNum: [''],
         //balance: ['', [Validators.required,
           //Validators.min(0)]],6
         //is_comm: ['', [Validators.required]],
-      remark: ['']
+      //remark: ['']
     });
   }
 
   submitForm() {
     const data = this.getFormData();
+    this.userError = '';
+    data.balance=0;
+    data.remark=null;
     console.log('Inside submitForm of client create component value of data is:' + JSON.stringify(data));
-    if (this.frm.valid) {
+    if (this.frm.valid && (data.password===data.confpassword)) {
       var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted};
       this.service.create(data1).subscribe((res) => this.onSuccess(res));
+    }
+    else{
+      this.userError = 'please enter valid password';
     }
   }
 
@@ -154,14 +167,29 @@ export class CreateComponent implements OnInit, AfterViewInit {
     const data = this.frm.value;
     return data;
   }
+  SearchPass(e) {
+    //this.frmRPass = true;
+    //this.frmfPass = true;
+  }
+  SearchCPass(e) {
+    if (this.frm.get('password').value != this.frm.get('confpassword').value) {
+      this.isconfirm = true;
+    } else {
+      this.isconfirm = false;
+    }
+   // this.frmRcPass = true;
+    //this.frmfcPass = true;
+  }
 
   get frmName() { return this.frm.get('name'); }
   get frmUsername() { return this.frm.get('username'); }
   get frmPassword() { return this.frm.get('password'); }
-  get frmBalance() { return this.frm.get('balance'); }
+  get frmconfPassword() { return this.frm.get('confpassword'); }
+  get frmphoneNum() { return this.frm.get('phoneNum'); }
+  //get frmBalance() { return this.frm.get('balance'); }
   //get frmProfitLoss2() { return this.frm.get('is_comm'); }
   // get frmMc() { return this.frm.get('mc'); }
-  get frmRemark() { return this.frm.get('remark'); }
+  //get frmRemark() { return this.frm.get('remark'); }
 
 }
 

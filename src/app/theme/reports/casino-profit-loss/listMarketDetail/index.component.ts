@@ -14,6 +14,7 @@ interface listData {
   marketId: string;
   pl: string;
   comm: string;
+  mtype: string;
 }
 
 // tslint:disable-next-line:class-name
@@ -24,6 +25,7 @@ class listDataObj implements listData {
   marketId: string;
   pl: string;
   comm: string;
+  mtype: string;
 }
 
 @Component({
@@ -71,6 +73,7 @@ export class ListMarketDetailComponent extends  BaseComponent implements OnInit,
   ngOnInit() {
     // this.spinner.show();
     this.createForm();
+    this.filters('week')
     // this.applyFilters();
   }
 
@@ -110,6 +113,7 @@ export class ListMarketDetailComponent extends  BaseComponent implements OnInit,
             cData.marketId = item.mid;
             cData.pl = item.pl;
             cData.comm = item.comm;
+            cData.mtype = 'casino';
             data.push(cData);
           }
         } else {
@@ -119,6 +123,7 @@ export class ListMarketDetailComponent extends  BaseComponent implements OnInit,
           this.aListTotal = res.total;
         }
         this.aList = data;
+        console.log('Inside onSuccess value of this.aList:' + JSON.stringify(this.aList));
         this.page.end = this.page.end + res.data.length - 1;
         // this.loadJs.load('script' , 'assets/js/datatables.init.js');
         this.initDataTables('DataTables_casino_pl_market');

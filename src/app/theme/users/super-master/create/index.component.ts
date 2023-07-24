@@ -84,15 +84,17 @@ export class CreateComponent implements OnInit, AfterViewInit {
       ]],
      // pl: ['', [Validators.required]],
     //  pl2: ['', [Validators.required]],
-      balance: ['', [Validators.required,
-        Validators.min(0)]],
-      remark: [''],
+      //balance: ['', [Validators.required,
+        //Validators.min(0)]],
+      //remark: [''],
       //is_comm: [''],
     });
   }
 
   submitForm() {
     const data = this.getFormData();
+    data.balance=0;
+    data.remark=null;
     if (this.frm.valid) {
       this.service.create(data).subscribe((res) => this.onSuccess(res));
     }
