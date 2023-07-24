@@ -680,7 +680,7 @@
     background: rgb(105, 103, 103);
 }
 
-.theme-04 .navbar-custom,
+
 .theme-04 .ctm-form .ctm-form-div a:hover,
 .theme-04 .ctm-form .ctm-form-div button {
     background: #fec107;
@@ -748,7 +748,7 @@
 }
 
 
-
+.theme-04 .navbar-custom,
 .theme-04 ul.nav-second-level,
 .theme-04 .option>ul>li>a:hover {
     background: transparent linear-gradient(90deg, #0E1011 0%, #3A3A3A 100%) 0% 0% no-repeat padding-box;
