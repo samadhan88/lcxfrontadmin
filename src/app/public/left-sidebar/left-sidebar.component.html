@@ -149,12 +149,12 @@
             </li>
           </ul>
         </li>
-        <li *ngIf="userData?.role === 'ADMIN' ">
+        <!--<li *ngIf="userData?.role === 'ADMIN' ">
           <a class="mainmenuother activemenu" (click)="changeClass(2, 'Result',2,1)" routerLink="/result" id="2">
             <i class="fa fa-list-alt"></i>
             <span> Result </span>
           </a>
-        </li>
+        </li>-->
 
 
         <li class="list1" *ngIf="userData?.role !== 'SV' && userData?.role === 'ADMIN' " (click)="closenav()">
