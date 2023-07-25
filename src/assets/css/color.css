@@ -379,9 +379,9 @@
 }
 
 .theme-02 .login_form .m_login_btn {
-    background-image: linear-gradient(180deg, #ffb80c 0%, #ffa10c 100%);
-    border-color: #000;
     color: #000;
+    background-image: linear-gradient(180deg, #ffef7b 0%, #f4d800 100%);
+    border-color: #fbc30a;
 }
 
 .theme-02 ::-webkit-scrollbar-thumb {

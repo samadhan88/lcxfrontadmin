@@ -83,7 +83,7 @@ export class HttpService {
 
   /* Operator Id */
 
-  operatorId = 1;
+  operatorId = 10007;
 
   //  operatorId = 1;            // 7wickets theme-01
   //  operatorId = 10001;            // baji365 theme-02
@@ -92,6 +92,10 @@ export class HttpService {
   //  operatorId = 10004;            // velki7 theme-01
   //  operatorId = 10005;            // maza247 theme-04
   //  operatorId = 10006;            // magic365 theme-05
+  //  operatorId = 10007;            // Bajix365 theme-02
+
+
+
   //  operatorId = 1011;            // agunbet theme-03
 
 
@@ -413,6 +417,30 @@ export class HttpService {
           popupbgimage: 'assets/images/KV-pic-agunbet.png',
           rightUrl:
             'All rights reserved by Magic365. Underage gambling is an offence.',
+        };
+        break;
+
+
+        case 10007:
+        return {
+          assetsUrl: 'assets/images/',
+          uploadsUrl: '',
+          operatorId: '10007',
+          system_key: 'LOmR3TC4DPYQ',
+          logo: 'assets/images/new-logos/bajix365.png',
+          logo_small: 'assets/images/new-logos/BajiX365.ico',
+          favIcon: 'assets/images/new-logos/BajiX365.ico',
+          theme_id: '1',
+          systemname: 'Welcome Admin',
+          isActiveSYS: -1,
+          systemInActiveMsg: '',
+          primaryColor: '#059796',
+          themeClass: 'operator-id-1',
+          apkdownloadLink: '/download/lcx247.apk',
+          downloadTag: 'Royalhub',
+          popupbgimage: 'assets/images/KV-pic-baji.png',
+          rightUrl:
+            'All rights reserved by Bajix365. Underage gambling is an offence.',
         };
         break;
 
