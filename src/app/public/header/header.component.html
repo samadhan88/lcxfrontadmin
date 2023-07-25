@@ -86,7 +86,8 @@
                 aria-haspopup="true" aria-expanded="false" class="mainmenuother activemenu"
                 (click)="changeClass(2, item.title,item.id,0)">
                 <i class="{{item.icon}}"></i>
-                <span class="text-center"> {{item.title}} </span>
+                <span *ngIf="item?.title != 'Accounting'" class="text-center"> {{item.title}} </span>
+                <span *ngIf="item?.title == 'Accounting'" class="text-center"> reports </span>
                 <span *ngIf="item.child != '0'" class="menu-arrow"></span>
             </button>
 
@@ -116,13 +117,13 @@
             </div>
         </li>
 
-        <li class="list-group-item" *ngIf="userData?.role === 'ADMIN' ">
+        <!--<li class="list-group-item" *ngIf="userData?.role === 'ADMIN' ">
             <button class="mainmenuother activemenu " (click)="changeClass(2, 'Result',2,1)" routerLink="/result"
                 id="2">
                 <i class="fa fa-list-alt"></i>
                 <span> Result </span>
             </button>
-        </li>
+        </li>-->
 
 
 
