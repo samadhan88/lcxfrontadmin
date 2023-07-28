@@ -89,7 +89,7 @@
                         <!--<td class="text-center">{{item.pl}} %</td>-->
                         <!--<td class="text-center" [ngClass]=" item?.plBalance > 0 ? 'plus' : 'minus'" ><strong>{{item.plBalance}}</strong></td>-->
                         
-                        <td class="text-center" [ngClass]=" item?.avl_cr_flag!='0' ? 'minus' : ''">
+                        <td class="text-center" [ngClass]=" item?.avl_cr_flag=='0' ? 'minus' : ''">
                             <strong>{{item.avlcreditRef}}</strong>
                             <p *ngIf="item.smCount > '0'" routerLink="/users/super-master/reference/{{item.id}}"
                                 class="super-master" title="Hyper">HY {{item.smCount}}</p>
@@ -158,7 +158,7 @@
                         <th class="text-center">Credit Ref.</th>
                         <th class="text-center">Exposure</th>
                         <th class="text-center">Player Balance</th>
-                        <th class="text-center">sharing (%)</th>
+                        <!--<th class="text-center">sharing (%)</th>-->
                         <!--<th class="text-center">sharing P&L</th>-->
                         <th class="text-center">Balance</th>
                         <th class="text-center">Reference P&L</th>
@@ -188,10 +188,10 @@
                         <td class="text-center" [ngClass]="'minus'">{{item?.exposer}}</td>
                         <!--<td class="text-center"><strong>{{item?.avlBalance}}</strong></td>-->
                         <td class="text-center"><strong>{{item?.playerBalance}}</strong></td>
-                        <td class="text-center">{{item.pl}} %</td>
+                        <!--<td class="text-center">{{item.pl}} %</td>-->
                         <td class="text-center" >
                             <strong>{{item.balance}}</strong></td>
-                        <td class="text-center minus" [ngClass]=" item?.avl_cr_flag!='0' ? 'minus' : ''"><strong>{{item.avlcreditRef}}</strong></td>
+                        <td class="text-center" [ngClass]=" item?.avl_cr_flag=='0' ? 'minus' : ''"><strong>{{item.avlcreditRef}}</strong></td>
                         <!--<td class="text-center">
                             <p *ngIf="item.smCount > '0'" routerLink="/users/super-master/reference/{{item.id}}"
                                 class="super-master" title="Hyper">HY {{item.smCount}}</p>
