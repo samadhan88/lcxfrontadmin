@@ -83,7 +83,7 @@ export class HttpService {
 
   /* Operator Id */
 
-  operatorId = 10008;
+  operatorId = 1;
 
   //  operatorId = 1;            // 7wickets theme-01
   //  operatorId = 10001;            // baji365 theme-02

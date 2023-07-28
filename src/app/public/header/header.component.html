@@ -132,7 +132,7 @@
             <button type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true"
                 aria-expanded="false">
                 <i class="mdi mdi-settings"></i>
-                Setting
+                admin setting
             </button>
 
             <div class="dropdown-menu dropdown-menu-center header-drop">
@@ -165,7 +165,7 @@
                 </a>
                 <a routerLink="/setting/manage" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
                     <i class="mdi mdi-settings"></i>
-                    <span>setting</span>
+                    <span>admin setting</span>
                 </a>
 
                 <a routerLink="/reports/activity-log" class="dropdown-item notify-item" *ngIf="user?.role === 'ADMIN'">
