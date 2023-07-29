@@ -121,7 +121,7 @@
                         {{0}} <i class="mdi mdi-lead-pencil" (click)="getFrmData(bnkdata)"></i>
                     </td>
                     <td class="text-center"
-                    [ngClass]=" bnkdata?.avl_cr_flag!='0' ? 'minus' : ''">
+                    [ngClass]=" bnkdata?.avl_cr_flag=='0' ? 'minus' : ''">
                         <strong>{{bnkdata.avl_credit_ref}}</strong>
                     </td>
 

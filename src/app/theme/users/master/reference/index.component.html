@@ -86,7 +86,7 @@
                         <td class="text-center"><strong>{{item.avlBalance > 0?item.avlBalance:"-"}}</strong></td>
                         <td class="text-center"><strong>{{item.playerBalance > 0?item.playerBalance:"-"}}</strong></td>
                         <td class="text-center" *ngIf="item.avlcreditRef != 0"
-                            [ngClass]=" item.creditRef > item.balance ? 'minus' : ''">
+                            [ngClass]=" item.creditRef > item.balance ? '' : 'minus'">
                             {{item.avlcreditRef}}
                         </td>
                         <td class="text-center" *ngIf="item.avlcreditRef == 0">
