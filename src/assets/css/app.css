@@ -3056,6 +3056,7 @@ input[type=date]:invalid::-webkit-datetime-edit {
 
 .fade.modal-one {
     background: rgba(0, 0, 0, 0.35);
+    overflow-y: scroll;
 }
 
 .modal-one .modal-header {
