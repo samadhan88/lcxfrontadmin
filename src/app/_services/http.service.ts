@@ -83,7 +83,7 @@ export class HttpService {
 
   /* Operator Id */
 
-  operatorId = 1;
+  operatorId = 100010;
 
   //  operatorId = 1;            // 7wickets theme-01
   //  operatorId = 10001;            // baji365 theme-02
@@ -95,6 +95,9 @@ export class HttpService {
   //  operatorId = 10007;            // Bajix365 theme-02
   //  operatorId = 10008;            // 0wickets theme-06
 
+
+   //  operatorId = 10009;            // baazi247 theme-06
+   //  operatorId = 100010;            //  pran247 theme-07
 
 
   //  operatorId = 1011;            // agunbet theme-03
@@ -476,6 +479,53 @@ export class HttpService {
           };
           break;
 
+
+
+            case 10009:
+              return {
+                assetsUrl: 'assets/images/',
+                uploadsUrl: '',
+                operatorId: '10009',
+                system_key: 'N0DfWpvJCExi',
+                logo: 'assets/images/new-logos/bazi247logo.png',
+                logo_small: 'assets/images/new-logos/bazi247icon.ico',
+                favIcon: 'assets/images/new-logos/bazi247icon.ico',
+                theme_id: '1',
+                systemname: 'Welcome Admin',
+                isActiveSYS: -1,
+                systemInActiveMsg: '',
+                primaryColor: '#059796',
+                themeClass: 'operator-id-1',
+                apkdownloadLink: '/download/lcx247.apk',
+                downloadTag: 'Royalhub',
+                popupbgimage: 'assets/images/KV-pic-agunbet.png',
+                rightUrl:
+                  'All rights reserved by Bazzi247. Underage gambling is an offence.',
+              };
+              break;
+
+              case 100010:
+            return {
+              assetsUrl: 'assets/images/',
+              uploadsUrl: '',
+              operatorId: '100010',
+              system_key: 'N0DfWpvJCExi',
+              logo: 'assets/images/new-logos/pran247logo.png',
+              logo_small: 'assets/images/new-logos/pran247icon.ico',
+              favIcon: 'assets/images/new-logos/pran247icon.ico',
+              theme_id: '1',
+              systemname: 'Welcome Admin',
+              isActiveSYS: -1,
+              systemInActiveMsg: '',
+              primaryColor: '#059796',
+              themeClass: 'operator-id-1',
+              apkdownloadLink: '/download/lcx247.apk',
+              downloadTag: 'Royalhub',
+              popupbgimage: 'assets/images/KV-pic-bajix.webp',
+              rightUrl:
+                'All rights reserved by Pran247. Underage gambling is an offence.',
+            };
+            break;
 
       case 1001:
         return {
