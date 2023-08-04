@@ -498,7 +498,7 @@ export class HttpService {
                 themeClass: 'operator-id-1',
                 apkdownloadLink: '/download/lcx247.apk',
                 downloadTag: 'Royalhub',
-                popupbgimage: 'assets/images/KV-pic-agunbet.png',
+                popupbgimage: 'assets/images/KV-pic-bajix.webp',
                 rightUrl:
                   'All rights reserved by Bazzi247. Underage gambling is an offence.',
               };
@@ -521,7 +521,7 @@ export class HttpService {
               themeClass: 'operator-id-1',
               apkdownloadLink: '/download/lcx247.apk',
               downloadTag: 'Royalhub',
-              popupbgimage: 'assets/images/KV-pic-bajix.webp',
+              popupbgimage: 'assets/images/KV-pic-agunbet.png',
               rightUrl:
                 'All rights reserved by Pran247. Underage gambling is an offence.',
             };
