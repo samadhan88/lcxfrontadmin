@@ -69,7 +69,7 @@ export class MarketBetComponent implements OnInit, AfterViewInit, OnDestroy {
       private spinner: NgxSpinnerService
   ) {
     this.mid = this.route.snapshot.params.mid;
-    //this.uid = this.route.snapshot.params.uid;
+    this.uid = this.route.snapshot.params.uid;
     this.mtype= this.route.snapshot.params.mtype;
     console.log('Inside constructor of market bet component value this.mtype:' + JSON.stringify(this.route.snapshot.params));
     // tslint:disable-next-line:triple-equals
@@ -96,7 +96,7 @@ export class MarketBetComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   applyFilters() {
-    const data = { mid: this.mid,mtype:this.mtype};
+    const data = { mid: this.mid,mtype:this.mtype, uid:this.uid};
     var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted};
  console.log('Inside applyFilters of market bet component value of data:' + JSON.stringify(data));
