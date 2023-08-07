@@ -83,7 +83,7 @@ export class HttpService {
 
   /* Operator Id */
 
-  operatorId = 10007;
+  operatorId = 1;
 
   //  operatorId = 1;            // 7wickets theme-01
   //  operatorId = 10001;            // baji365 theme-02
@@ -481,7 +481,7 @@ export class HttpService {
 
 
 
-            case 100010:
+            case 10009:
               return {
                 assetsUrl: 'assets/images/',
                 uploadsUrl: '',

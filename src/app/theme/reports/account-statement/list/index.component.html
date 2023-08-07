@@ -90,7 +90,7 @@
               <th>Description</th>
               <th class="text-center">credit</th>
               <th class="text-center">debit</th>
-              <th class="text-center">balance</th>
+              <!--<th class="text-center">balance</th>-->
               <th class="text-center">date & Time</th>
               <th>Note</th>
               <th>Action</th>
@@ -106,7 +106,7 @@
               <td class="text-center"><span *ngIf="item.amount < 0"
                   style="color: red"><strong>{{item.amount}}</strong></span><span *ngIf="item.amount >= 0">0.0</span>
               </td>
-              <td class="text-center"><strong>{{item.balance}}</strong></td>
+              <!--<td class="text-center"><strong>{{item.balance}}</strong></td>-->
               <td class="text-center">{{item.time}}</td>
               <td>{{item.remark}}</td>
               <td>
