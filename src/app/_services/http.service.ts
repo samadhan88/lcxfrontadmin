@@ -115,17 +115,17 @@ export class HttpService {
 //base4Url = 'http://51.195.159.115:3000/master';
 
   // For production
-  baseUrl = 'https://adminapi.lcx247.live/api/';
-  base1Url = 'https://adminapi.lcx247.live/api/';
-  base2Url = 'https://api.lcx247.live/api/';
-  nodeUrl = 'https://fglliveodds8443.lcx247.live/m/';
-  base4Url = 'http://51.195.159.115:3000/master';
+  //baseUrl = 'https://adminapi.lcx247.live/api/';
+  //base1Url = 'https://adminapi.lcx247.live/api/';
+  //base2Url = 'https://api.lcx247.live/api/';
+  //nodeUrl = 'https://fglliveodds8443.lcx247.live/m/';
+  //base4Url = 'http://51.195.159.115:3000/master';
 
-   //baseUrl = 'https://stagingadminapi.7wickets.io/api/';
-  //base1Url = 'https://gameapi.lcx247.live/api/';
-  //base2Url = 'https://gameapi.lcx247.live/api/';
-  //base4Url= 'http://51.195.159.115:3000/master';
-  //nodeUrl= ' https://7wickets.io:8443/m/';
+   baseUrl = 'https://stagingadminapi.7wickets.io/api/';
+  base1Url = 'https://gameapi.lcx247.live/api/';
+  base2Url = 'https://gameapi.lcx247.live/api/';
+  base4Url= 'http://51.195.159.115:3000/master';
+  nodeUrl= ' https://7wickets.io:8443/m/';
 
   /* Live URL */
   // build command
@@ -479,6 +479,28 @@ export class HttpService {
           };
           break;
 
+          case 1013:
+          return {
+            assetsUrl: 'assets/images/',
+            uploadsUrl: '',
+            operatorId: '1013',
+            system_key: 'FfTYgDVn1yl1',
+            logo: 'assets/images/new-logos/0Wickets.png',
+            logo_small: 'assets/images/new-logos/0Wickets.ico',
+            favIcon: 'assets/images/new-logos/0Wickets.ico',
+            theme_id: '1',
+            systemname: 'Welcome Admin',
+            isActiveSYS: -1,
+            systemInActiveMsg: '',
+            primaryColor: '#059796',
+            themeClass: 'operator-id-1',
+            apkdownloadLink: '/download/lcx247.apk',
+            downloadTag: 'Royalhub',
+            popupbgimage: 'assets/images/KV-pic-bajix.webp',
+            rightUrl:
+              'All rights reserved by 0wickets. Underage gambling is an offence.',
+          };
+          break;
 
 
             case 10009:

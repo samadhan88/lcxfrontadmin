@@ -43,6 +43,7 @@ class listDataObj implements listData {
 
 export class ListComponent extends BaseComponent implements OnInit, AfterViewInit, OnDestroy {
   title = 'Account Statement';
+  role:String;
   breadcrumb: any = [{ title: 'Account Statement', url: '/' }, { title: 'List', url: '/' }];
 
   page = { start: 1, end: 5 };
@@ -127,7 +128,7 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
     data.page = this.pageNo;
     var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted}
-   console.log('Inside applyFilters of account component value of data1:' + JSON.stringify(data));
+   console.log('Inside applyFilters of account component value of data1:');
     this.service.accountStatement(this.uid, data1).subscribe((res) => this.onSuccess(res));
   }
 
@@ -140,7 +141,10 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
       }
 
       if (res.userName !== undefined) {
+        
         const data=this.http.stringDecryption(res.userName);
+        this.role=this.http.stringDecryption(res.rolename);
+        console.log('Inside applyFilters of account component value of this.role:' + JSON.stringify(this.role));
         this.title = 'Account Statement for ' + data;
       }
       // if ( this.tblChange && res.tbl === 2) {
@@ -180,7 +184,7 @@ export class ListComponent extends BaseComponent implements OnInit, AfterViewIni
             // data.push(cData);
             this.aList.push(cData);
           }
-          console.log('Inside submitForm account statement value of this.aList is:'+ JSON.stringify(this.aList));
+          //console.log('Inside submitForm account statement value of this.aList is:'+ JSON.stringify(this.aList));
         } else {
           this.isEmpty = true;
         }

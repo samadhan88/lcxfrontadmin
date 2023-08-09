@@ -108,7 +108,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
             this.onLineClient = data.onLineClient;
            
           }
-           console.log('Inside headerCompo6nent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
+       //    console.log('Inside headerCompo6nent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));
         }
       }
     getBalance() {
