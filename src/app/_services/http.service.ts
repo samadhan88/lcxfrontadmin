@@ -115,11 +115,11 @@ export class HttpService {
 //base4Url = 'http://51.195.159.115:3000/master';
 
   // For production
-  //baseUrl = 'https://adminapi.lcx247.live/api/';
-  //base1Url = 'https://adminapi.lcx247.live/api/';
+  //baseUrl = 'https://adminapi.magic365.live/api/';
+  //base1Url = 'https://adminapi.magic365.live/api/';
   //base2Url = 'https://api.lcx247.live/api/';
   //nodeUrl = 'https://fglliveodds8443.lcx247.live/m/';
-  //base4Url = 'http://51.195.159.115:3000/master';
+  //base4Url = 'https://odds8443.magic365.live/m/';
 
    baseUrl = 'https://stagingadminapi.7wickets.io/api/';
   base1Url = 'https://gameapi.lcx247.live/api/';
