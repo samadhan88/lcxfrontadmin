@@ -147,6 +147,7 @@ export class ListMarketDetailComponent extends  BaseComponent implements OnInit,
     if ( fType != null ) {
       this.spinner.show();
       const data = this.frm.value; data.ftype = fType;
+      console.log('Inside submitForm value of data:' + JSON.stringify(data));
       var encrypted= this.http.stringEncryption(data);
    const data1= {data2:encrypted}
       this.service.profitLossMarket(this.uid, data1).subscribe((res) => this.onSearch(res));
@@ -154,8 +155,9 @@ export class ListMarketDetailComponent extends  BaseComponent implements OnInit,
       if (this.frm.valid) {
         this.spinner.show();
         const data = this.frm.value;
+        console.log('Inside submitForm value of data:' + JSON.stringify(data));
         var encrypted= this.http.stringEncryption(data);
-   const data1= {data2:encrypted}
+   const data1= {data2:encrypted};
         this.service.profitLossMarket(this.uid, data1).subscribe((res) => this.onSearch(res));
       }
     }
